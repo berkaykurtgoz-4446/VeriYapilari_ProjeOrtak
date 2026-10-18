@@ -1,0 +1,38 @@
+# ==========================
+# Java Derleme Çıktıları
+# ==========================
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+
+# Eclipse Derleme Klasörü
+bin/
+
+# ==========================
+# Eclipse IDE Ayarları
+# ==========================
+.metadata/
+.settings/
+.recommenders/
+*.tmp
+*.bak
+*.swp
+local.properties
+
+# ==========================
+# Proje Özel (Dosya Tabanlı Veri Saklama)
+# ==========================
+# Ekip üyelerinin kendi test verilerinin GitHub'da çakışmasını önler
+# (Projede hangi veri uzantısını kullanacaksanız onu bırakın)
+*.dat
+*.txt
+*.csv
+
+# ==========================
+# İşletim Sistemi Dosyaları
+# ==========================
+.DS_Store
+Thumbs.db
