@@ -36,3 +36,10 @@ local.properties
 # ==========================
 .DS_Store
 Thumbs.db
+
+.idea/
+*.iml
+out/
+target/
+.classpath
+.project
