@@ -89,6 +89,11 @@ public class IslemGecmisi {
         return bas == null;
     }
 
+    //listenin ilk dugumunu dondurur
+    ListeDugumu basGetir() {
+        return bas;
+    }
+
     // gecmisi eskiden yeniye dogru bastan sona ileri dogru yazdirir
     public void bastanSonaYazdir() {
         for(ListeDugumu gecici = bas; gecici != null; gecici = gecici.sonraki) {
