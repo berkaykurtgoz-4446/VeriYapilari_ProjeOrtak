@@ -19,7 +19,7 @@ public class IslemDosyasi {
 
     //program acilirken dosyadaki tum islemleri okuyup bagli listeye tarih sirasina gore yukler
     //dosya henuz yoksa hicbir sey yapmaz
-    public void yukle(IslemGecmisi gecmis) throws Exception {
+    public void yukle(IslemGecmisi gecmis) throws IOException {
         if(!dosya.exists()) return;
 
         try(BufferedReader okuyucu = new BufferedReader(new FileReader(dosya))) {
