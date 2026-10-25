@@ -1,4 +1,4 @@
-# Takım 11 (Ortaklar) - Kişisel Bütçe ve Harcama Yönetimi Uygulaması
+# Ortaklar - Kişisel Bütçe ve Harcama Yönetimi Uygulaması
 
 ## Proje Tanımı
 Bu proje kullanıcıların gelir ve giderlerini takip edebilmelerini bütçelerini yönetebilmelerini ve harcama geçmişlerini analiz edebilmelerini sağlayan masaüstü tabanlı bir finansal yönetim uygulamasıdır.
