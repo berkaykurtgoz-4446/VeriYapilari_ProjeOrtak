@@ -1,4 +1,4 @@
-package com.mycompany.budgetmanagementsystem;
+package ui;
 
 public class BudgetManagementSystem {
 
