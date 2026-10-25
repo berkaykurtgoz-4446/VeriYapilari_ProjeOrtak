@@ -1,4 +1,4 @@
-package com.mycompany.budgetmanagementsystem;
+package structures;
 
 public class ExpenseBST {
     private BSTNode root;
