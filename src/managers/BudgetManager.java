@@ -2,6 +2,8 @@ package managers;
 
 import java.util.HashMap;
 import java.util.Map;
+import models.Transaction;
+
 
 public class BudgetManager {
     private Map<String, Double> categoryTotals;

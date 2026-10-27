@@ -1,4 +1,4 @@
-package com.mycompany.budgetmanagementsystem;
+package models;
 
 public class Transaction {
     private String category;

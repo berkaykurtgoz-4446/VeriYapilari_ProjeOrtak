@@ -1,4 +1,6 @@
-package com.mycompany.budgetmanagementsystem;
+package managers;
+
+import models.Transaction;
 
 public class ExpenseBST {
     private BSTNode root;
