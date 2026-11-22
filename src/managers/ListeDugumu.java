@@ -9,5 +9,7 @@ public class ListeDugumu {
     // verilen islemi tasiyan henuz bir yere baglanmamis yeni bir dugum olusturuyoruz
     ListeDugumu(Islem islem) {
         this.islem = islem;
+        onceki = null;
+        sonraki = null;
     }
 }

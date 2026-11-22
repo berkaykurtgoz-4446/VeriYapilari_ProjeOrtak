@@ -4,7 +4,7 @@ package managers;
 public class IslemGecmisi {
     private ListeDugumu bas; // en eski tarihli islem
     private ListeDugumu son; // en yeni tarihli islem
-    private int boyut;
+    private int boyut; // listede kac islem var her ekleme ve silmede guncellenir
 
     // yeni islemi tarihe bakarak dogru yere ekler
     public void siraliEkle(Islem islem) {
@@ -45,10 +45,10 @@ public class IslemGecmisi {
         while(gecici != null) {
             if(gecici.islem.idGetir() == id) {
                 // onceki dugumu, silinenin sonrakine bagla
-                if(gecici.onceki != null) gecici.onceki.sonraki = gecici.sonraki;
+                if(gecici.onceki != null) gecici.onceki.sonraki = gecici.sonraki; // tutulan eller degisir
                 else bas = gecici.sonraki;
                 // sonraki dugumu, silinenin oncekine bagla
-                if(gecici.sonraki != null) gecici.sonraki.onceki = gecici.onceki;
+                if(gecici.sonraki != null) gecici.sonraki.onceki = gecici.onceki; // tutulan eller degisir
                 else son = gecici.onceki;
                 boyut--;
                 return true;
@@ -61,9 +61,11 @@ public class IslemGecmisi {
     }
 
     // id si verilen islemi bulup dondurur, yoksa null doner
+    // arayuzdeki arama kutusunda islem bulmak icin yaptim
     public Islem bul(int id) {
         for(ListeDugumu gecici = bas; gecici != null; gecici = gecici.sonraki) {
-            if(gecici.islem.idGetir() == id) return gecici.islem;
+            if(gecici.islem.idGetir() == id)
+                return gecici.islem;
         }
 
         return null;
@@ -106,5 +108,27 @@ public class IslemGecmisi {
         for(ListeDugumu gecici = son; gecici != null; gecici = gecici.onceki) {
             System.out.println(gecici.islem);
         }
+    }
+
+    // listedeki islemleri bastan sona diziye koyar, arayuzde listelemek icin kullanilir
+    public Islem[] diziyeCevir() {
+        Islem[] dizi = new Islem[boyut];
+        int i = 0;
+        for(ListeDugumu gecici=bas; gecici!=null; gecici=gecici.sonraki) {
+            dizi[i] = gecici.islem;
+            i++;
+        }
+        return dizi;
+    }
+
+    // listeyi sondan basa onceki baglantilariyla gezip diziye koyar, yeniden eskiye siralama icin
+    public Islem[] tersDiziyeCevir() {
+        Islem[] dizi = new Islem[boyut];
+        int i=0;
+        for(ListeDugumu gecici=son; gecici!=null; gecici=gecici.onceki) {
+            dizi[i] = gecici.islem;
+            i++;
+        }
+        return dizi;
     }
 }

@@ -53,6 +53,7 @@ public class Islem {
     // dosyadan okunan tek satirlik metinden tekrar islem nesnesi olusturur
     public static Islem dosyaSatirindanOlustur(String satir) {
         String[] parcalar = satir.split(";", 5);
+        // burdaki return once olusturup sonra return etmenin kisa versiyonu
         return new Islem(
                 Integer.parseInt(parcalar[0]),
                 parcalar[1],
@@ -64,6 +65,6 @@ public class Islem {
     // islemi tekrar okunakli sekilde gormek icin metne cevirir
     @Override
     public String toString() {
-        return "#" + id + " | " + tarih + " | " + tur + " | " + tutar + " | " + " TL | " + aciklama;
+        return "#" + id + " | " + tarih + " | " + tur + " | " + tutar + " TL | " + aciklama;
     }
 }
