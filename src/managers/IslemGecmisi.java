@@ -120,4 +120,15 @@ public class IslemGecmisi {
         }
         return dizi;
     }
+
+    // listeyi sondan basa onceki baglantilariyla gezip diziye koyar, yeniden eskiye siralama icin
+    public Islem[] tersDiziyeCevir() {
+        Islem[] dizi = new Islem[boyut];
+        int i=0;
+        for(ListeDugumu gecici=son; gecici!=null; gecici=gecici.onceki) {
+            dizi[i] = gecici.islem;
+            i++;
+        }
+        return dizi;
+    }
 }

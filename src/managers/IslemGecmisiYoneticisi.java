@@ -42,6 +42,16 @@ public class IslemGecmisiYoneticisi {
         return !geriAlmaYigini.bosMu();
     }
 
+    //yigindaki islem sayisini dondurur, arayuzde arayuzde kac islem geri alinabilir gostermek icin
+    public int geriAlinabilecekSayi() {
+        return geriAlmaYigini.boyut();
+    }
+
+    //siradaki geri alinacak islemi cikarmadan dondurur(peek)
+    public Islem siradakiGeriAlinacak() {
+        return geriAlmaYigini.ustuGor();
+    }
+
     //islem gecmisini dondurur yani bagli listeyi, gezinme ve yazdirma icin kullanilir
     public IslemGecmisi gecmisiGetir() {
         return gecmis;
