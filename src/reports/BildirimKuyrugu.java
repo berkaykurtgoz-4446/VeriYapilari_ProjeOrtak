@@ -1,6 +1,6 @@
 package reports;
 
-public class NotificationQueue {
+public class BildirimKuyrugu {
 	private class Node {
 		String message;
 		Node next;
@@ -14,7 +14,7 @@ public class NotificationQueue {
 	private Node front;
 	private Node rear;
 
-	public NotificationQueue() {
+	public BildirimKuyrugu() {
 		this.front = null; //fear=bas
 		this.rear = null; //rear=son
 	}
@@ -33,16 +33,16 @@ public class NotificationQueue {
 		if (this.front == null) {
 			return null;
 		}
-		String tempMessage = this.front.message;
+		String geciciMesaj = this.front.message;
 		this.front = this.front.next;
 
 		if (this.front == null) {
 			this.rear = null;
 		}
-		return tempMessage;
+		return geciciMesaj;
 	}
 	//bildirim kontrolü 
-	public boolean hasNotification() {
+	public boolean BildirimVarMi() {
 		return this.front != null;
 	}
 }
