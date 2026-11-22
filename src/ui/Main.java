@@ -1,7 +1,7 @@
 package ui;
 
 import java.util.Scanner;
-import reports.NotificationQueue;
+import reports.BildirimKuyrugu;
 import java.io.IOException;
 import java.time.LocalDate;
 import managers.Islem;
@@ -11,7 +11,7 @@ public class Main {
 
 	public static void main(String[] args) throws IOException {
 		Scanner scanner = new Scanner(System.in);
-		NotificationQueue notifications = new NotificationQueue();
+		BildirimKuyrugu notifications = new BildirimKuyrugu();
 		IslemGecmisiYoneticisi yonetici = new IslemGecmisiYoneticisi("islemler.btc");
 		boolean isRunning = true;
 		
@@ -22,7 +22,7 @@ public class Main {
 		
 		while (isRunning) {
 			// Varsa bekleyen bildirimleri ekrana yaz
-			while (notifications.hasNotification()) {
+			while (notifications.BildirimVarMi()) {
 				System.out.println("[UYARI]" + notifications.dequeue());
 			}
 
