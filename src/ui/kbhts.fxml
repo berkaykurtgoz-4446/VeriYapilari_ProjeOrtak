@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="900.0" prefWidth="1440.0" style="-fx-background-color: #F4F7FE;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.ArayuzController">   <left>
+      <VBox prefHeight="200.0" prefWidth="200.0" spacing="10.0" style="-fx-background-color: #FFFFFF;" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Ortaklar">
+               <graphic>
+                  <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../Downloads/imageslogo-Photoroom.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font></Label>
+            <HBox prefHeight="100.0" prefWidth="200.0" />
+            <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="40.0" prefWidth="210.0" style="-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-background-radius: 10;" text="Overview">
+               <graphic>
+                  <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../Downloads/Ekran%20görüntüsü%202026-10-19%20182503-Photoroom.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Button>
+            <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="40.0" prefWidth="210.0" style="-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-background-radius: 10;" text="Budget">
+               <graphic>
+                  <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../Downloads/Ekran%20görüntüsü%202026-10-19%20182554-Photoroom.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Button>
+            <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="40.0" prefWidth="210.0" style="-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-background-radius: 10;" text="Goals">
+               <graphic>
+                  <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../Downloads/Ekran%20görüntüsü%202026-10-19%20182056-Photoroom.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Button>
+            <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="40.0" prefWidth="210.0" style="-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-background-radius: 10;" text="Insights">
+               <graphic>
+                  <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../Downloads/Ekran%20görüntüsü%202026-10-19%20182625-Photoroom.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Button>
+            <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="40.0" prefWidth="210.0" style="-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-background-radius: 10;" text="Transactions">
+               <graphic>
+                  <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../Downloads/Ekran%20görüntüsü%202026-10-19%20182324-Photoroom.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Button>
+            <Region prefHeight="30.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+            <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="40.0" prefWidth="210.0" style="-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-background-radius: 10;" text="Settings">
+               <graphic>
+                  <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../Downloads/Ekran%20görüntüsü%202026-10-19%20182728-Photoroom.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Button>
+            <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="40.0" prefWidth="210.0" style="-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-background-radius: 10;" text="Log Out">
+               <graphic>
+                  <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../Downloads/Ekran%20görüntüsü%202026-10-19%20182733-Photoroom.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Button>
+         </children>
+         <padding>
+            <Insets bottom="30.0" left="20.0" right="20.0" top="30.0" />
+         </padding>
+      </VBox>
+   </left>
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="AS_NEEDED" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: transparent; -fx-background: transparent; -fx-control-inner-background: #d8f3e5;" BorderPane.alignment="CENTER">
+         <content>
+            <VBox minWidth="1150.0" prefHeight="200.0" prefWidth="200.0" spacing="30.0">
+               <padding>
+                  <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="200.0" spacing="20.0">
+                     <children>
+                        <TextField prefHeight="40.0" prefWidth="350.0" promptText="İşlem tutarı veya adını arayın..." style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 0 0 0 20;" />
+                        <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                        <Button maxWidth="130.0" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #4318FF; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-weight: bold;" text="+ New budget" />
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../Downloads/imagesçan-Photoroom.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../Downloads/imagesuserpp-Photoroom.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <VBox minWidth="-Infinity" prefHeight="200.0" prefWidth="300.0">
+                           <children>
+                              <Label text="Overview" textFill="#000000fa">
+                                 <font>
+                                    <Font name="System Bold" size="24.0" />
+                                 </font>
+                              </Label>
+                              <Label style="-fx-text-fill: #A3AED0;" text="Kişisel finansınızı yönetin..." />
+                           </children>
+                        </VBox>
+                        <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" style="-fx-background-color: white; -fx-text-fill: black; -fx-background-radius: 10;" text="Dailly" />
+                        <Button mnemonicParsing="false" style="-fx-background-color: white; -fx-text-fill: black; -fx-background-radius: 10;" text="Weekly" />
+                        <Button mnemonicParsing="false" style="-fx-background-color: #111C44; -fx-text-fill: white; -fx-background-radius: 10;" text="Monthly" />
+                        <Button mnemonicParsing="false" style="-fx-background-color: white; -fx-text-fill: black; -fx-background-radius: 10;" text="Yearly" />
+                        <Button mnemonicParsing="false" style="-fx-background-color: white; -fx-text-fill: black; -fx-background-radius: 10;" text="Custom" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <ComboBox fx:id="turKutusu" prefWidth="110.0" promptText="Tür" />
+                        <TextField fx:id="tutarAlani" prefWidth="110.0" promptText="Tutar" />
+                        <DatePicker fx:id="tarihSecici" prefWidth="140.0" promptText="Tarih" />
+                        <TextField fx:id="aciklamaAlani" prefWidth="220.0" promptText="Açıklama" />
+                        <Button mnemonicParsing="false" onAction="#ekleTiklandi" text="Ekle" />
+                        <Button fx:id="geriAlButonu" mnemonicParsing="false" onAction="#geriAlTiklandi" text="Geri Al" />
+                     </children>
+                  </HBox>
+                  <ListView fx:id="islemListesi" minHeight="220.0" prefHeight="220.0" />
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                     <children>
+                        <VBox prefHeight="180.0" prefWidth="350.0" spacing="15.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+                           <padding>
+                              <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+                           </padding>
+                           <children>
+                              <Label style="-fx-text-fill: #A3AED0;" text="Your total balance" />
+                              <Label style="-fx-text-fill: black;" text="\$2,542,560.56">
+                                 <font>
+                                    <Font name="System Bold" size="32.0" />
+                                 </font>
+                              </Label>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="50.0">
+                                 <children>
+                                    <VBox prefHeight="200.0" prefWidth="100.0">
+                                       <children>
+                                          <HBox prefHeight="100.0" prefWidth="200.0" spacing="2.0">
+                                             <children>
+                                                <Label style="-fx-text-fill: #12d900;" text="↑" />
+                                                <Label prefHeight="18.0" prefWidth="100.0" style="-fx-text-fill: black;" text="\$4,000.45" />
+                                             </children>
+                                          </HBox>
+                                          <Label style="-fx-text-fill: #A3AED0;" text="Monthly income">
+                                             <font>
+                                                <Font size="10.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                    <VBox prefHeight="200.0" prefWidth="100.0">
+                                       <children>
+                                          <HBox prefHeight="100.0" prefWidth="200.0" spacing="2.0">
+                                             <children>
+                                                <Label style="-fx-text-fill: #bf0808;" text="↓" />
+                                                <Label style="-fx-text-fill: black;" text="\$1,000.45" />
+                                             </children>
+                                          </HBox>
+                                          <Label style="-fx-text-fill: #A3AED0;" text="Monthly spending">
+                                             <font>
+                                                <Font size="10.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <AnchorPane prefHeight="150.0" prefWidth="250.0" style="-fx-background-color: linear-gradient(to right bottom, #4318FF, #39B8FF); -fx-background-radius: 20;">
+                           <children>
+                              <Label layoutX="35.0" layoutY="34.0" text="\$542,541.00">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                              </Label>
+                              <Label layoutX="35.0" layoutY="87.0" text="ORTAKSA" />
+                              <Label layoutX="35.0" layoutY="140.0" text="Zoe Stanley" />
+                              <Label layoutX="110.0" layoutY="85.0" style="-fx-text-fill: #A3AED0;" text="**** **** **** 4637" />
+                              <Label layoutX="186.0" layoutY="122.0" style="-fx-text-fill: #A3AED0;" text="06/22" />
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane prefHeight="150.0" prefWidth="250.0" style="-fx-background-color: linear-gradient(to bottom right, #43C690, #2E9E71); -fx-background-radius: 20;">
+                           <children>
+                              <Label layoutX="35.0" layoutY="35.0" text="\$542,541.00">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                              </Label>
+                              <Label layoutX="35.0" layoutY="87.0" text="ORTAKSA" />
+                              <Label layoutX="35.0" layoutY="137.0" text="Zoe Stanley" />
+                              <Label layoutX="103.0" layoutY="86.0" style="-fx-text-fill: #A3AED0;" text="**** **** **** 4637" />
+                              <Label layoutX="176.0" layoutY="119.0" style="-fx-text-fill: #A3AED0;" text="06/22" />
+                           </children>
+                        </AnchorPane>
+                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="250.0" spacing="15.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+                           <padding>
+                              <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+                           </padding>
+                           <children>
+                              <Label style="-fx-text-fill: black;" text="You are on track">
+                                 <graphic>
+                                    <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../Downloads/png-transparent-thumbs-up-logo-thumb-signal-emoji-domain-emoticon-emojipedia-emoji-hand-smiley-thumb-signal-thumbnail%20(1).png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <Label style="-fx-text-fill: black; -fx-font-weight: bold;" text="\$3,000.00">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                              </Label>
+                              <Label style="-fx-text-fill: black;" text="Left to spend" />
+                              <ProgressBar maxHeight="14.0" minHeight="14.0" prefHeight="14.0" prefWidth="200.0" progress="0.3" style="-fx-accent: #1f9453; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 15, 0, 0, 8); -fx-text-box-border: transparent;" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                     <children>
+                        <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20;" HBox.hgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                           </padding>
+                           <children>
+                              <BorderPane prefHeight="200.0" prefWidth="200.0">
+                                 <left>
+                                    <Label style="-fx-text-fill: black;" text="Total spend" BorderPane.alignment="CENTER" />
+                                 </left>
+                                 <right>
+                                    <ComboBox prefWidth="150.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #E5E7EB; -fx-border-radius: 6;" BorderPane.alignment="CENTER" />
+                                 </right>
+                              </BorderPane>
+                              <LineChart createSymbols="false" legendVisible="false">
+                                <xAxis>
+                                  <CategoryAxis side="BOTTOM" />
+                                </xAxis>
+                                <yAxis>
+                                  <NumberAxis side="LEFT" />
+                                </yAxis>
+                              </LineChart>
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="250.0" spacing="20.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20;">
+                           <padding>
+                              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                           </padding>
+                           <children>
+                              <BorderPane prefHeight="200.0" prefWidth="200.0">
+                                 <left>
+                                    <Label style="-fx-text-fill: black;" text="Categories" BorderPane.alignment="CENTER" />
+                                 </left>
+                                 <right>
+                                    <Button mnemonicParsing="false" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #E5E7EB; -fx-border-radius: 6;" text="Edit" BorderPane.alignment="CENTER" />
+                                 </right>
+                              </BorderPane>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                                 <children>
+                                    <StackPane prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: #FEEEEE; -fx-background-radius: 15;">
+                                       <children>
+                                          <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../../../Downloads/imagesburger%20(1).png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </StackPane>
+                                    <VBox prefHeight="200.0" prefWidth="100.0">
+                                       <children>
+                                          <Label style="-fx-text-fill: black;" text="Food" />
+                                          <Label style="-fx-text-fill: #A3AED0;" text="\$500.00" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                                 <children>
+                                    <StackPane prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: #FBCFE8; -fx-background-radius: 15;">
+                                       <children>
+                                          <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../../../Downloads/shoppingbags.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </StackPane>
+                                    <VBox prefHeight="200.0" prefWidth="100.0">
+                                       <children>
+                                          <Label style="-fx-text-fill: black;" text="Shopping" />
+                                          <Label style="-fx-text-fill: #A3AED0;" text="\$1,500.00" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                                 <children>
+                                    <StackPane prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: #BFDBFE; -fx-background-radius: 15;">
+                                       <children>
+                                          <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../../../Downloads/imagestravels.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </StackPane>
+                                    <VBox prefHeight="200.0" prefWidth="100.0">
+                                       <children>
+                                          <Label style="-fx-text-fill: black;" text="Travels" />
+                                          <Label style="-fx-text-fill: #A3AED0;" text="\$2,500.00" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                                 <children>
+                                    <StackPane prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: #FEEEEE; -fx-background-radius: 15;">
+                                       <children>
+                                          <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../../../Downloads/png-transparent-computer-icons-hospital-emoji-health-care-emoji-rectangle-hospital-blog%20(1).png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </StackPane>
+                                    <VBox prefHeight="200.0" prefWidth="100.0">
+                                       <children>
+                                          <Label style="-fx-text-fill: black;" text="Health" />
+                                          <Label style="-fx-text-fill: #A3AED0;" text="\$500.00" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>

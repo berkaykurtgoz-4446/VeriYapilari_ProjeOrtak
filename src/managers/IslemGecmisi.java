@@ -109,4 +109,15 @@ public class IslemGecmisi {
             System.out.println(gecici.islem);
         }
     }
+
+    // listedeki islemleri bastan sona diziye koyar, arayuzde listelemek icin kullanilir
+    public Islem[] diziyeCevir() {
+        Islem[] dizi = new Islem[boyut];
+        int i = 0;
+        for(ListeDugumu gecici=bas; gecici!=null; gecici=gecici.sonraki) {
+            dizi[i] = gecici.islem;
+            i++;
+        }
+        return dizi;
+    }
 }
