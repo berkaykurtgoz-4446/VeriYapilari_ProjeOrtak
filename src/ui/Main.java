@@ -2,12 +2,17 @@ package ui;
 
 import java.util.Scanner;
 import reports.NotificationQueue;
+import java.io.IOException;
+import java.time.LocalDate;
+import managers.Islem;
+import managers.IslemGecmisiYoneticisi;
 
 public class Main {
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws IOException {
 		Scanner scanner = new Scanner(System.in);
 		NotificationQueue notifications = new NotificationQueue();
+		IslemGecmisiYoneticisi yonetici = new IslemGecmisiYoneticisi("islemler.btc");
 		boolean isRunning = true;
 		
 		notifications.enqueue("Sisteme giris yapildi.");
@@ -35,10 +40,30 @@ public class Main {
 
 			switch (choice) {
 			case 1:
-				System.out.println("-> IslemGecmisiYoneticisi ve CustomDynamicArray baglantisi yapilacak.");
+				System.out.println("Tur (GELIR/GIDER): ");
+				String tur = scanner.nextLine();
+				System.out.println("Tutar: ");
+				double tutar = scanner.nextDouble();
+				scanner.nextLine();
+				System.out.println("Tarih (yyyy-aa-gg): ");
+				LocalDate tarih = LocalDate.parse(scanner.nextLine());
+				System.out.println("Aciklama: ");
+				String aciklama = scanner.nextLine();
+
+				Islem eklenen = yonetici.islemEkle(tur, tutar, tarih, aciklama);
+				System.out.println("Eklendi: "+eklenen);
+				System.out.println("Islem gecmisi: ");
+				yonetici.gecmisiGetir().bastanSonaYazdir();
 				break;
 			case 2:
-				System.out.println("-> GeriAlmaYigiti cagirilarak son islem geri alinacak.");
+				Islem geriAlinan = yonetici.geriAl();
+				if(geriAlinan == null) {
+					System.out.println("Geri alinacak islem yok");
+				}else {
+					System.out.println("Geri alindi: "+geriAlinan);
+				}
+				System.out.println("Islem gecmisi: ");
+				yonetici.gecmisiGetir().bastanSonaYazdir();
 				break;
 			case 3:
 				System.out.println("-> Priority Queue ile en yuksek harcamalar listelenecek.");
