@@ -2,6 +2,7 @@ package ui;
 
 import java.util.Scanner;
 import reports.BildirimKuyrugu;
+import reports.BildirimKuyrugu;
 import java.io.IOException;
 import java.time.LocalDate;
 import managers.Islem;
