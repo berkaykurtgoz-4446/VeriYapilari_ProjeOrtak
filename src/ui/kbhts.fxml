@@ -183,7 +183,7 @@
                            </padding>
                            <children>
                               <Label style="-fx-text-fill: #A3AED0;" text="Bakiye" />
-                              <Label style="-fx-text-fill: black;" text="0,00 ₺">
+                              <Label fx:id="bakiyeEtiketi" style="-fx-text-fill: black;" text="0,00 ₺">
                                  <font>
                                     <Font name="System Bold" size="32.0" />
                                  </font>
@@ -195,7 +195,7 @@
                                           <HBox prefHeight="100.0" prefWidth="200.0" spacing="2.0">
                                              <children>
                                                 <Label style="-fx-text-fill: #12d900;" text="↑" />
-                                                <Label prefHeight="18.0" prefWidth="100.0" style="-fx-text-fill: black;" text="0,00 ₺" />
+                                                <Label fx:id="toplamGelirEtiketi" style="-fx-text-fill: black;" text="0,00 ₺" />
                                              </children>
                                           </HBox>
                                           <Label style="-fx-text-fill: #A3AED0;" text="Toplam gelir">
@@ -210,7 +210,7 @@
                                           <HBox prefHeight="100.0" prefWidth="200.0" spacing="2.0">
                                              <children>
                                                 <Label style="-fx-text-fill: #bf0808;" text="↓" />
-                                                <Label style="-fx-text-fill: black;" text="0,00 ₺" />
+                                                <Label fx:id="toplamGiderEtiketi" style="-fx-text-fill: black;" text="0,00 ₺" />
                                              </children>
                                           </HBox>
                                           <Label style="-fx-text-fill: #A3AED0;" text="Toplam gider">

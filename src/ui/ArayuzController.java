@@ -38,6 +38,9 @@ public class ArayuzController {
     @FXML private Button genelBakisMenu;
     @FXML private Button islemlerMenu;
     @FXML private VBox sonIslemSatirlari;
+    @FXML private Label bakiyeEtiketi;
+    @FXML private Label toplamGelirEtiketi;
+    @FXML private Label toplamGiderEtiketi;
 
     // liste hangi yonde gosteriliyor
     private boolean yenidenEskiye = false;
@@ -142,6 +145,19 @@ public class ArayuzController {
         for(int i=0; i<tersten.length && i<5; i++) {
             sonIslemSatirlari.getChildren().add(satirOlustur(tersten[i]));
         }
+
+        // bakiye karti: tum islemleri bastan sona gezip gelir ve gideri ayri toplar
+        double toplamGelir = 0;
+        double toplamGider = 0;
+        for(Islem islem : gecmis.diziyeCevir()) {
+            if(islem.turGetir().equals("GELIR")) toplamGelir += islem.tutarGetir();
+            else toplamGider += islem.tutarGetir();
+        }
+
+        Locale tr = Locale.forLanguageTag("tr-TR");
+        toplamGelirEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir));
+        toplamGiderEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGider));
+        bakiyeEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider));
     }
 
     // bir islemi tablo satiri gibi gorunen yatay bir kutuya cevirir
