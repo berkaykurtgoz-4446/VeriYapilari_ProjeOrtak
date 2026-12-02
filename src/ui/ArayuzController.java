@@ -37,6 +37,7 @@ public class ArayuzController {
     @FXML private VBox islemlerSayfasi;
     @FXML private Button genelBakisMenu;
     @FXML private Button islemlerMenu;
+    @FXML private VBox sonIslemSatirlari;
 
     // liste hangi yonde gosteriliyor
     private boolean yenidenEskiye = false;
@@ -133,6 +134,14 @@ public class ArayuzController {
         bilgiEtiketi.setText(bilgi);
 
         geriAlButonu.setDisable(!yonetici.geriAlinabilirMi());
+
+        // genel bakistaki son islemler karti: listeyi sondan basa gezip ilk 5 islemi alir
+        sonIslemSatirlari.getChildren().clear();
+        if(gecmis.bosMu()) sonIslemSatirlari.getChildren().add(new Label("Henüz işlem yok"));
+        Islem[] tersten = gecmis.tersDiziyeCevir();
+        for(int i=0; i<tersten.length && i<5; i++) {
+            sonIslemSatirlari.getChildren().add(satirOlustur(tersten[i]));
+        }
     }
 
     // bir islemi tablo satiri gibi gorunen yatay bir kutuya cevirir

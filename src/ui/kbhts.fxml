@@ -396,6 +396,25 @@
                         </VBox>
                      </children>
                   </HBox>
+                        <VBox spacing="15.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20;">
+                           <padding>
+                              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                           </padding>
+                           <children>
+                              <HBox alignment="CENTER_LEFT">
+                                 <children>
+                                    <Label style="-fx-text-fill: black;" text="Son İşlemler">
+                                       <font>
+                                          <Font name="System Bold" size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Button mnemonicParsing="false" onAction="#islemlerSekmesineGec" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-background-radius: 10;" text="Tümünü gör" />
+                                 </children>
+                              </HBox>
+                              <VBox fx:id="sonIslemSatirlari" />
+                           </children>
+                        </VBox>
                      </children>
                   </VBox>
                   <VBox fx:id="islemlerSayfasi" visible="false" managed="false" spacing="15.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20;">
