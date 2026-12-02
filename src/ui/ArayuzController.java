@@ -33,6 +33,10 @@ public class ArayuzController {
     @FXML private Button siralamaButonu;
     @FXML private Label bilgiEtiketi;
     @FXML private VBox islemSatirlari;
+    @FXML private VBox genelBakisSayfasi;
+    @FXML private VBox islemlerSayfasi;
+    @FXML private Button genelBakisMenu;
+    @FXML private Button islemlerMenu;
 
     // liste hangi yonde gosteriliyor
     private boolean yenidenEskiye = false;
@@ -169,6 +173,34 @@ public class ArayuzController {
         satir.setAlignment(Pos.CENTER_LEFT);
         satir.setStyle("-fx-padding: 12; -fx-background-color: white; -fx-border-color: transparent transparent #F1F3F7 transparent;");
         return satir;
+    }
+
+    // menudeki Genel Bakis butonuna basinca calisir
+    @FXML
+    public void genelBakisSekmesineGec() {
+        sayfaGoster(genelBakisSayfasi, genelBakisMenu);
+    }
+
+    // menudeki Islemler butonuna basinca calisir
+    @FXML
+    public void islemlerSekmesineGec() {
+        sayfaGoster(islemlerSayfasi, islemlerMenu);
+    }
+
+    // tum sayfalari gizler, sadece verilen sayfayi gosterir ve menude onu secili yapar
+    private void sayfaGoster(VBox sayfa, Button menu) {
+        genelBakisSayfasi.setVisible(false);
+        genelBakisSayfasi.setManaged(false);
+        islemlerSayfasi.setVisible(false);
+        islemlerSayfasi.setManaged(false);
+        sayfa.setVisible(true);
+        sayfa.setManaged(true);
+
+        String normal = "-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-background-radius: 10;";
+        String secili = "-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-background-radius: 10;";
+        genelBakisMenu.setStyle(normal);
+        islemlerMenu.setStyle(normal);
+        menu.setStyle(secili);
     }
 
     //siralama butonuna basinca listenin yonunu degistirir

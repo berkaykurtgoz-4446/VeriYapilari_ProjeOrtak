@@ -37,7 +37,7 @@
                   <Font name="System Bold" size="24.0" />
                </font></Label>
             <HBox prefHeight="100.0" prefWidth="200.0" />
-            <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="40.0" prefWidth="210.0" style="-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-background-radius: 10;" text="Genel Bakış">
+            <Button fx:id="genelBakisMenu" onAction="#genelBakisSekmesineGec" alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="40.0" prefWidth="210.0" style="-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-background-radius: 10;" text="Genel Bakış">
                <graphic>
                   <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -85,7 +85,7 @@
                   <Font size="16.0" />
                </font>
             </Button>
-            <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="40.0" prefWidth="210.0" style="-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-background-radius: 10;" text="İşlemler">
+            <Button fx:id="islemlerMenu" onAction="#islemlerSekmesineGec" alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="40.0" prefWidth="210.0" style="-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-background-radius: 10;" text="İşlemler">
                <graphic>
                   <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -153,6 +153,8 @@
                         </ImageView>
                      </children>
                   </HBox>
+                  <VBox fx:id="genelBakisSayfasi" spacing="30.0">
+                     <children>
                   <HBox prefHeight="100.0" prefWidth="200.0">
                      <children>
                         <VBox minWidth="-Infinity" prefHeight="200.0" prefWidth="300.0">
@@ -394,7 +396,9 @@
                         </VBox>
                      </children>
                   </HBox>
-                  <VBox spacing="15.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20;">
+                     </children>
+                  </VBox>
+                  <VBox fx:id="islemlerSayfasi" visible="false" managed="false" spacing="15.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20;">
                      <padding>
                         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                      </padding>
