@@ -2,6 +2,7 @@ package ui;
 
 import java.io.IOException;
 import java.util.Locale;
+import javafx.util.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import javafx.fxml.FXML;
@@ -16,6 +17,9 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.Node;
+import javafx.scene.chart.AreaChart;
+import javafx.scene.chart.XYChart;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.DateCell;
 import javafx.scene.control.skin.DatePickerSkin;
 import managers.Islem;
@@ -41,6 +45,8 @@ public class ArayuzController {
     @FXML private Label bakiyeEtiketi;
     @FXML private Label toplamGelirEtiketi;
     @FXML private Label toplamGiderEtiketi;
+    @FXML private AreaChart<String, Number> harcamaGrafigi;
+    @FXML private ComboBox<String> grafikTuru;
 
     // liste hangi yonde gosteriliyor
     private boolean yenidenEskiye = false;
@@ -53,6 +59,9 @@ public class ArayuzController {
         yonetici = new IslemGecmisiYoneticisi("islemler.btc");
         turKutusu.getItems().addAll("GELIR", "GIDER");
         turKutusu.setValue("GIDER");
+        grafikTuru.getItems().addAll("Giderler", "Gelirler");
+        grafikTuru.setValue("Giderler");
+        grafikTuru.setOnAction(olay -> grafigiGuncelle());
         tarihSecici.setValue(LocalDate.now());
         // takvimdeki her gun kutusunun gorunumu
         tarihSecici.setDayCellFactory(takvim -> new DateCell() {
@@ -158,6 +167,7 @@ public class ArayuzController {
         toplamGelirEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir));
         toplamGiderEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGider));
         bakiyeEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider));
+        grafigiGuncelle();
     }
 
     // bir islemi tablo satiri gibi gorunen yatay bir kutuya cevirir
@@ -226,6 +236,50 @@ public class ArayuzController {
         genelBakisMenu.setStyle(normal);
         islemlerMenu.setStyle(normal);
         menu.setStyle(secili);
+    }
+
+    // bu yilin islemlerini ay ay toplayip grafige cizer
+    private void grafigiGuncelle() {
+        boolean gelirMi = grafikTuru.getValue().equals("Gelirler");
+        String aranan = gelirMi ? "GELIR" : "GIDER";
+        int yil = LocalDate.now().getYear();
+
+        // 12 elemanli dizi: 0. eleman ocak, 11. eleman aralik
+        double[] aylik = new double[12];
+        for(Islem islem : yonetici.gecmisiGetir().diziyeCevir()) {
+            if(islem.turGetir().equals(aranan) && islem.tarihGetir().getYear() == yil) {
+                int ay = islem.tarihGetir().getMonthValue() - 1;
+                aylik[ay] += islem.tutarGetir();
+            }
+        }
+
+        // seri ilk seferde bir kere olusturulur, sonra sadece degerleri degisir
+        // (seriyi silip yeniden eklemek javafx'te aylarin kaymasina yol aciyor)
+        String[] ayAdlari = {"Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"};
+        if(harcamaGrafigi.getData().isEmpty()) {
+            XYChart.Series<String, Number> yeniSeri = new XYChart.Series<>();
+            for(int i = 0; i < 12; i++) {
+                yeniSeri.getData().add(new XYChart.Data<>(ayAdlari[i], 0));
+            }
+            harcamaGrafigi.getData().add(yeniSeri);
+        }
+        XYChart.Series<String, Number> seri = harcamaGrafigi.getData().get(0);
+
+        // renkler: gider mor, gelir yesil
+        String renk = gelirMi ? "#067647" : "#4318FF";
+        seri.getNode().lookup(".chart-series-area-line").setStyle("-fx-stroke: " + renk + "; -fx-stroke-width: 2px;");
+        seri.getNode().lookup(".chart-series-area-fill").setStyle("-fx-fill: " + renk + "22;");
+
+        // her noktanin degerini, rengini ve ustune gelince cikan kutusunu ayarlar
+        Locale tr = Locale.forLanguageTag("tr-TR");
+        for(int i = 0; i < 12; i++) {
+            XYChart.Data<String, Number> nokta = seri.getData().get(i);
+            nokta.setYValue(aylik[i]);
+            nokta.getNode().setStyle("-fx-background-color: " + renk + ", white;");
+            Tooltip kutu = new Tooltip(ayAdlari[i] + ": " + String.format(tr, "%,.2f ₺", aylik[i]));
+            kutu.setShowDelay(Duration.millis(100));
+            Tooltip.install(nokta.getNode(), kutu);
+        }
     }
 
     //siralama butonuna basinca listenin yonunu degistirir
