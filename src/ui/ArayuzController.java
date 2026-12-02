@@ -15,6 +15,9 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.Node;
+import javafx.scene.control.DateCell;
+import javafx.scene.control.skin.DatePickerSkin;
 import managers.Islem;
 import managers.IslemGecmisiYoneticisi;
 import managers.IslemGecmisi;
@@ -43,6 +46,45 @@ public class ArayuzController {
         turKutusu.getItems().addAll("GELIR", "GIDER");
         turKutusu.setValue("GIDER");
         tarihSecici.setValue(LocalDate.now());
+        // takvimdeki her gun kutusunun gorunumu
+        tarihSecici.setDayCellFactory(takvim -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate gun, boolean bos) {
+                super.updateItem(gun, bos);
+                if(bos || gun == null) return;
+
+                String temel = "-fx-background-radius: 8; -fx-alignment: center; -fx-padding: 4; -fx-pref-width: 36; -fx-min-width: 36; -fx-pref-height: 32;";
+                if(gun.equals(tarihSecici.getValue())) {
+                    // secili gunL: mor zemin, beyaz yazi
+                    setStyle(temel+"-fx-background-color: #4318FF; -fx-text-fill: white; -fx-font-weight: bold;");
+                }else if(gun.equals(LocalDate.now())) {
+                    // bugun: mor cerceve
+                    setStyle(temel+"-fx-background-color: white; -fx-text-fill: #4318FF; -fx-border-color: #4318FF; -fx-border-radius: 8;");
+                }else if(getStyleClass().contains("previous-month") || getStyleClass().contains("next-month")) {
+                    // onceki veya sonraki aya ait gun: soluk gri yapiyoruz
+                    setStyle(temel+"-fx-background-color: white; -fx-text-fill: #B0B7C3;");
+                }else {
+                    // diger gunler: beyaz zemin, koyu yazi
+                    setStyle(temel+"-fx-background-color: white; -fx-text-fill: #1B2559;");
+                }
+            }
+        });
+
+        // takvim acilinca ust kismi (ay ve yil) ve gun adlarini sade yap
+        tarihSecici.setOnShown(olay -> {
+            Node takvim = ((DatePickerSkin) tarihSecici.getSkin()).getPopupContent();
+            takvim.setStyle("-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 8;");
+            for(Node n : takvim.lookupAll(".month-year-pane"))
+                n.setStyle("-fx-background-color: white;");
+            for(Node n : takvim.lookupAll(".spinner-label"))
+                n.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold; -fx-font-size: 13px;");
+            for(Node n : takvim.lookupAll(".left-arrow"))
+                n.setStyle("-fx-background-color: #1B2559;");
+            for(Node n : takvim.lookupAll(".right-arrow"))
+                n.setStyle("-fx-background-color: #1B2559;");
+            for(Node n : takvim.lookupAll(".day-name-cell"))
+                n.setStyle("-fx-background-color: white; -fx-text-fill: #A3AED0;");
+        });
         listeyiGuncelle();
     }
 
