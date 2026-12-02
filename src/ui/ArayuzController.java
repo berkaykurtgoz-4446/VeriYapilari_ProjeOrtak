@@ -112,7 +112,7 @@ public class ArayuzController {
 
         Label tur = new Label(gelir ? "GELİR" : "GİDER");
         tur.setPrefWidth(90);
-        tur.setStyle(yaziStili);
+        tur.setStyle("-fx-text-fill: "+renk+"; -fx-font-weight: bold;");
 
         Label aciklama = new Label(islem.aciklamaGetir());
         aciklama.setMaxWidth(Double.MAX_VALUE);
