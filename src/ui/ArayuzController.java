@@ -1,14 +1,23 @@
 package ui;
 
 import java.io.IOException;
+import java.util.Locale;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
-import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
+import javafx.geometry.Pos;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+import javafx.scene.Node;
+import javafx.scene.control.DateCell;
+import javafx.scene.control.skin.DatePickerSkin;
 import managers.Islem;
 import managers.IslemGecmisiYoneticisi;
 import managers.IslemGecmisi;
@@ -20,10 +29,10 @@ public class ArayuzController {
     @FXML private DatePicker tarihSecici;
     @FXML private TextField aciklamaAlani;
     @FXML private Button geriAlButonu;
-    @FXML private ListView<String> islemListesi;
     @FXML private TextField aramaAlani;
     @FXML private Button siralamaButonu;
     @FXML private Label bilgiEtiketi;
+    @FXML private VBox islemSatirlari;
 
     // liste hangi yonde gosteriliyor
     private boolean yenidenEskiye = false;
@@ -37,6 +46,45 @@ public class ArayuzController {
         turKutusu.getItems().addAll("GELIR", "GIDER");
         turKutusu.setValue("GIDER");
         tarihSecici.setValue(LocalDate.now());
+        // takvimdeki her gun kutusunun gorunumu
+        tarihSecici.setDayCellFactory(takvim -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate gun, boolean bos) {
+                super.updateItem(gun, bos);
+                if(bos || gun == null) return;
+
+                String temel = "-fx-background-radius: 8; -fx-alignment: center; -fx-padding: 4; -fx-pref-width: 36; -fx-min-width: 36; -fx-pref-height: 32;";
+                if(gun.equals(tarihSecici.getValue())) {
+                    // secili gunL: mor zemin, beyaz yazi
+                    setStyle(temel+"-fx-background-color: #4318FF; -fx-text-fill: white; -fx-font-weight: bold;");
+                }else if(gun.equals(LocalDate.now())) {
+                    // bugun: mor cerceve
+                    setStyle(temel+"-fx-background-color: white; -fx-text-fill: #4318FF; -fx-border-color: #4318FF; -fx-border-radius: 8;");
+                }else if(getStyleClass().contains("previous-month") || getStyleClass().contains("next-month")) {
+                    // onceki veya sonraki aya ait gun: soluk gri yapiyoruz
+                    setStyle(temel+"-fx-background-color: white; -fx-text-fill: #B0B7C3;");
+                }else {
+                    // diger gunler: beyaz zemin, koyu yazi
+                    setStyle(temel+"-fx-background-color: white; -fx-text-fill: #1B2559;");
+                }
+            }
+        });
+
+        // takvim acilinca ust kismi (ay ve yil) ve gun adlarini sade yap
+        tarihSecici.setOnShown(olay -> {
+            Node takvim = ((DatePickerSkin) tarihSecici.getSkin()).getPopupContent();
+            takvim.setStyle("-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 8;");
+            for(Node n : takvim.lookupAll(".month-year-pane"))
+                n.setStyle("-fx-background-color: white;");
+            for(Node n : takvim.lookupAll(".spinner-label"))
+                n.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold; -fx-font-size: 13px;");
+            for(Node n : takvim.lookupAll(".left-arrow"))
+                n.setStyle("-fx-background-color: #1B2559;");
+            for(Node n : takvim.lookupAll(".right-arrow"))
+                n.setStyle("-fx-background-color: #1B2559;");
+            for(Node n : takvim.lookupAll(".day-name-cell"))
+                n.setStyle("-fx-background-color: white; -fx-text-fill: #A3AED0;");
+        });
         listeyiGuncelle();
     }
 
@@ -60,19 +108,17 @@ public class ArayuzController {
 
     // listeyi secilen yone gore bastan doldurur, alttaki bilgileri gunceller
     private void listeyiGuncelle() {
-        islemListesi.getItems().clear();
+        islemSatirlari.getChildren().clear();
         IslemGecmisi gecmis = yonetici.gecmisiGetir();
 
-        if(gecmis.bosMu()) {
-            islemListesi.getItems().add("Henuz islem yok");
-        }
+        if(gecmis.bosMu()) islemSatirlari.getChildren().add(new Label("Henüz işlem yok"));
 
         Islem[] islemler;
         if(yenidenEskiye) islemler = gecmis.tersDiziyeCevir(); //sondan basa gezer
         else islemler = gecmis.diziyeCevir(); //bastan sona gezer
 
         for(Islem islem : islemler) {
-            islemListesi.getItems().add(islem.toString());
+            islemSatirlari.getChildren().add(satirOlustur(islem));
         }
 
         String bilgi = "Toplam islem: "+gecmis.boyut() + " | Geri alinabilecek islem: "+ yonetici.geriAlinabilecekSayi();
@@ -83,6 +129,46 @@ public class ArayuzController {
         bilgiEtiketi.setText(bilgi);
 
         geriAlButonu.setDisable(!yonetici.geriAlinabilirMi());
+    }
+
+    // bir islemi tablo satiri gibi gorunen yatay bir kutuya cevirir
+    private HBox satirOlustur(Islem islem) {
+        boolean gelir = islem.turGetir().equals("GELIR");
+        String renk = gelir ? "#067647" : "#D92D20"; // gelir yesil, gider kirmizi
+        String yaziStili = "-fx-text-fill: #1B2559; -fx-font-weight: bold;"; // koyu lacivert ve kalin
+
+        Region kare = new Region(); // satirin basindaki renkli kare
+        kare.setMinSize(12, 12);
+        kare.setMaxSize(12, 12);
+        kare.setStyle("-fx-background-color: " + renk + "; -fx-background-radius: 3;");
+
+        Label no = new Label("#" + islem.idGetir());
+        no.setStyle(yaziStili);
+        HBox noKutusu = new HBox(8, kare, no);
+        noKutusu.setAlignment(Pos.CENTER_LEFT);
+        noKutusu.setPrefWidth(90);
+
+        Label tarih = new Label(islem.tarihGetir().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")));
+        tarih.setPrefWidth(110);
+        tarih.setStyle(yaziStili);
+
+        Label tur = new Label(gelir ? "GELİR" : "GİDER");
+        tur.setPrefWidth(90);
+        tur.setStyle("-fx-text-fill: "+renk+"; -fx-font-weight: bold;");
+
+        Label aciklama = new Label(islem.aciklamaGetir());
+        aciklama.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(aciklama, Priority.ALWAYS); // aciklama kalan butun genisligi kaplar
+        aciklama.setStyle(yaziStili);
+
+        Label tutar = new Label((gelir ? "+" : "-") + String.format(Locale.forLanguageTag("tr-TR"), "%,.2f ₺", islem.tutarGetir()));
+        tutar.setPrefWidth(150);
+        tutar.setStyle("-fx-text-fill: " + renk + "; -fx-font-weight: bold;");
+
+        HBox satir = new HBox(10, noKutusu, tarih, tur, aciklama, tutar);
+        satir.setAlignment(Pos.CENTER_LEFT);
+        satir.setStyle("-fx-padding: 12; -fx-background-color: white; -fx-border-color: transparent transparent #F1F3F7 transparent;");
+        return satir;
     }
 
     //siralama butonuna basinca listenin yonunu degistirir
@@ -106,12 +192,12 @@ public class ArayuzController {
         try {
             int id = Integer.parseInt(metin);
             Islem bulunan = yonetici.gecmisiGetir().bul(id);
-            islemListesi.getItems().clear();
-            if(bulunan == null) islemListesi.getItems().add(id+" numarali islem bulunamadi");
-            else islemListesi.getItems().add(bulunan.toString());
+            islemSatirlari.getChildren().clear();
+            if(bulunan == null) islemSatirlari.getChildren().add(new Label(id + " numaralı işlem bulunamadı"));
+            else islemSatirlari.getChildren().add(satirOlustur(bulunan));
         }catch(NumberFormatException e) {
-            islemListesi.getItems().clear();
-            islemListesi.getItems().add("Lutfen islem numarasi girin");
+            islemSatirlari.getChildren().clear();
+            islemSatirlari.getChildren().add(new Label("Lütfen işlem numarası girin"));
         }
     }
 
