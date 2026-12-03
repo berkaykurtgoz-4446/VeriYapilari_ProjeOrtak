@@ -2,7 +2,6 @@ package ui;
 
 import java.io.IOException;
 import java.util.Locale;
-import javafx.util.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import javafx.fxml.FXML;
@@ -17,11 +16,9 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.Node;
-import javafx.scene.chart.AreaChart;
-import javafx.scene.chart.XYChart;
-import javafx.scene.control.Tooltip;
 import javafx.scene.control.DateCell;
 import javafx.scene.control.skin.DatePickerSkin;
+import javafx.scene.paint.Color;
 import managers.Islem;
 import managers.IslemGecmisiYoneticisi;
 import managers.IslemGecmisi;
@@ -45,7 +42,7 @@ public class ArayuzController {
     @FXML private Label bakiyeEtiketi;
     @FXML private Label toplamGelirEtiketi;
     @FXML private Label toplamGiderEtiketi;
-    @FXML private AreaChart<String, Number> harcamaGrafigi;
+    @FXML private AylikGrafik harcamaGrafigi;
     @FXML private ComboBox<String> grafikTuru;
 
     // liste hangi yonde gosteriliyor
@@ -253,33 +250,9 @@ public class ArayuzController {
             }
         }
 
-        // seri ilk seferde bir kere olusturulur, sonra sadece degerleri degisir
-        // (seriyi silip yeniden eklemek javafx'te aylarin kaymasina yol aciyor)
-        String[] ayAdlari = {"Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"};
-        if(harcamaGrafigi.getData().isEmpty()) {
-            XYChart.Series<String, Number> yeniSeri = new XYChart.Series<>();
-            for(int i = 0; i < 12; i++) {
-                yeniSeri.getData().add(new XYChart.Data<>(ayAdlari[i], 0));
-            }
-            harcamaGrafigi.getData().add(yeniSeri);
-        }
-        XYChart.Series<String, Number> seri = harcamaGrafigi.getData().get(0);
-
-        // renkler: gider mor, gelir yesil
-        String renk = gelirMi ? "#067647" : "#4318FF";
-        seri.getNode().lookup(".chart-series-area-line").setStyle("-fx-stroke: " + renk + "; -fx-stroke-width: 2px;");
-        seri.getNode().lookup(".chart-series-area-fill").setStyle("-fx-fill: " + renk + "22;");
-
-        // her noktanin degerini, rengini ve ustune gelince cikan kutusunu ayarlar
-        Locale tr = Locale.forLanguageTag("tr-TR");
-        for(int i = 0; i < 12; i++) {
-            XYChart.Data<String, Number> nokta = seri.getData().get(i);
-            nokta.setYValue(aylik[i]);
-            nokta.getNode().setStyle("-fx-background-color: " + renk + ", white;");
-            Tooltip kutu = new Tooltip(ayAdlari[i] + ": " + String.format(tr, "%,.2f ₺", aylik[i]));
-            kutu.setShowDelay(Duration.millis(100));
-            Tooltip.install(nokta.getNode(), kutu);
-        }
+        // hesaplanan 12 aylik degerleri grafige verir, grafik kendini cizer
+        if(gelirMi) harcamaGrafigi.veriVer(aylik, Color.web("#067647"), "Gelir");
+        else harcamaGrafigi.veriVer(aylik, Color.web("#4318FF"), "Gider");
     }
 
     //siralama butonuna basinca listenin yonunu degistirir
