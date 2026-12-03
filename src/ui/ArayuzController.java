@@ -18,6 +18,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.Node;
 import javafx.scene.control.DateCell;
 import javafx.scene.control.skin.DatePickerSkin;
+import javafx.scene.paint.Color;
 import managers.Islem;
 import managers.IslemGecmisiYoneticisi;
 import managers.IslemGecmisi;
@@ -33,6 +34,16 @@ public class ArayuzController {
     @FXML private Button siralamaButonu;
     @FXML private Label bilgiEtiketi;
     @FXML private VBox islemSatirlari;
+    @FXML private VBox genelBakisSayfasi;
+    @FXML private VBox islemlerSayfasi;
+    @FXML private Button genelBakisMenu;
+    @FXML private Button islemlerMenu;
+    @FXML private VBox sonIslemSatirlari;
+    @FXML private Label bakiyeEtiketi;
+    @FXML private Label toplamGelirEtiketi;
+    @FXML private Label toplamGiderEtiketi;
+    @FXML private AylikGrafik harcamaGrafigi;
+    @FXML private ComboBox<String> grafikTuru;
 
     // liste hangi yonde gosteriliyor
     private boolean yenidenEskiye = false;
@@ -45,6 +56,9 @@ public class ArayuzController {
         yonetici = new IslemGecmisiYoneticisi("islemler.btc");
         turKutusu.getItems().addAll("GELIR", "GIDER");
         turKutusu.setValue("GIDER");
+        grafikTuru.getItems().addAll("Giderler", "Gelirler");
+        grafikTuru.setValue("Giderler");
+        grafikTuru.setOnAction(olay -> grafigiGuncelle());
         tarihSecici.setValue(LocalDate.now());
         // takvimdeki her gun kutusunun gorunumu
         tarihSecici.setDayCellFactory(takvim -> new DateCell() {
@@ -129,6 +143,28 @@ public class ArayuzController {
         bilgiEtiketi.setText(bilgi);
 
         geriAlButonu.setDisable(!yonetici.geriAlinabilirMi());
+
+        // genel bakistaki son islemler karti: listeyi sondan basa gezip ilk 5 islemi alir
+        sonIslemSatirlari.getChildren().clear();
+        if(gecmis.bosMu()) sonIslemSatirlari.getChildren().add(new Label("Henüz işlem yok"));
+        Islem[] tersten = gecmis.tersDiziyeCevir();
+        for(int i=0; i<tersten.length && i<5; i++) {
+            sonIslemSatirlari.getChildren().add(satirOlustur(tersten[i]));
+        }
+
+        // bakiye karti: tum islemleri bastan sona gezip gelir ve gideri ayri toplar
+        double toplamGelir = 0;
+        double toplamGider = 0;
+        for(Islem islem : gecmis.diziyeCevir()) {
+            if(islem.turGetir().equals("GELIR")) toplamGelir += islem.tutarGetir();
+            else toplamGider += islem.tutarGetir();
+        }
+
+        Locale tr = Locale.forLanguageTag("tr-TR");
+        toplamGelirEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir));
+        toplamGiderEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGider));
+        bakiyeEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider));
+        grafigiGuncelle();
     }
 
     // bir islemi tablo satiri gibi gorunen yatay bir kutuya cevirir
@@ -169,6 +205,54 @@ public class ArayuzController {
         satir.setAlignment(Pos.CENTER_LEFT);
         satir.setStyle("-fx-padding: 12; -fx-background-color: white; -fx-border-color: transparent transparent #F1F3F7 transparent;");
         return satir;
+    }
+
+    // menudeki Genel Bakis butonuna basinca calisir
+    @FXML
+    public void genelBakisSekmesineGec() {
+        sayfaGoster(genelBakisSayfasi, genelBakisMenu);
+    }
+
+    // menudeki Islemler butonuna basinca calisir
+    @FXML
+    public void islemlerSekmesineGec() {
+        sayfaGoster(islemlerSayfasi, islemlerMenu);
+    }
+
+    // tum sayfalari gizler, sadece verilen sayfayi gosterir ve menude onu secili yapar
+    private void sayfaGoster(VBox sayfa, Button menu) {
+        genelBakisSayfasi.setVisible(false);
+        genelBakisSayfasi.setManaged(false);
+        islemlerSayfasi.setVisible(false);
+        islemlerSayfasi.setManaged(false);
+        sayfa.setVisible(true);
+        sayfa.setManaged(true);
+
+        String normal = "-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-background-radius: 10;";
+        String secili = "-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-background-radius: 10;";
+        genelBakisMenu.setStyle(normal);
+        islemlerMenu.setStyle(normal);
+        menu.setStyle(secili);
+    }
+
+    // bu yilin islemlerini ay ay toplayip grafige cizer
+    private void grafigiGuncelle() {
+        boolean gelirMi = grafikTuru.getValue().equals("Gelirler");
+        String aranan = gelirMi ? "GELIR" : "GIDER";
+        int yil = LocalDate.now().getYear();
+
+        // 12 elemanli dizi: 0. eleman ocak, 11. eleman aralik
+        double[] aylik = new double[12];
+        for(Islem islem : yonetici.gecmisiGetir().diziyeCevir()) {
+            if(islem.turGetir().equals(aranan) && islem.tarihGetir().getYear() == yil) {
+                int ay = islem.tarihGetir().getMonthValue() - 1;
+                aylik[ay] += islem.tutarGetir();
+            }
+        }
+
+        // hesaplanan 12 aylik degerleri grafige verir, grafik kendini cizer
+        if(gelirMi) harcamaGrafigi.veriVer(aylik, Color.web("#067647"), "Gelir");
+        else harcamaGrafigi.veriVer(aylik, Color.web("#4318FF"), "Gider");
     }
 
     //siralama butonuna basinca listenin yonunu degistirir
