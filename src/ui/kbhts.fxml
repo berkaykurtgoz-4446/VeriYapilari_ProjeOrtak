@@ -440,11 +440,7 @@
                                     <Label prefWidth="150.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="TUTAR" />
                                  </children>
                               </HBox>
-                              <ScrollPane fitToWidth="true" minHeight="300.0" prefHeight="300.0" style="-fx-background-color: transparent; -fx-background: white;">
-                                 <content>
-                                    <VBox fx:id="islemSatirlari" />
-                                 </content>
-                              </ScrollPane>
+                              <VBox fx:id="islemSatirlari" />
                            </children>
                         </VBox>
                         <Label fx:id="bilgiEtiketi" style="-fx-text-fill: #6B7280;" />
