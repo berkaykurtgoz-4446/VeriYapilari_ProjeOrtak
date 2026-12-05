@@ -100,6 +100,7 @@ public class ArayuzController {
                 n.setStyle("-fx-background-color: white; -fx-text-fill: #A3AED0;");
         });
         listeyiGuncelle();
+        genelBakisSekmesineGec(); // acilista genel bakis secili gorunsun
     }
 
     // ekle butonuna basinca calisir
@@ -228,8 +229,9 @@ public class ArayuzController {
         sayfa.setVisible(true);
         sayfa.setManaged(true);
 
-        String normal = "-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-background-radius: 10;";
-        String secili = "-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-background-radius: 10;";
+        // normal: seffaf zemin, gri yazi | secili: acik mavi zemin, solda mor cizgi, kalin mor yazi
+        String normal = "-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-font-size: 16px; -fx-font-weight: normal; -fx-border-width: 0 0 0 4; -fx-background-radius: 0 10 10 0;";
+        String secili = "-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-font-size: 16px; -fx-font-weight: bold; -fx-border-color: transparent transparent transparent #4318FF; -fx-border-width: 0 0 0 4; -fx-background-radius: 0 10 10 0;";
         genelBakisMenu.setStyle(normal);
         islemlerMenu.setStyle(normal);
         menu.setStyle(secili);
