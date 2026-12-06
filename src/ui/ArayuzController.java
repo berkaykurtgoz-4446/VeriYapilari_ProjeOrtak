@@ -351,7 +351,7 @@ public class ArayuzController {
 
         // hesaplanan 12 aylik degerleri grafige verir, grafik kendini cizer
         if(gelirMi) harcamaGrafigi.veriVer(aylik, Color.web("#067647"), "Gelir");
-        else harcamaGrafigi.veriVer(aylik, Color.web("#4318FF"), "Gider");
+        else harcamaGrafigi.veriVer(aylik, Color.web("#D92D20"), "Gider"); // gider kirmizi (listedeki ve kartlardaki renkle ayni)
     }
 
     //siralama butonuna basinca listenin yonunu degistirir
