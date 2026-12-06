@@ -388,7 +388,20 @@
                                     <Button mnemonicParsing="false" onAction="#islemlerSekmesineGec" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-background-radius: 10;" text="Tümünü gör" />
                                  </children>
                               </HBox>
-                              <VBox fx:id="sonIslemSatirlari" />
+                              <VBox>
+                                 <children>
+                                    <HBox spacing="10.0" style="-fx-padding: 0 12 10 12; -fx-border-color: transparent transparent #E5E7EB transparent;">
+                                       <children>
+                                          <Label prefWidth="90.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="NO" />
+                                          <Label prefWidth="110.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="TARİH" />
+                                          <Label prefWidth="90.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="TÜR" />
+                                          <Label maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="AÇIKLAMA" />
+                                          <Label prefWidth="150.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="TUTAR" />
+                                       </children>
+                                    </HBox>
+                                    <VBox fx:id="sonIslemSatirlari" />
+                                 </children>
+                              </VBox>
                            </children>
                         </VBox>
                      </children>
