@@ -427,6 +427,34 @@
                               <Button fx:id="siralamaButonu" mnemonicParsing="false" onAction="#siralamaDegistir" prefHeight="40.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-background-radius: 10;" text="Yeniden Eskiye" />
                            </children>
                         </HBox>
+                        <HBox spacing="15.0">
+                           <children>
+                              <VBox prefWidth="200.0" spacing="6.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #F4F7FE; -fx-background-radius: 14; -fx-padding: 16;">
+                                 <children>
+                                    <Label style="-fx-text-fill: #A3AED0;" text="Listelenen işlem" />
+                                    <Label fx:id="ozetIslemSayisi" style="-fx-text-fill: #1B2559; -fx-font-size: 22px; -fx-font-weight: bold;" text="0" />
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="200.0" spacing="6.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #F4F7FE; -fx-background-radius: 14; -fx-padding: 16;">
+                                 <children>
+                                    <Label style="-fx-text-fill: #A3AED0;" text="Toplam gelir" />
+                                    <Label fx:id="ozetToplamGelir" style="-fx-text-fill: #067647; -fx-font-size: 22px; -fx-font-weight: bold;" text="0,00 ₺" />
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="200.0" spacing="6.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #F4F7FE; -fx-background-radius: 14; -fx-padding: 16">
+                                 <children>
+                                    <Label style="-fx-text-fill: #A3AED0;" text="Toplam gider" />
+                                    <Label fx:id="ozetToplamGider" style="-fx-text-fill: #D92D20; -fx-font-size: 22px; -fx-font-weight: bold;" text="0,00 ₺" />
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="200.0" spacing="6.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #F4F7FE; -fx-background-radius: 14; -fx-padding: 16;">
+                                 <children>
+                                    <Label style="-fx-text-fill: #A3AED0;" text="Net (gelir − gider)" />
+                                    <Label fx:id="ozetNet" style="-fx-text-fill: #1B2559; -fx-font-size: 22px; -fx-font-weight: bold;" text="0,00 ₺" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
                         <VBox>
                            <children>
                               <HBox spacing="10.0" style="-fx-padding: 0 12 10 12; -fx-border-color: transparent transparent #E5E7EB transparent;">
@@ -441,7 +469,6 @@
                               <VBox fx:id="islemSatirlari" />
                            </children>
                         </VBox>
-                        <Label fx:id="bilgiEtiketi" style="-fx-text-fill: #6B7280;" />
                      </children>
                   </VBox>
                </children>

@@ -11,6 +11,7 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.control.Tooltip;
 import javafx.geometry.Pos;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -33,7 +34,6 @@ public class ArayuzController {
     @FXML private Button geriAlButonu;
     @FXML private TextField aramaAlani;
     @FXML private Button siralamaButonu;
-    @FXML private Label bilgiEtiketi;
     @FXML private VBox islemSatirlari;
     @FXML private VBox genelBakisSayfasi;
     @FXML private VBox islemlerSayfasi;
@@ -53,6 +53,10 @@ public class ArayuzController {
     @FXML private Label durumBaslikEtiketi;
     @FXML private Label harcamaOraniEtiketi;
     @FXML private ProgressBar harcamaCubugu;
+    @FXML private Label ozetIslemSayisi;
+    @FXML private Label ozetToplamGelir;
+    @FXML private Label ozetToplamGider;
+    @FXML private Label ozetNet;
 
     // liste hangi yonde gosteriliyor
     private boolean yenidenEskiye = false;
@@ -145,13 +149,13 @@ public class ArayuzController {
             islemSatirlari.getChildren().add(satirOlustur(islem));
         }
 
-        String bilgi = "Toplam islem: "+gecmis.boyut() + " | Geri alinabilecek islem: "+ yonetici.geriAlinabilecekSayi();
-
-        Islem siradaki = yonetici.siradakiGeriAlinacak();
-
-        if(siradaki != null) bilgi+= " Siradaki geri alinacak: #"+siradaki.idGetir();
-        bilgiEtiketi.setText(bilgi);
-
+        // geri al butonu: yigindaki islem sayisini yazar, ustune gelince siradaki islemi gosterir
+        int geriAlinabilecek=yonetici.geriAlinabilecekSayi();
+        Islem siradaki=yonetici.siradakiGeriAlinacak();
+        if(geriAlinabilecek>0) geriAlButonu.setText("Geri Al ("+geriAlinabilecek+")");
+        else geriAlButonu.setText("Geri Al");
+        if(siradaki!=null) geriAlButonu.setTooltip(new Tooltip("Sıradaki geri alınacak: #"+siradaki.idGetir()+" "+siradaki.aciklamaGetir()));
+        else geriAlButonu.setTooltip(null);
         geriAlButonu.setDisable(!yonetici.geriAlinabilirMi());
 
         // genel bakistaki son islemler karti: listeyi sondan basa gezip ilk 5 islemi alir
@@ -174,6 +178,13 @@ public class ArayuzController {
         toplamGelirEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir));
         toplamGiderEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGider));
         bakiyeEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider));
+
+        // islemler sayfasindaki ozet kartlari (bakiye kartindaki toplamlar tekrar kullaniliyor)
+        ozetIslemSayisi.setText(String.valueOf(gecmis.boyut()));
+        ozetToplamGelir.setText(String.format(tr, "%,.2f ₺", toplamGelir));
+        ozetToplamGider.setText(String.format(tr, "%,.2f ₺", toplamGider));
+        ozetNet.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider));
+
         ayOzetiniGuncelle(gecmis);
         grafigiGuncelle();
     }
