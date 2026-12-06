@@ -242,6 +242,13 @@ public class ArayuzController {
         sayfaGoster(genelBakisSayfasi, genelBakisMenu);
     }
 
+    // sag ustteki "+ Yeni Islem" butonuna basinca calisir
+    @FXML
+    public void yeniIslemTiklandi() {
+        islemlerSekmesineGec(); // islemler sayfasini acar ve menude secili yapar
+        tutarAlani.requestFocus(); // imleci tutar kutusuna getirir, kullanici hemen yazabilir
+    }
+
     // menudeki Islemler butonuna basinca calisir
     @FXML
     public void islemlerSekmesineGec() {

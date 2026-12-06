@@ -138,7 +138,7 @@
                   <HBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="200.0" spacing="20.0">
                      <children>
                         <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-                        <Button maxWidth="130.0" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #4318FF; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-weight: bold;" text="+ Yeni bütçe" />
+                        <Button mnemonicParsing="false" onAction="#yeniIslemTiklandi" prefHeight="40.0" style="-fx-background-color: #4318FF; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-weight: bold; -fx-padding: 0 18 0 18;" text="+ Yeni İşlem" />
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@images/zil.png" />
