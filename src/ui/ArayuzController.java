@@ -10,6 +10,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.geometry.Pos;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -44,6 +45,14 @@ public class ArayuzController {
     @FXML private Label toplamGiderEtiketi;
     @FXML private AylikGrafik harcamaGrafigi;
     @FXML private ComboBox<String> grafikTuru;
+    @FXML private Label buAyGiderEtiketi;
+    @FXML private Label buAyIslemEtiketi;
+    @FXML private Label gecenAyEtiketi;
+    @FXML private Label netTasarrufEtiketi;
+    @FXML private Label tasarrufOraniEtiketi;
+    @FXML private Label durumBaslikEtiketi;
+    @FXML private Label harcamaOraniEtiketi;
+    @FXML private ProgressBar harcamaCubugu;
 
     // liste hangi yonde gosteriliyor
     private boolean yenidenEskiye = false;
@@ -165,6 +174,7 @@ public class ArayuzController {
         toplamGelirEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir));
         toplamGiderEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGider));
         bakiyeEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider));
+        ayOzetiniGuncelle(gecmis);
         grafigiGuncelle();
     }
 
@@ -235,6 +245,75 @@ public class ArayuzController {
         genelBakisMenu.setStyle(normal);
         islemlerMenu.setStyle(normal);
         menu.setStyle(secili);
+    }
+
+    // ustteki 3 karti bu ayin islemlerine gore doldurur
+    private void ayOzetiniGuncelle(IslemGecmisi gecmis) {
+        LocalDate bugun = LocalDate.now();
+        LocalDate gecenAy = bugun.minusMonths(1);
+        double buAyGelir = 0;
+        double buAyGider = 0;
+        double gecenAyGider = 0;
+        int buAyIslemSayisi=0;
+
+        // listeyi bastan sona gezip bu ayin ve gecen ayin tutarlarini ayri ayri toplar
+        for(Islem islem : gecmis.diziyeCevir()) {
+            LocalDate tarih = islem.tarihGetir();
+            boolean gelir = islem.turGetir().equals("GELIR");
+            if(tarih.getYear() == bugun.getYear() && tarih.getMonth() == bugun.getMonth()) {
+                buAyIslemSayisi++;
+                if(gelir) buAyGelir += islem.tutarGetir();
+                else buAyGider += islem.tutarGetir();
+            }else if(!gelir && tarih.getYear() == gecenAy.getYear() && tarih.getMonth() == gecenAy.getMonth()) {
+                gecenAyGider += islem.tutarGetir();
+            }
+        }
+
+        Locale tr = Locale.forLanguageTag("tr-TR");
+
+        // mavi kart: bu ay harcanan ve gecen aya gore degisim
+        buAyGiderEtiketi.setText(String.format(tr, "%,.2f ₺", buAyGider));
+        buAyIslemEtiketi.setText(buAyIslemSayisi + " işlem");
+        if(gecenAyGider == 0) {
+            gecenAyEtiketi.setText("Geçen ay gider kaydı yok");
+        }else {
+            double degisim = (buAyGider - gecenAyGider) / gecenAyGider * 100; // yuzde degisim
+            if(degisim<=0) gecenAyEtiketi.setText(String.format(tr, "Geçen aya göre %%%.0f az", -degisim));
+            else gecenAyEtiketi.setText(String.format(tr, "Geçen aya göre %%%.0f fazla", degisim));
+        }
+
+        // yesil kart: bu ay gelir - gider ve tasarruf orani
+        double net = buAyGelir-buAyGider;
+        netTasarrufEtiketi.setText(String.format(tr, "%,.2f ₺", net));
+        if(buAyGelir==0) tasarrufOraniEtiketi.setText("Bu ay gelir kaydı yok");
+        else if(net<0) tasarrufOraniEtiketi.setText("Giderler geliri aştı");
+        else tasarrufOraniEtiketi.setText(String.format(tr, "Tasarruf oranı: %%%.0f", net / buAyGelir * 100));
+
+        // sagdaki kart: gelirin yuzde kaci harcandi, orana gore renk ve mesaj
+        double oran;
+        if(buAyGelir ==0) oran=(buAyGider > 0) ? 1.01 : 0; //gelir yoksa: gider varsa asilmis say
+        else oran= buAyGider/buAyGelir;
+
+        if(buAyGelir==0) harcamaOraniEtiketi.setText("-");
+        else harcamaOraniEtiketi.setText(String.format(tr, "%%%.0f", oran * 100));
+        harcamaCubugu.setProgress(Math.min(oran,1)); //cubuk en fazla tam dolar
+
+        String renk;
+        String baslik;
+        if(oran>1) {
+            renk="#D92D20";
+            baslik="Gelirini aştın";
+        }else if(oran>=0.8) {
+            renk="#F79009";
+            baslik="Dikkat";
+        }else {
+            renk="#067647";
+            baslik="Yolundasın";
+        }
+
+        durumBaslikEtiketi.setText(baslik);
+        durumBaslikEtiketi.setStyle("-fx-text-fill: "+renk+"; -fx-font-size: 16px; -fx-font-weight: bold;");
+        harcamaCubugu.setStyle("-fx-accent: "+renk+";");
     }
 
     // bu yilin islemlerini ay ay toplayip grafige cizer
