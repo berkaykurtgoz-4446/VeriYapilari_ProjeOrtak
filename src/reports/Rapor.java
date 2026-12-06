@@ -1,8 +1,6 @@
 package reports;
 
-import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.List;
 import java.util.PriorityQueue;
 import managers.Islem;
 import managers.IslemGecmisi;
@@ -38,18 +36,19 @@ public class Rapor {
 		}
 		
 		//Şimdilik gecici yardımcı method 
-		List<Islem> islemler = gecmistenIslemleriTopla(gecmis);
-		islemlerdenHesapla(islemler);
+		Islem[] islemler = gecmis.diziyeCevir();
+		diziUzerindenHesapla(islemler);
 	}
 	
 	//Dışarıdanişlem listesi verildiğinde hesaplama yapar
-	public void islemlerdenHesapla(List<Islem> islemler) {
+	public void diziUzerindenHesapla(Islem[] islemler) {
 		sifirla();
 		if(islemler==null) {
 			return;
 		}
 		
-		for(Islem islem : islemler) {
+		for(int i=0; i< islemler.length; i++) {
+			Islem islem = islemler[i]; 
 			if(islemler==null) {
 				continue;
 			}
@@ -82,36 +81,22 @@ public class Rapor {
 		}
 	}
 	
-	//İşlem geçmişi paket içi ID aramasıyla veya mevcut kayıtlarla calisabilmesi icin yardımcı liste oluşturur.
-	private List<Islem> gecmistenIslemleriTopla(IslemGecmisi gecmis){
-		List<Islem> liste = new ArrayList<>();
-		int maxId = gecmis.enBuyukId();
-		for(int id=1; id <=maxId;id++) {
-			Islem bulunan= gecmis.bul(id); 
-			if(bulunan!=null) {
-				liste.add(bulunan);
-			}
-		}
-		return liste;
-	}
-	
-	//En yuksek N harcamayı Max-Heap sırasına göre döndürür.  
-	public List<Islem> enYuksekHarcamalariGetir(int adet){
-		List<Islem> sonuc = new ArrayList<Islem>();
+	// En yuksek adet harcamayi Islem[] dizisi olarak döndürür  
+	public Islem[] enYuksekHarcamalariGetir(int adet){
 		if(adet <= 0 || enYuksekHarcamaKuyrugu.isEmpty()) {
-			return sonuc;
+			return new Islem[0];
 		}
 		
 		PriorityQueue<Islem> kopyaKuyruk = new PriorityQueue<>(enYuksekHarcamaKuyrugu);
-		int sayac=0;
-		while(!kopyaKuyruk.isEmpty() && sayac < adet) {
-			sonuc.add(kopyaKuyruk.poll());
-			sayac++;
-		}
+		int alinacakSayi = Math.min(adet, kopyaKuyruk.size());
+		Islem[] sonuc = new Islem[alinacakSayi];
+		for(int i=0;i<alinacakSayi;i++) {
+			sonuc[i]= kopyaKuyruk.poll();
+		}	
 		return sonuc;
 	}
 	
-	public List<Islem> enYuksek5HarcamayiGetir(){
+	public Islem[] enYuksek5HarcamayiGetir(){
 		return enYuksekHarcamalariGetir(5);
 	}
 	
@@ -121,15 +106,15 @@ public class Rapor {
 		System.out.println("Toplam Gelir   : %.2f TL%n"+ toplamGelir);
 		System.out.println("Toplam Gider   : %.2f TL%n"+ toplamGider);
 		System.out.println("Bakiye         : %.2f TL%n"+ bakiye);
-		System.out.println("Tasarruf Orani : %.2f TL%n"+ tasarrufOrani);
+		System.out.println("Tasarruf Orani : %%%.2f%n"+ tasarrufOrani);
 		
 		System.out.println("\n--- En Yuksek 5 Harcama ---");
-		List<Islem> enYuksekler = enYuksek5HarcamayiGetir();
-		if(enYuksekler.isEmpty()) {
+		Islem[] enYuksekler = enYuksek5HarcamayiGetir();
+		if(enYuksekler.length == 0) {
 			System.out.println("Kayıtlı gider islemi bulunamadi");
 		}else {
-			for(int i=0;i < enYuksekler.size();i++) {
-				System.out.println((i + 1)+". "+enYuksekler.get(i));
+			for(int i=0;i < enYuksekler.length;i++) {
+				System.out.println((i + 1)+". "+enYuksekler[i]);
 			}
 		}
 		System.out.println("========================================");	
