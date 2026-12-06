@@ -24,18 +24,19 @@
 <BorderPane prefHeight="900.0" prefWidth="1440.0" style="-fx-background-color: #F4F7FE;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.ArayuzController">   <left>
       <VBox prefHeight="200.0" prefWidth="200.0" spacing="10.0" style="-fx-background-color: #FFFFFF;" BorderPane.alignment="CENTER">
          <children>
-            <Label text="Ortaklar">
+            <Label graphicTextGap="10.0" text="Ortaklar">
                <graphic>
-                  <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@images/logo.png" />
                      </image>
                   </ImageView>
                </graphic>
                <font>
-                  <Font name="System Bold" size="24.0" />
-               </font></Label>
-            <HBox prefHeight="100.0" prefWidth="200.0" />
+                  <Font name="System Bold" size="21.0" />
+               </font>
+            </Label>
+            <HBox prefHeight="30.0" prefWidth="200.0" />
             <Button fx:id="genelBakisMenu" onAction="#genelBakisSekmesineGec" alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="40.0" prefWidth="210.0" style="-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-background-radius: 10;" text="Genel Bakış">
                <graphic>
                   <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
