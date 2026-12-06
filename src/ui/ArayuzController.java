@@ -57,6 +57,7 @@ public class ArayuzController {
     @FXML private Label ozetToplamGelir;
     @FXML private Label ozetToplamGider;
     @FXML private Label ozetNet;
+    @FXML private HBox aramaKutusu;
 
     // liste hangi yonde gosteriliyor
     private boolean yenidenEskiye = false;
@@ -112,6 +113,20 @@ public class ArayuzController {
             for(Node n : takvim.lookupAll(".day-name-cell"))
                 n.setStyle("-fx-background-color: white; -fx-text-fill: #A3AED0;");
         });
+
+        // kutulara tiklaninca cerceve mor, cikinca gri olsun
+        // -fx-focus-color ve -fx-faint-focus-color: javafx'in kendi mavi odak cizgisini kapatir, sadece bizim mor cerceve gorunur
+        String yaziStili="-fx-background-color: white; -fx-background-radius: 3; -fx-border-radius: 3; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-border-color: ";
+        odakRengiEkle(tutarAlani, tutarAlani, yaziStili+"#C8CCD4;", yaziStili+"#4318FF;");
+        odakRengiEkle(aciklamaAlani, aciklamaAlani, yaziStili+"#C8CCD4;", yaziStili+"#4318FF;");
+        odakRengiEkle(tarihSecici, tarihSecici, yaziStili+"#C8CCD4;", yaziStili+"#4318FF;");
+
+        String turStili="-fx-background-color: #F4F7FE; -fx-background-radius: 10; -fx-border-radius: 10; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-border-color: ";
+        odakRengiEkle(turKutusu, turKutusu, turStili+"transparent;", turStili+"#4318FF;");
+
+        String aramaStili="-fx-background-color: white; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 0 12 0 12; -fx-border-color: ";
+        odakRengiEkle(aramaAlani, aramaKutusu, aramaStili+"#C8CCD4;", aramaStili+"#4318FF;");
+
         listeyiGuncelle();
         genelBakisSekmesineGec(); // acilista genel bakis secili gorunsun
     }
@@ -187,6 +202,15 @@ public class ArayuzController {
 
         ayOzetiniGuncelle(gecmis);
         grafigiGuncelle();
+    }
+
+    // odaklanan kutuya tiklaninca boyanan kutuya oda k stilini verir, kutudan cikinca normal stile dondurur
+    private void odakRengiEkle(Node odaklanan, Node boyanan, String normalStil, String odakStil) {
+        boyanan.setStyle(normalStil);
+        odaklanan.focusedProperty().addListener((ozellik, eskiDeger, odakli) -> {
+            if(odakli) boyanan.setStyle(odakStil);
+            else boyanan.setStyle(normalStil);
+        });
     }
 
     // liste bos oldugunda veya arama sonucu yoksa gosterilen gri bilgi yazisini olusturur
