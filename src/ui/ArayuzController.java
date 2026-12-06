@@ -139,7 +139,7 @@ public class ArayuzController {
         islemSatirlari.getChildren().clear();
         IslemGecmisi gecmis = yonetici.gecmisiGetir();
 
-        if(gecmis.bosMu()) islemSatirlari.getChildren().add(new Label("Henüz işlem yok"));
+        if(gecmis.bosMu()) islemSatirlari.getChildren().add(bilgiYazisi("Henüz işlem yok"));
 
         Islem[] islemler;
         if(yenidenEskiye) islemler = gecmis.tersDiziyeCevir(); //sondan basa gezer
@@ -160,7 +160,7 @@ public class ArayuzController {
 
         // genel bakistaki son islemler karti: listeyi sondan basa gezip ilk 5 islemi alir
         sonIslemSatirlari.getChildren().clear();
-        if(gecmis.bosMu()) sonIslemSatirlari.getChildren().add(new Label("Henüz işlem yok"));
+        if(gecmis.bosMu()) sonIslemSatirlari.getChildren().add(bilgiYazisi("Henüz işlem yok"));
         Islem[] tersten = gecmis.tersDiziyeCevir();
         for(int i=0; i<tersten.length && i<5; i++) {
             sonIslemSatirlari.getChildren().add(satirOlustur(tersten[i]));
@@ -187,6 +187,13 @@ public class ArayuzController {
 
         ayOzetiniGuncelle(gecmis);
         grafigiGuncelle();
+    }
+
+    // liste bos oldugunda veya arama sonucu yoksa gosterilen gri bilgi yazisini olusturur
+    private Label bilgiYazisi(String metin) {
+        Label yazi=new Label(metin);
+        yazi.setStyle("-fx-text-fill: #A3AED0; -fx-padding: 16 12 16 12;");
+        return yazi;
     }
 
     // bir islemi tablo satiri gibi gorunen yatay bir kutuya cevirir
@@ -369,11 +376,11 @@ public class ArayuzController {
             int id = Integer.parseInt(metin);
             Islem bulunan = yonetici.gecmisiGetir().bul(id);
             islemSatirlari.getChildren().clear();
-            if(bulunan == null) islemSatirlari.getChildren().add(new Label(id + " numaralı işlem bulunamadı"));
+            if(bulunan == null) islemSatirlari.getChildren().add(bilgiYazisi(id + " numaralı işlem bulunamadı"));
             else islemSatirlari.getChildren().add(satirOlustur(bulunan));
         }catch(NumberFormatException e) {
             islemSatirlari.getChildren().clear();
-            islemSatirlari.getChildren().add(new Label("Lütfen işlem numarası girin"));
+            islemSatirlari.getChildren().add(bilgiYazisi("Lütfen işlem numarası girin"));
         }
     }
 
