@@ -163,7 +163,6 @@
                                     <Font name="System Bold" size="24.0" />
                                  </font>
                               </Label>
-                              <Label style="-fx-text-fill: #A3AED0;" text="Kişisel finansınızı yönetin..." />
                            </children>
                         </VBox>
                         <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
