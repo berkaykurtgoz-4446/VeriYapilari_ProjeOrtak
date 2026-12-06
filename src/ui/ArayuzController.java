@@ -10,6 +10,8 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
+import javafx.scene.control.Tooltip;
 import javafx.geometry.Pos;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -32,7 +34,6 @@ public class ArayuzController {
     @FXML private Button geriAlButonu;
     @FXML private TextField aramaAlani;
     @FXML private Button siralamaButonu;
-    @FXML private Label bilgiEtiketi;
     @FXML private VBox islemSatirlari;
     @FXML private VBox genelBakisSayfasi;
     @FXML private VBox islemlerSayfasi;
@@ -44,6 +45,19 @@ public class ArayuzController {
     @FXML private Label toplamGiderEtiketi;
     @FXML private AylikGrafik harcamaGrafigi;
     @FXML private ComboBox<String> grafikTuru;
+    @FXML private Label buAyGiderEtiketi;
+    @FXML private Label buAyIslemEtiketi;
+    @FXML private Label gecenAyEtiketi;
+    @FXML private Label netTasarrufEtiketi;
+    @FXML private Label tasarrufOraniEtiketi;
+    @FXML private Label durumBaslikEtiketi;
+    @FXML private Label harcamaOraniEtiketi;
+    @FXML private ProgressBar harcamaCubugu;
+    @FXML private Label ozetIslemSayisi;
+    @FXML private Label ozetToplamGelir;
+    @FXML private Label ozetToplamGider;
+    @FXML private Label ozetNet;
+    @FXML private HBox aramaKutusu;
 
     // liste hangi yonde gosteriliyor
     private boolean yenidenEskiye = false;
@@ -99,7 +113,22 @@ public class ArayuzController {
             for(Node n : takvim.lookupAll(".day-name-cell"))
                 n.setStyle("-fx-background-color: white; -fx-text-fill: #A3AED0;");
         });
+
+        // kutulara tiklaninca cerceve mor, cikinca gri olsun
+        // -fx-focus-color ve -fx-faint-focus-color: javafx'in kendi mavi odak cizgisini kapatir, sadece bizim mor cerceve gorunur
+        String yaziStili="-fx-background-color: white; -fx-background-radius: 3; -fx-border-radius: 3; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-border-color: ";
+        odakRengiEkle(tutarAlani, tutarAlani, yaziStili+"#C8CCD4;", yaziStili+"#4318FF;");
+        odakRengiEkle(aciklamaAlani, aciklamaAlani, yaziStili+"#C8CCD4;", yaziStili+"#4318FF;");
+        odakRengiEkle(tarihSecici, tarihSecici, yaziStili+"#C8CCD4;", yaziStili+"#4318FF;");
+
+        String turStili="-fx-background-color: #F4F7FE; -fx-background-radius: 10; -fx-border-radius: 10; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-border-color: ";
+        odakRengiEkle(turKutusu, turKutusu, turStili+"transparent;", turStili+"#4318FF;");
+
+        String aramaStili="-fx-background-color: white; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 0 12 0 12; -fx-border-color: ";
+        odakRengiEkle(aramaAlani, aramaKutusu, aramaStili+"#C8CCD4;", aramaStili+"#4318FF;");
+
         listeyiGuncelle();
+        genelBakisSekmesineGec(); // acilista genel bakis secili gorunsun
     }
 
     // ekle butonuna basinca calisir
@@ -125,7 +154,7 @@ public class ArayuzController {
         islemSatirlari.getChildren().clear();
         IslemGecmisi gecmis = yonetici.gecmisiGetir();
 
-        if(gecmis.bosMu()) islemSatirlari.getChildren().add(new Label("Henüz işlem yok"));
+        if(gecmis.bosMu()) islemSatirlari.getChildren().add(bilgiYazisi("Henüz işlem yok"));
 
         Islem[] islemler;
         if(yenidenEskiye) islemler = gecmis.tersDiziyeCevir(); //sondan basa gezer
@@ -135,18 +164,18 @@ public class ArayuzController {
             islemSatirlari.getChildren().add(satirOlustur(islem));
         }
 
-        String bilgi = "Toplam islem: "+gecmis.boyut() + " | Geri alinabilecek islem: "+ yonetici.geriAlinabilecekSayi();
-
-        Islem siradaki = yonetici.siradakiGeriAlinacak();
-
-        if(siradaki != null) bilgi+= " Siradaki geri alinacak: #"+siradaki.idGetir();
-        bilgiEtiketi.setText(bilgi);
-
+        // geri al butonu: yigindaki islem sayisini yazar, ustune gelince siradaki islemi gosterir
+        int geriAlinabilecek=yonetici.geriAlinabilecekSayi();
+        Islem siradaki=yonetici.siradakiGeriAlinacak();
+        if(geriAlinabilecek>0) geriAlButonu.setText("Geri Al ("+geriAlinabilecek+")");
+        else geriAlButonu.setText("Geri Al");
+        if(siradaki!=null) geriAlButonu.setTooltip(new Tooltip("Sıradaki geri alınacak: #"+siradaki.idGetir()+" "+siradaki.aciklamaGetir()));
+        else geriAlButonu.setTooltip(null);
         geriAlButonu.setDisable(!yonetici.geriAlinabilirMi());
 
         // genel bakistaki son islemler karti: listeyi sondan basa gezip ilk 5 islemi alir
         sonIslemSatirlari.getChildren().clear();
-        if(gecmis.bosMu()) sonIslemSatirlari.getChildren().add(new Label("Henüz işlem yok"));
+        if(gecmis.bosMu()) sonIslemSatirlari.getChildren().add(bilgiYazisi("Henüz işlem yok"));
         Islem[] tersten = gecmis.tersDiziyeCevir();
         for(int i=0; i<tersten.length && i<5; i++) {
             sonIslemSatirlari.getChildren().add(satirOlustur(tersten[i]));
@@ -164,7 +193,31 @@ public class ArayuzController {
         toplamGelirEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir));
         toplamGiderEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGider));
         bakiyeEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider));
+
+        // islemler sayfasindaki ozet kartlari (bakiye kartindaki toplamlar tekrar kullaniliyor)
+        ozetIslemSayisi.setText(String.valueOf(gecmis.boyut()));
+        ozetToplamGelir.setText(String.format(tr, "%,.2f ₺", toplamGelir));
+        ozetToplamGider.setText(String.format(tr, "%,.2f ₺", toplamGider));
+        ozetNet.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider));
+
+        ayOzetiniGuncelle(gecmis);
         grafigiGuncelle();
+    }
+
+    // odaklanan kutuya tiklaninca boyanan kutuya oda k stilini verir, kutudan cikinca normal stile dondurur
+    private void odakRengiEkle(Node odaklanan, Node boyanan, String normalStil, String odakStil) {
+        boyanan.setStyle(normalStil);
+        odaklanan.focusedProperty().addListener((ozellik, eskiDeger, odakli) -> {
+            if(odakli) boyanan.setStyle(odakStil);
+            else boyanan.setStyle(normalStil);
+        });
+    }
+
+    // liste bos oldugunda veya arama sonucu yoksa gosterilen gri bilgi yazisini olusturur
+    private Label bilgiYazisi(String metin) {
+        Label yazi=new Label(metin);
+        yazi.setStyle("-fx-text-fill: #A3AED0; -fx-padding: 16 12 16 12;");
+        return yazi;
     }
 
     // bir islemi tablo satiri gibi gorunen yatay bir kutuya cevirir
@@ -213,6 +266,13 @@ public class ArayuzController {
         sayfaGoster(genelBakisSayfasi, genelBakisMenu);
     }
 
+    // sag ustteki "+ Yeni Islem" butonuna basinca calisir
+    @FXML
+    public void yeniIslemTiklandi() {
+        islemlerSekmesineGec(); // islemler sayfasini acar ve menude secili yapar
+        tutarAlani.requestFocus(); // imleci tutar kutusuna getirir, kullanici hemen yazabilir
+    }
+
     // menudeki Islemler butonuna basinca calisir
     @FXML
     public void islemlerSekmesineGec() {
@@ -228,11 +288,81 @@ public class ArayuzController {
         sayfa.setVisible(true);
         sayfa.setManaged(true);
 
-        String normal = "-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-background-radius: 10;";
-        String secili = "-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-background-radius: 10;";
+        // normal: seffaf zemin, gri yazi | secili: acik mavi zemin, solda mor cizgi, kalin mor yazi
+        String normal = "-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-font-size: 16px; -fx-font-weight: normal; -fx-border-width: 0 0 0 4; -fx-background-radius: 0 10 10 0;";
+        String secili = "-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-font-size: 16px; -fx-font-weight: bold; -fx-border-color: transparent transparent transparent #4318FF; -fx-border-width: 0 0 0 4; -fx-background-radius: 0 10 10 0;";
         genelBakisMenu.setStyle(normal);
         islemlerMenu.setStyle(normal);
         menu.setStyle(secili);
+    }
+
+    // ustteki 3 karti bu ayin islemlerine gore doldurur
+    private void ayOzetiniGuncelle(IslemGecmisi gecmis) {
+        LocalDate bugun = LocalDate.now();
+        LocalDate gecenAy = bugun.minusMonths(1);
+        double buAyGelir = 0;
+        double buAyGider = 0;
+        double gecenAyGider = 0;
+        int buAyIslemSayisi=0;
+
+        // listeyi bastan sona gezip bu ayin ve gecen ayin tutarlarini ayri ayri toplar
+        for(Islem islem : gecmis.diziyeCevir()) {
+            LocalDate tarih = islem.tarihGetir();
+            boolean gelir = islem.turGetir().equals("GELIR");
+            if(tarih.getYear() == bugun.getYear() && tarih.getMonth() == bugun.getMonth()) {
+                buAyIslemSayisi++;
+                if(gelir) buAyGelir += islem.tutarGetir();
+                else buAyGider += islem.tutarGetir();
+            }else if(!gelir && tarih.getYear() == gecenAy.getYear() && tarih.getMonth() == gecenAy.getMonth()) {
+                gecenAyGider += islem.tutarGetir();
+            }
+        }
+
+        Locale tr = Locale.forLanguageTag("tr-TR");
+
+        // mavi kart: bu ay harcanan ve gecen aya gore degisim
+        buAyGiderEtiketi.setText(String.format(tr, "%,.2f ₺", buAyGider));
+        buAyIslemEtiketi.setText(buAyIslemSayisi + " işlem");
+        if(gecenAyGider == 0) {
+            gecenAyEtiketi.setText("Geçen ay gider kaydı yok");
+        }else {
+            double degisim = (buAyGider - gecenAyGider) / gecenAyGider * 100; // yuzde degisim
+            if(degisim<=0) gecenAyEtiketi.setText(String.format(tr, "Geçen aya göre %%%.0f az", -degisim));
+            else gecenAyEtiketi.setText(String.format(tr, "Geçen aya göre %%%.0f fazla", degisim));
+        }
+
+        // yesil kart: bu ay gelir - gider ve tasarruf orani
+        double net = buAyGelir-buAyGider;
+        netTasarrufEtiketi.setText(String.format(tr, "%,.2f ₺", net));
+        if(buAyGelir==0) tasarrufOraniEtiketi.setText("Bu ay gelir kaydı yok");
+        else if(net<0) tasarrufOraniEtiketi.setText("Giderler geliri aştı");
+        else tasarrufOraniEtiketi.setText(String.format(tr, "Tasarruf oranı: %%%.0f", net / buAyGelir * 100));
+
+        // sagdaki kart: gelirin yuzde kaci harcandi, orana gore renk ve mesaj
+        double oran;
+        if(buAyGelir ==0) oran=(buAyGider > 0) ? 1.01 : 0; //gelir yoksa: gider varsa asilmis say
+        else oran= buAyGider/buAyGelir;
+
+        if(buAyGelir==0) harcamaOraniEtiketi.setText("-");
+        else harcamaOraniEtiketi.setText(String.format(tr, "%%%.0f", oran * 100));
+        harcamaCubugu.setProgress(Math.min(oran,1)); //cubuk en fazla tam dolar
+
+        String renk;
+        String baslik;
+        if(oran>1) {
+            renk="#D92D20";
+            baslik="Gelirini aştın";
+        }else if(oran>=0.8) {
+            renk="#F79009";
+            baslik="Dikkat";
+        }else {
+            renk="#067647";
+            baslik="Yolundasın";
+        }
+
+        durumBaslikEtiketi.setText(baslik);
+        durumBaslikEtiketi.setStyle("-fx-text-fill: "+renk+"; -fx-font-size: 16px; -fx-font-weight: bold;");
+        harcamaCubugu.setStyle("-fx-accent: "+renk+";");
     }
 
     // bu yilin islemlerini ay ay toplayip grafige cizer
@@ -252,7 +382,7 @@ public class ArayuzController {
 
         // hesaplanan 12 aylik degerleri grafige verir, grafik kendini cizer
         if(gelirMi) harcamaGrafigi.veriVer(aylik, Color.web("#067647"), "Gelir");
-        else harcamaGrafigi.veriVer(aylik, Color.web("#4318FF"), "Gider");
+        else harcamaGrafigi.veriVer(aylik, Color.web("#D92D20"), "Gider"); // gider kirmizi (listedeki ve kartlardaki renkle ayni)
     }
 
     //siralama butonuna basinca listenin yonunu degistirir
@@ -277,11 +407,11 @@ public class ArayuzController {
             int id = Integer.parseInt(metin);
             Islem bulunan = yonetici.gecmisiGetir().bul(id);
             islemSatirlari.getChildren().clear();
-            if(bulunan == null) islemSatirlari.getChildren().add(new Label(id + " numaralı işlem bulunamadı"));
+            if(bulunan == null) islemSatirlari.getChildren().add(bilgiYazisi(id + " numaralı işlem bulunamadı"));
             else islemSatirlari.getChildren().add(satirOlustur(bulunan));
         }catch(NumberFormatException e) {
             islemSatirlari.getChildren().clear();
-            islemSatirlari.getChildren().add(new Label("Lütfen işlem numarası girin"));
+            islemSatirlari.getChildren().add(bilgiYazisi("Lütfen işlem numarası girin"));
         }
     }
 
