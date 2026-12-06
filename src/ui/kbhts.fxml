@@ -175,7 +175,7 @@
                   </HBox>
                   <HBox spacing="20.0">
                      <children>
-                        <VBox prefHeight="180.0" prefWidth="350.0" spacing="15.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+                        <VBox prefHeight="180.0" prefWidth="350.0" spacing="15.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
                            <padding>
                               <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
                            </padding>
@@ -222,7 +222,7 @@
                               </HBox>
                            </children>
                         </VBox>
-                        <VBox prefWidth="250.0" spacing="8.0" style="-fx-background-color: linear-gradient(to right bottom, #D92D20, #F97066); -fx-background-radius: 20;">
+                        <VBox prefWidth="250.0" spacing="8.0" HBox.hgrow="ALWAYS" style="-fx-background-color: linear-gradient(to right bottom, #D92D20, #F97066); -fx-background-radius: 20;">
                            <padding>
                               <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
                            </padding>
@@ -235,7 +235,7 @@
                               <Label fx:id="gecenAyEtiketi" style="-fx-text-fill: #FEE4E2;" text="" />
                            </children>
                         </VBox>
-                        <VBox prefWidth="250.0" spacing="8.0" style="-fx-background-color: linear-gradient(to bottom right, #43C690, #2E9E71); -fx-background-radius: 20;">
+                        <VBox prefWidth="250.0" spacing="8.0" HBox.hgrow="ALWAYS" style="-fx-background-color: linear-gradient(to bottom right, #43C690, #2E9E71); -fx-background-radius: 20;">
                            <padding>
                               <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
                            </padding>
@@ -248,7 +248,7 @@
                               <Label style="-fx-text-fill: #D1FADF;" text="Gelir − Gider" />
                            </children>
                         </VBox>
-                        <VBox alignment="CENTER" prefWidth="250.0" spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+                        <VBox alignment="CENTER" prefWidth="250.0" spacing="12.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
                            <padding>
                               <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
                            </padding>
