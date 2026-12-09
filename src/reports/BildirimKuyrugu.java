@@ -15,7 +15,7 @@ public class BildirimKuyrugu {
 	private Node rear;
 
 	public BildirimKuyrugu() {
-		this.front = null; //fear=bas
+		this.front = null; //front=bas
 		this.rear = null; //rear=son
 	}
 	//kuyruğun sonuna bildirim ekler.
