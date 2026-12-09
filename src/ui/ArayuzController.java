@@ -127,7 +127,8 @@ public class ArayuzController {
         odakRengiEkle(aciklamaAlani, aciklamaAlani, yaziStili+"#C8CCD4;", yaziStili+"#4318FF;");
         odakRengiEkle(tarihSecici, tarihSecici, yaziStili+"#C8CCD4;", yaziStili+"#4318FF;");
 
-        String turStili="-fx-background-color: #F4F7FE; -fx-background-radius: 10; -fx-border-radius: 10; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-border-color: ";
+        // -fx-accent ve -fx-selection-bar: acilan listede secili ve uzerine gelinen satirin zemini, -fx-selection-bar-text: o satirin yazi rengi
+        String turStili="-fx-background-color: #F4F7FE; -fx-background-radius: 10; -fx-border-radius: 10; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-accent: #EEF2FF; -fx-selection-bar: #EEF2FF; -fx-selection-bar-non-focused: #EEF2FF; -fx-selection-bar-text: #4318FF; -fx-border-color: ";
         odakRengiEkle(turKutusu, turKutusu, turStili+"transparent;", turStili+"#4318FF;");
         odakRengiEkle(kategoriKutusu, kategoriKutusu, turStili+"transparent;", turStili+"#4318FF;");
 
@@ -252,6 +253,12 @@ public class ArayuzController {
         tur.setPrefWidth(90);
         tur.setStyle("-fx-text-fill: "+renk+"; -fx-font-weight: bold;");
 
+        Label kategori = new Label(islem.kategoriGetir());
+        kategori.setGraphic(Kategoriler.ikonKutusu(islem.kategoriGetir(), 28)); // ismin soluna ikon
+        kategori.setGraphicTextGap(8);
+        kategori.setPrefWidth(150);
+        kategori.setStyle(yaziStili);
+
         Label aciklama = new Label(islem.aciklamaGetir());
         aciklama.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(aciklama, Priority.ALWAYS); // aciklama kalan butun genisligi kaplar
@@ -261,7 +268,7 @@ public class ArayuzController {
         tutar.setPrefWidth(150);
         tutar.setStyle("-fx-text-fill: " + renk + "; -fx-font-weight: bold;");
 
-        HBox satir = new HBox(10, noKutusu, tarih, tur, aciklama, tutar);
+        HBox satir = new HBox(10, noKutusu, tarih, tur, kategori, aciklama, tutar);
         satir.setAlignment(Pos.CENTER_LEFT);
         satir.setStyle("-fx-padding: 12; -fx-background-color: white; -fx-border-color: transparent transparent #F1F3F7 transparent;");
         return satir;
