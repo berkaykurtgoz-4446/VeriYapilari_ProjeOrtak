@@ -18,8 +18,8 @@ public class IslemGecmisiYoneticisi {
     }
 
     //yeni bir islem olusturur, listeye tarih sirasina gore ekler, yigina atar ve listenin guncel halini dosyaya bastan yazar
-    public Islem islemEkle(String tur, double tutar, LocalDate tarih, String aciklama) throws IOException {
-        Islem islem = new Islem(sonrakiId++, tur, tutar, tarih, aciklama);
+    public Islem islemEkle(String tur, double tutar, LocalDate tarih, String kategori, String aciklama) throws IOException {
+        Islem islem = new Islem(sonrakiId++, tur, tutar, tarih, kategori, aciklama);
         gecmis.siraliEkle(islem);
         geriAlmaYigini.ekle(islem); //yigina atilir geri alabilmek icin
         dosya.tumunuKaydet(gecmis);

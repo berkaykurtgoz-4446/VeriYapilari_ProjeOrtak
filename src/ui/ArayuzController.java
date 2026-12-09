@@ -136,7 +136,7 @@ public class ArayuzController {
     public void ekleTiklandi() throws IOException {
         if(tutarAlani.getText().isBlank() || tarihSecici.getValue() == null) return;
         double tutar = Double.parseDouble(tutarAlani.getText());
-        yonetici.islemEkle(turKutusu.getValue(), tutar, tarihSecici.getValue(), aciklamaAlani.getText());
+        yonetici.islemEkle(turKutusu.getValue(), tutar, tarihSecici.getValue(), "Diğer", aciklamaAlani.getText());
         tutarAlani.clear();
         aciklamaAlani.clear();
         listeyiGuncelle();

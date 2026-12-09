@@ -14,10 +14,10 @@ public class TestYapilari {
         IslemGecmisiYoneticisi yonetici = new IslemGecmisiYoneticisi(dosyaYolu);
 
         //tarihler bilerek karisik sirada ekleniyor, listede sirali gorunmeleri gerekir
-        yonetici.islemEkle("GELIR", 20000, LocalDate.of(2026, 10, 1), "Maas");
-        yonetici.islemEkle("GIDER", 150, LocalDate.of(2026, 10, 20), "Market");
-        yonetici.islemEkle("GIDER", 5000, LocalDate.of(2026, 10, 5), "Kira");
-        yonetici.islemEkle("GIDER", 80, LocalDate.of(2026, 10, 12), "Kafe");
+        yonetici.islemEkle("GELIR", 20000, LocalDate.of(2026, 10, 1), "Maaş", "Maas");
+        yonetici.islemEkle("GIDER", 150, LocalDate.of(2026, 10, 20), "Market", "Market");
+        yonetici.islemEkle("GIDER", 5000, LocalDate.of(2026, 10, 5), "Kira", "Kira");
+        yonetici.islemEkle("GIDER", 80, LocalDate.of(2026, 10, 12), "Yeme-içme", "Kafe");
 
         System.out.println("Bastan sona: eskiden yeniye: ");
         yonetici.gecmisiGetir().bastanSonaYazdir();

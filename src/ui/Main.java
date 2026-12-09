@@ -48,10 +48,12 @@ public class Main {
 				scanner.nextLine();
 				System.out.println("Tarih (yyyy-aa-gg): ");
 				LocalDate tarih = LocalDate.parse(scanner.nextLine());
+				System.out.println("Kategori: ");
+				String kategori = scanner.nextLine();
 				System.out.println("Aciklama: ");
 				String aciklama = scanner.nextLine();
 
-				Islem eklenen = yonetici.islemEkle(tur, tutar, tarih, aciklama);
+				Islem eklenen = yonetici.islemEkle(tur, tutar, tarih, kategori, aciklama);
 				System.out.println("Eklendi: "+eklenen);
 				System.out.println("Islem gecmisi: ");
 				yonetici.gecmisiGetir().bastanSonaYazdir();
