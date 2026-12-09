@@ -6,6 +6,7 @@ Bu proje, kullanıcıların gelir ve giderlerini takip edebilmelerini bütçeler
 ## Ekip Üyeleri ve İş Bölümü 
 - **Mahmut Berkay Kurtgöz**
 - **Hakan Yılmaz**
+
 Projemizde tüm ekip üyeleri Controller, Model ve Arayüz işlemlerinin tamamında ortak görev almaktadır. Görevler issues kısmında atanmıştır ve her bir ekip üyesine detaylı bir şekilde bilgilendirme yapılmıştır.
 
 ## Kullanılanlar
@@ -20,39 +21,41 @@ PersonelBudget/
 ├── src/
 │   ├── managers/        # İş mantığı, bağlı liste, yığın, ağaç ve bütçe yöneticisi sınıfları
 │   ├── models/          # Kullanici, Kategori, Gelir, Gider ve OzelDinamikDizi sınıfları
-│   ├── reports/         # Rapor, BildirimKuyrugu ve öncelikli raporlama sınıfları
-│   └── ui/              # JavaFX arayüz, grafik (AylikGrafik), FXML ve uygulama giriş sınıfları
+│   ├── reports/         # Rapor, BildirimKuyrugu ve öncelik kuyruğu sınıfları
+│   └── ui/              # JavaFX arayüz, AylikGrafik, FXML ve uygulama giriş sınıfları
 │       └── images/      # Arayüz görselleri ve logolar
-├── docs/                # Proje dokümantasyonu ve diyagramlar (isteğe bağlı/tamamlayıcı klasör)
+├── docs/                # Proje dokümantasyonu ve diyagramlar
 └── README.md
 ```
-[Models]
-- Kullanici (id, adSoyad, aylikButceLimiti)
-- Kategori (id, ad, tur, limitTutar)
-- Gelir (id, tutar, tarih, kategoriAdi, aciklama)
-- Gider (id, tutar, tarih, kategoriAdi, aciklama)
-- OzelDinamikDizi (dizi: Islem[], elemanSayisi, ekle(), indekstenSil(), dosyayaKaydet(), dosyadanYukle())
+## Temel Sınıf ve Düğüm Yapısı Taslağı
 
-[Managers]
-- Islem (id, tur, tutar, tarih, aciklama)
-- ListeDugumu (islem, onceki, sonraki)
-- IslemGecmisi (bas, son, boyut, siraliEkle(), sil(), bul(), diziyeCevir(), tersDiziyeCevir())
-- YiginDugumu (islem, alt)
-- GeriAlmaYigini (ust, boyut, ekle(), cikar(), ustuGor(), bosMu())
-- IslemGecmisiYoneticisi (gecmis, geriAlmaYigini, dosya, islemEkle(), geriAl())
-- AgacDugumu (islem, sol, sag)
-- HarcamaAgaci (kok, ekle(), aralikFiltrele())
-- ButceYoneticisi (kategoriLimitleri, kategoriHarcamalari, limitBelirle(), harcamaEkle(), harcamaCikar())
+### Models
+* `Kullanici` — `id`, `adSoyad`, `aylikButceLimiti`
+* `Kategori` — `id`, `ad`, `tur`, `limitTutar`
+* `Gelir` — `id`, `tutar`, `tarih`, `kategoriAdi`, `aciklama`
+* `Gider` — `id`, `tutar`, `tarih`, `kategoriAdi`, `aciklama`
+* `OzelDinamikDizi` — `dizi: Islem[]`, `elemanSayisi`, `ekle()`, `indekstenSil()`, `dosyayaKaydet()`, `dosyadanYukle()`
 
-[Reports]
-- BildirimKuyrugu (front, rear, enqueue(), dequeue(), BildirimVarMi())
-- Rapor (toplamGelir, toplamGider, bakiye, tasarrufOrani, enYuksekHarcamaKuyrugu, raporuHesapla(), enYuksek5HarcamayiGetir(), finansalUyariKontrolu())
+### Managers
+* `Islem` — `id`, `tur`, `tutar`, `tarih`, `aciklama`
+* `ListeDugumu` — `islem`, `onceki`, `sonraki`
+* `IslemGecmisi` — `bas`, `son`, `boyut`, `siraliEkle()`, `sil()`, `bul()`, `diziyeCevir()`, `tersDiziyeCevir()`
+* `YiginDugumu` — `islem`, `alt`
+* `GeriAlmaYigini` — `ust`, `boyut`, `ekle()`, `cikar()`, `ustuGor()`, `bosMu()`
+* `IslemGecmisiYoneticisi` — `gecmis`, `geriAlmaYigini`, `dosya`, `islemEkle()`, `geriAl()`
+* `AgacDugumu` — `islem`, `sol`, `sag`
+* `HarcamaAgaci` — `kok`, `ekle()`, `aralikFiltrele()`
+* `ButceYoneticisi` — `kategoriLimitleri`, `kategoriHarcamalari`, `limitBelirle()`, `harcamaEkle()`, `harcamaCikar()`
 
-[UI]
-- Uygulama (JavaFX Application başlatıcı)
-- ArayuzController (FXML olay ve liste/grafik güncelleme yöneticisi)
-- AylikGrafik (12 aylık gelir/gider eğri grafiği)
-- Main (Konsol menü ve test/akış giriş noktası)
+### Reports
+* `BildirimKuyrugu` — `front`, `rear`, `enqueue()`, `dequeue()`, `BildirimVarMi()`
+* `Rapor` — `toplamGelir`, `toplamGider`, `bakiye`, `tasarrufOrani`, `enYuksekHarcamaKuyrugu`, `raporuHesapla()`, `enYuksek5HarcamayiGetir()`, `finansalUyariKontrolu()`
+
+### UI
+* `Uygulama` — JavaFX `Application` başlatıcı
+* `ArayuzController` — FXML olay ve liste/grafik güncelleme yöneticisi
+* `AylikGrafik` — 12 aylık gelir/gider eğri grafiği
+* `Main` — Konsol menü ve test giriş noktası
 
 ```mermaid
 classDiagram
