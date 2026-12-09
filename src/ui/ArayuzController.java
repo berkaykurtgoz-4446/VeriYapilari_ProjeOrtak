@@ -10,6 +10,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.Tooltip;
 import javafx.geometry.Pos;
@@ -28,6 +29,7 @@ import managers.IslemGecmisi;
 // kbhts.fxml ekranini islem gecmisi yoneticisine baglayan sinif
 public class ArayuzController {
     @FXML private ComboBox<String> turKutusu;
+    @FXML private ComboBox<String> kategoriKutusu;
     @FXML private TextField tutarAlani;
     @FXML private DatePicker tarihSecici;
     @FXML private TextField aciklamaAlani;
@@ -70,6 +72,10 @@ public class ArayuzController {
         yonetici = new IslemGecmisiYoneticisi("islemler.btc");
         turKutusu.getItems().addAll("GELIR", "GIDER");
         turKutusu.setValue("GIDER");
+        kategorileriDoldur();
+        turKutusu.setOnAction(olay -> kategorileriDoldur()); // tur degisince kategori listesi de degisir
+        kategoriKutusu.setCellFactory(liste -> new KategoriHucresi()); // acilan listedeki satirlar
+        kategoriKutusu.setButtonCell(new KategoriHucresi()); // kutunun kendisinde gorulen secili kategori
         grafikTuru.getItems().addAll("Giderler", "Gelirler");
         grafikTuru.setValue("Giderler");
         grafikTuru.setOnAction(olay -> grafigiGuncelle());
@@ -123,6 +129,7 @@ public class ArayuzController {
 
         String turStili="-fx-background-color: #F4F7FE; -fx-background-radius: 10; -fx-border-radius: 10; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-border-color: ";
         odakRengiEkle(turKutusu, turKutusu, turStili+"transparent;", turStili+"#4318FF;");
+        odakRengiEkle(kategoriKutusu, kategoriKutusu, turStili+"transparent;", turStili+"#4318FF;");
 
         String aramaStili="-fx-background-color: white; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 0 12 0 12; -fx-border-color: ";
         odakRengiEkle(aramaAlani, aramaKutusu, aramaStili+"#C8CCD4;", aramaStili+"#4318FF;");
@@ -136,7 +143,7 @@ public class ArayuzController {
     public void ekleTiklandi() throws IOException {
         if(tutarAlani.getText().isBlank() || tarihSecici.getValue() == null) return;
         double tutar = Double.parseDouble(tutarAlani.getText());
-        yonetici.islemEkle(turKutusu.getValue(), tutar, tarihSecici.getValue(), "Diğer", aciklamaAlani.getText());
+        yonetici.islemEkle(turKutusu.getValue(), tutar, tarihSecici.getValue(), kategoriKutusu.getValue(), aciklamaAlani.getText());
         tutarAlani.clear();
         aciklamaAlani.clear();
         listeyiGuncelle();
@@ -415,4 +422,25 @@ public class ArayuzController {
         }
     }
 
+    // acili ture gore kategori kutusunu doldurur ve ilk kategoriyi secer
+    private void kategorileriDoldur() {
+        String[] liste = turKutusu.getValue().equals("GELIR") ? Kategoriler.GELIR : Kategoriler.GIDER;
+        kategoriKutusu.getItems().setAll(liste);
+        kategoriKutusu.setValue(liste[0]);
+    }
+
+    // kategori kutusundaki her secenegi ikon ve isim olarak gosterir
+    private static class KategoriHucresi extends ListCell<String> {
+        @Override
+        protected void updateItem(String kategori, boolean bos) {
+            super.updateItem(kategori, bos);
+            if(bos || kategori==null) {
+                setText(null);
+                setGraphic(null);
+            }else {
+                setText(kategori);
+                setGraphic(Kategoriler.ikonKutusu(kategori, 24));
+            }
+        }
+    }
 }

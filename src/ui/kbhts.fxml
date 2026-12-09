@@ -427,6 +427,7 @@
                            <children>
                               <ComboBox fx:id="turKutusu" prefHeight="40.0" prefWidth="120.0" promptText="Tür" style="-fx-background-color: #F4F7FE; -fx-background-radius: 10;" />
                               <TextField fx:id="tutarAlani" prefHeight="40.0" prefWidth="120.0" promptText="Tutar" style="-fx-background-color: white; -fx-border-color: #C8CCD4; -fx-border-radius: 3; -fx-background-radius: 3;" />
+                              <ComboBox fx:id="kategoriKutusu" prefHeight="40.0" prefWidth="170.0" promptText="Kategori" style="-fx-background-color: #F4F7FE; -fx-background-radius: 10;" />
                               <DatePicker fx:id="tarihSecici" prefHeight="40.0" prefWidth="150.0" promptText="Tarih" style="-fx-background-color: #F4F7FE; -fx-background-radius: 10;" />
                               <TextField fx:id="aciklamaAlani" prefHeight="40.0" prefWidth="260.0" promptText="Açıklama" style="-fx-background-color: white; -fx-border-color: #C8CCD4; -fx-border-radius: 3; -fx-background-radius: 3;" />
                               <Button mnemonicParsing="false" onAction="#ekleTiklandi" prefHeight="40.0" style="-fx-background-color: #4318FF; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-weight: bold;" text="Ekle" />
