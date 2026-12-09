@@ -25,7 +25,7 @@ PersonelBudget/
 │       └── images/      # Arayüz görselleri ve logolar
 ├── docs/                # Proje dokümantasyonu ve diyagramlar (isteğe bağlı/tamamlayıcı klasör)
 └── README.md
-
+```
 [Models]
 - Kullanici (id, adSoyad, aylikButceLimiti)
 - Kategori (id, ad, tur, limitTutar)
@@ -54,6 +54,7 @@ PersonelBudget/
 - AylikGrafik (12 aylık gelir/gider eğri grafiği)
 - Main (Konsol menü ve test/akış giriş noktası)
 
+```mermaid
 classDiagram
     class Islem {
         -int id
@@ -144,3 +145,4 @@ classDiagram
     ButceYoneticisi --> BildirimKuyrugu
     Rapor --> IslemGecmisi
     Rapor --> BildirimKuyrugu
+```
