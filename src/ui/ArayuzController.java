@@ -35,6 +35,7 @@ public class ArayuzController {
     @FXML private DatePicker tarihSecici;
     @FXML private TextField aciklamaAlani;
     @FXML private Button geriAlButonu;
+    @FXML private Button ileriAlButonu;
     @FXML private TextField aramaAlani;
     @FXML private TextField aciklamaFiltresi;
     @FXML private ComboBox<String> turFiltresi;
@@ -150,6 +151,13 @@ public class ArayuzController {
         listeyiGuncelle();
     }
 
+    // ileri al butonuna basinca calisir
+    @FXML
+    public void ileriAlTiklandi() throws IOException {
+        yonetici.ileriAl();
+        listeyiGuncelle();
+    }
+
     // satirdaki cop kutusuna basinca o islemi siler
     private void islemSilTiklandi(Islem islem) {
         try {
@@ -210,6 +218,18 @@ public class ArayuzController {
         else geriAlButonu.setTooltip(null);
 
         geriAlButonu.setDisable(!yonetici.geriAlinabilirMi());
+
+        // ileri al butonu: ikinci yigindaki kayit sayisini yazar, ustune gelince siradaki kaydi gosterir
+        int ileriAlinabilecek = yonetici.ileriAlinabilecekSayi();
+        Islem ileriSiradaki = yonetici.siradakiIleriAlinacak();
+        if(ileriAlinabilecek > 0) ileriAlButonu.setText("İleri Al (" + ileriAlinabilecek + ")");
+        else ileriAlButonu.setText("İleri Al");
+
+        if(ileriSiradaki != null) {
+            String ne = yonetici.siradakiIleriAlmaTuru().equals("EKLEME") ? "Tekrar eklenecek: #" : "Tekrar silinecek: #";
+            ileriAlButonu.setTooltip(new Tooltip(ne + ileriSiradaki.idGetir() + " " + ileriSiradaki.aciklamaGetir()));
+        }else ileriAlButonu.setTooltip(null);
+        ileriAlButonu.setDisable(ileriAlinabilecek == 0);
 
         // genel bakistaki son islemler karti: listeyi sondan basa gezip ilk 5 islemi alir
         sonIslemSatirlari.getChildren().clear();

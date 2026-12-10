@@ -359,6 +359,7 @@
                               <TextField fx:id="aciklamaAlani" prefHeight="40.0" prefWidth="260.0" promptText="Açıklama" style="-fx-background-color: white; -fx-border-color: #C8CCD4; -fx-border-radius: 3; -fx-background-radius: 3;" />
                               <Button mnemonicParsing="false" onAction="#ekleTiklandi" prefHeight="40.0" style="-fx-background-color: #4318FF; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-weight: bold;" text="Ekle" />
                               <Button fx:id="geriAlButonu" mnemonicParsing="false" onAction="#geriAlTiklandi" prefHeight="40.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-background-radius: 10;" text="Geri Al" />
+                              <Button fx:id="ileriAlButonu" mnemonicParsing="false" onAction="#ileriAlTiklandi" prefHeight="40.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-background-radius: 10;" text="İleri Al" />
                               <Button fx:id="siralamaButonu" mnemonicParsing="false" onAction="#siralamaDegistir" prefHeight="40.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-background-radius: 10;" text="Yeniden Eskiye" />
                            </children>
                         </HBox>

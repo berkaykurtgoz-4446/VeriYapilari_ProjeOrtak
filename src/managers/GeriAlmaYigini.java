@@ -32,6 +32,12 @@ public class GeriAlmaYigini {
         return ust == null ? null : ust.islemTuru;
     }
 
+    // yigini bosaltir, yeni bir islem yapildiginda ileri alma yigini icin kullanilir
+    public void temizle() {
+        ust = null;
+        boyut = 0;
+    }
+
     // yigin bos mu diye kontrol eder
     public boolean bosMu() {
         return ust == null;
