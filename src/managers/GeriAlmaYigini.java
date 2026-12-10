@@ -6,8 +6,8 @@ public class GeriAlmaYigini {
     private int boyut; // yiginda kac islem var
 
     //push islemi yiginin en ustune koyar
-    public void ekle(Islem islem) {
-        YiginDugumu yeni = new YiginDugumu(islem);
+    public void ekle(Islem islem, String islemTuru) {
+        YiginDugumu yeni = new YiginDugumu(islem, islemTuru);
         yeni.alt = ust;
         ust = yeni;
         boyut++;
@@ -25,6 +25,17 @@ public class GeriAlmaYigini {
     //ustugor yani peek en ustteki islemi cikarmadan sadece gosterir, yigin bossa null doner
     public Islem ustuGor() {
         return ust == null ? null : ust.islem;
+    }
+
+    // en ustteki kaydin turunu cikarmadan dondurur ("EKLEME" veya "SILME"), yigin bossa null
+    public String ustTuruGor() {
+        return ust == null ? null : ust.islemTuru;
+    }
+
+    // yigini bosaltir, yeni bir islem yapildiginda ileri alma yigini icin kullanilir
+    public void temizle() {
+        ust = null;
+        boyut = 0;
     }
 
     // yigin bos mu diye kontrol eder
