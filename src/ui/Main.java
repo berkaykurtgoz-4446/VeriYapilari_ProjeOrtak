@@ -1,30 +1,42 @@
 package ui;
 
-import java.util.Scanner;
-import reports.BildirimKuyrugu;
-import reports.BildirimKuyrugu;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.Scanner;
+import managers.ButceYoneticisi;
+import managers.HarcamaAgaci;
 import managers.Islem;
 import managers.IslemGecmisiYoneticisi;
+import reports.BildirimKuyrugu;
+import reports.Rapor;
 
 public class Main {
 
 	public static void main(String[] args) throws IOException {
 		Scanner scanner = new Scanner(System.in);
-		BildirimKuyrugu notifications = new BildirimKuyrugu();
+		BildirimKuyrugu bildirimler = new BildirimKuyrugu();
 		IslemGecmisiYoneticisi yonetici = new IslemGecmisiYoneticisi("islemler.btc");
-		boolean isRunning = true;
-		
-		notifications.enqueue("Sisteme giris yapildi.");
-		notifications.enqueue("Market kategorisi butçe limitine yaklasti!");
-		
+		ButceYoneticisi butceYoneticisi = new ButceYoneticisi();
+		HarcamaAgaci harcamaAgaci = new HarcamaAgaci();
+		Rapor rapor = new Rapor();
+
+		// mevcut dosyadan yuklenen gider islemleri varsa harcama agacina aktarir.
+		for (Islem mevcut : yonetici.gecmisiGetir().diziyeCevir()) {
+			if (mevcut != null && "GIDER".equalsIgnoreCase(mevcut.turGetir())) {
+				harcamaAgaci.ekle(mevcut);
+				butceYoneticisi.harcamaEkle(mevcut.aciklamaGetir(), mevcut.tutarGetir(), null);
+			}
+		}
+
+		bildirimler.enqueue("Sisteme giris yapildi.");
+		boolean calisiyor = true;
+
 		System.out.println("=== Kisisel Butce ve Harcama Takip Sistemine Hos Geldiniz ===");
-		
-		while (isRunning) {
+
+		while (calisiyor) {
 			// Varsa bekleyen bildirimleri ekrana yaz
-			while (notifications.BildirimVarMi()) {
-				System.out.println("[UYARI]" + notifications.dequeue());
+			while (bildirimler.BildirimVarMi()) {
+				System.out.println("[UYARI]" + bildirimler.dequeue());
 			}
 
 			System.out.println("\n--- ANA MENU ---");
@@ -36,53 +48,94 @@ public class Main {
 			System.out.println("0. Cikis");
 			System.out.println("Seciminiz: ");
 
-			int choice = scanner.nextInt();
+			int secim = scanner.nextInt();
 			scanner.nextLine();
 
-			switch (choice) {
+			switch (secim) {
 			case 1:
 				System.out.println("Tur (GELIR/GIDER): ");
 				String tur = scanner.nextLine();
+
 				System.out.println("Tutar: ");
 				double tutar = scanner.nextDouble();
 				scanner.nextLine();
+
 				System.out.println("Tarih (yyyy-aa-gg): ");
 				LocalDate tarih = LocalDate.parse(scanner.nextLine());
+
 				System.out.println("Aciklama: ");
 				String aciklama = scanner.nextLine();
 
 				Islem eklenen = yonetici.islemEkle(tur, tutar, tarih, aciklama);
-				System.out.println("Eklendi: "+eklenen);
+				System.out.println("Eklendi: " + eklenen);
+
+				// gider ise harcama agacina ekler kategori butce limitini kontrol eder.
+				if ("GIDER".equalsIgnoreCase(tur)) {
+					harcamaAgaci.ekle(eklenen);
+					butceYoneticisi.harcamaEkle(aciklama, tutar, bildirimler);
+				}
+
 				System.out.println("Islem gecmisi: ");
 				yonetici.gecmisiGetir().bastanSonaYazdir();
 				break;
 			case 2:
 				Islem geriAlinan = yonetici.geriAl();
-				if(geriAlinan == null) {
+				if (geriAlinan == null) {
 					System.out.println("Geri alinacak islem yok");
-				}else {
-					System.out.println("Geri alindi: "+geriAlinan);
+				} else {
+					System.out.println("Geri alindi: " + geriAlinan);
+					if ("GIDER".equalsIgnoreCase(geriAlinan.turGetir())) {
+						butceYoneticisi.harcamaCikar(geriAlinan.aciklamaGetir(), geriAlinan.tutarGetir());
+					}
 				}
 				System.out.println("Islem gecmisi: ");
 				yonetici.gecmisiGetir().bastanSonaYazdir();
 				break;
 			case 3:
-				System.out.println("-> Priority Queue ile en yuksek harcamalar listelenecek.");
+				// guncel islem gecmisine gore raporu hesaplar ve uyarıları kuruga ekler.
+				rapor.raporuHesapla(yonetici.gecmisiGetir());
+				rapor.finansalUyariKontrolu(bildirimler);
+				rapor.raporuYazdir();
 				break;
 			case 4:
+				System.out.println("Kategori adi: ");
+				String kategoriAdi = scanner.nextLine().trim();
+
+				System.out.println("Butce limiti (TL): ");
+				double limit = scanner.nextDouble();
+				scanner.nextLine();
+
+				butceYoneticisi.limitBelirle(kategoriAdi, limit);
+				System.out.println("Limit guncellendi.");
+				butceYoneticisi.durumYazdir();
+				break;
 			case 5:
-				System.out.println("-> BudgetManager uzerinden HashMap ile limit belirlenecek.");
+				System.out.println("Minimum tutar: ");
+				double minTutar = scanner.nextDouble();
+				scanner.nextLine();
+
+				System.out.println("Maximum tutar: ");
+				double maxTutar = scanner.nextDouble();
+				scanner.nextLine();
+
+				Islem[] filtrelenenler = harcamaAgaci.aralikFiltrele(minTutar, maxTutar);
+				System.out.println("\n--- Tutara Gore Filtrelenen Harcamalar ---");
+				if (filtrelenenler.length == 0) {
+					System.out.println("Bu tutar araliginda harcama bulunamadi.");
+				} else {
+					for (int i = 0; i < filtrelenenler.length; i++) {
+						System.out.println((i + 1) + ". " + filtrelenenler[i]);
+					}
+				}
 				break;
 			case 0:
 				System.out.println("Programdan cikiliyor. Veriler dosyaya kaydedildi.");
-				isRunning = false;
+				calisiyor = false;
 				break;
 			default:
 				System.out.println("Gecersiz secim. Lutfen tekrar deneyin.");
 			}
-
 		}
 		scanner.close();
 	}
-
 }
