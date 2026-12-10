@@ -8,11 +8,42 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.LocalDate;
 
 // kapasite dolunca boyutu 2 katina cikarir
 public class OzelDinamikDizi {
 	private Islem[] dizi;
-	private int elemanSayisi; // dizide bulunan islem adedi
+	private int elemanSayisi;
+
+	public static class KategoriOzet {
+		public final String kategori;
+		public final double toplam;
+		public final double yuzde;
+
+		public KategoriOzet(String kategori, double toplam, double yuzde) {
+			this.kategori = kategori;
+			this.toplam = toplam;
+			this.yuzde = yuzde;
+		}
+	}
+
+	// bu ay ve gecen ayin kategori karsilastirmasini yapar.
+	public static class KategoriKarsilastirma {
+		public final String kategori;
+		public final double buAyToplam;
+		public final double gecenAyToplam;
+		public final double fark;
+		public final Double degisimYuzdesi;
+
+		public KategoriKarsilastirma(String kategori, double buAyToplam, double gecenAyToplam, double fark,
+				Double degisimYuzdesi) {
+			this.kategori = kategori;
+			this.buAyToplam = buAyToplam;
+			this.gecenAyToplam = gecenAyToplam;
+			this.fark = fark;
+			this.degisimYuzdesi = degisimYuzdesi;
+		}
+	}
 
 	public OzelDinamikDizi() {
 		this(4); // Baslangic kapasitesi 4
@@ -38,6 +69,7 @@ public class OzelDinamikDizi {
 
 	// Dizinin sonuna yeni Islem ekler yer yoksa önce 2 katına çıkarır
 	public void ekle(Islem islem) {
+		// islem bos
 		if (islem == null) {
 			return;
 		}
@@ -83,6 +115,132 @@ public class OzelDinamikDizi {
 		}
 		// bulunmuyorsa false doner
 		return false;
+	}
+
+	// secilen yıl ve aya ait islemleri toplar dondurur.
+	public OzelDinamikDizi aylikIslemleriGetir(int yil, int ay) {
+		OzelDinamikDizi sonuc = new OzelDinamikDizi();
+		for (int i = 0; i < elemanSayisi; i++) {
+			Islem islem = dizi[i];
+			if (islem == null || islem.tarihGetir() == null) {
+				continue;
+			}
+			LocalDate tarih = islem.tarihGetir();
+			if (tarih.getYear() == yil && tarih.getMonthValue() == ay) {
+				sonuc.ekle(islem);
+			}
+		}
+		return sonuc;
+	}
+
+	// secilen ay icin kategori turunde toplam harcama ve yuzdeyi hesaplar.
+	public KategoriOzet[] kategoriOzetleriGetir(int yil, int ay, boolean sadeceGider) {
+		OzelDinamikDizi aylik = aylikIslemleriGetir(yil, ay);
+		String[] kategoriler = new String[aylik.boyut()];
+		double[] toplamlar = new double[aylik.boyut()];
+		int kategoriSayisi = 0;
+		double genelToplam = 0.0;
+
+		for (int i = 0; i < aylik.boyut(); i++) {
+			Islem islem = aylik.getir(i);
+			if (islem == null) {
+				continue;
+			}
+			if (sadeceGider && !"GIDER".equalsIgnoreCase(turNormalize(islem.turGetir()))) {
+				continue;
+			}
+			String kategori = kategoriAdiAl(islem);
+			double tutar = islem.tutarGetir();
+			int idx = kategoriIndexBul(kategoriler, kategoriSayisi, kategori);
+			if (idx == -1) {
+				kategoriler[kategoriSayisi] = kategori;
+				toplamlar[kategoriSayisi] = tutar;
+				kategoriSayisi++;
+			} else {
+				toplamlar[idx] += tutar;
+			}
+			genelToplam += tutar;
+		}
+
+		KategoriOzet[] ozetler = new KategoriOzet[kategoriSayisi];
+		for (int i = 0; i < kategoriSayisi; i++) {
+			double yuzde = genelToplam > 0.0 ? (toplamlar[i] / genelToplam) * 100.0 : 0.0;
+			ozetler[i] = new KategoriOzet(kategoriler[i], toplamlar[i], yuzde);
+		}
+		return ozetler;
+	}
+
+	// secilen ay ile bir onceki ayın gider kategorilerini karsılastirir.
+	public KategoriKarsilastirma[] aylikKategoriKarsilastir(int yil, int ay) {
+		LocalDate buAyTarih = LocalDate.of(yil, ay, 1);
+		LocalDate oncekiAyTarih = buAyTarih.minusMonths(1);
+
+		KategoriOzet[] buAyOzet = kategoriOzetleriGetir(buAyTarih.getYear(), buAyTarih.getMonthValue(), true);
+		KategoriOzet[] oncekiAyOzet = kategoriOzetleriGetir(oncekiAyTarih.getYear(), oncekiAyTarih.getMonthValue(),
+				true);
+
+		int maxBoyut = buAyOzet.length + oncekiAyOzet.length;
+		String[] kategoriler = new String[maxBoyut];
+		double[] buAyTutar = new double[maxBoyut];
+		double[] gecenAyTutar = new double[maxBoyut];
+		int sayi = 0;
+
+		for (KategoriOzet ozet : buAyOzet) {
+			int idx = kategoriIndexBul(kategoriler, sayi, ozet.kategori);
+			if (idx == -1) {
+				kategoriler[sayi] = ozet.kategori;
+				buAyTutar[sayi] = ozet.toplam;
+				sayi++;
+			} else {
+				buAyTutar[idx] += ozet.toplam;
+			}
+		}
+
+		for (KategoriOzet ozet : oncekiAyOzet) {
+			int idx = kategoriIndexBul(kategoriler, sayi, ozet.kategori);
+			if (idx == -1) {
+				kategoriler[sayi] = ozet.kategori;
+				gecenAyTutar[sayi] = ozet.toplam;
+				sayi++;
+			} else {
+				gecenAyTutar[idx] += ozet.toplam;
+			}
+		}
+
+		KategoriKarsilastirma[] sonuc = new KategoriKarsilastirma[sayi];
+		for (int i = 0; i < sayi; i++) {
+			double fark = buAyTutar[i] - gecenAyTutar[i];
+			Double degisim = gecenAyTutar[i] > 0.0 ? (fark / gecenAyTutar[i]) * 100.0 : null;
+			sonuc[i] = new KategoriKarsilastirma(kategoriler[i], buAyTutar[i], gecenAyTutar[i], fark, degisim);
+		}
+		return sonuc;
+	}
+
+	// dizideki kategori adının indeksini dondurur
+	private int kategoriIndexBul(String[] kategoriler, int boyut, String aranan) {
+		for (int i = 0; i < boyut; i++) {
+			if (kategoriler[i].equalsIgnoreCase(aranan)) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	// Islem içindeki kategori bilgisini cikarir.
+	private String kategoriAdiAl(Islem islem) {
+		String aciklama = islem.aciklamaGetir();
+		if (aciklama == null || aciklama.isBlank()) {
+			return "Genel";
+		}
+		return aciklama.trim(); // aciklamayi kirpar.
+	}
+
+	// Turkce karakter farklarini esitleyerek turu normalize eder.
+	private String turNormalize(String tur) {
+		if (tur == null) {
+			return "";
+		}
+		return tur.trim().toUpperCase().replace('İ', 'I');
 	}
 
 	// dizideki elemanları dosya satırına cevirir
