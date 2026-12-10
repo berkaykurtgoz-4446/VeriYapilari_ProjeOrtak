@@ -35,6 +35,7 @@ public class ArayuzController {
     @FXML private TextField aciklamaAlani;
     @FXML private Button geriAlButonu;
     @FXML private TextField aramaAlani;
+    @FXML private TextField aciklamaFiltresi;
     @FXML private Button siralamaButonu;
     @FXML private VBox islemSatirlari;
     @FXML private VBox genelBakisSayfasi;
@@ -136,6 +137,11 @@ public class ArayuzController {
         String aramaStili="-fx-background-color: white; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 0 12 0 12; -fx-border-color: ";
         odakRengiEkle(aramaAlani, aramaKutusu, aramaStili+"#C8CCD4;", aramaStili+"#4318FF;");
 
+        // filtre seridindeki kutular: beyaz zemin, tiklaninca mor cerceve
+        String filtreStili = "-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-border-color: ";
+        odakRengiEkle(aciklamaFiltresi, aciklamaFiltresi, filtreStili + "#C8CCD4;", filtreStili + "#4318FF;");
+        aciklamaFiltresi.textProperty().addListener((ozellik, eskiMetin, yeniMetin) -> listeyiGuncelle()); // her harf yazildiginda liste yeniden suzulur
+
         listeyiGuncelle();
         genelBakisSekmesineGec(); // acilista genel bakis secili gorunsun
     }
@@ -169,9 +175,16 @@ public class ArayuzController {
         if(yenidenEskiye) islemler = gecmis.tersDiziyeCevir(); //sondan basa gezer
         else islemler = gecmis.diziyeCevir(); //bastan sona gezer
 
+        // sadeece filtreye uyan islemler listeye eklenir
+        int listelenen = 0;
         for(Islem islem : islemler) {
-            islemSatirlari.getChildren().add(satirOlustur(islem));
+            if(filtreyeUyuyorMu(islem)) {
+                islemSatirlari.getChildren().add(satirOlustur(islem));
+                listelenen++;
+            }
         }
+
+        if(!gecmis.bosMu() && listelenen == 0) islemSatirlari.getChildren().add(bilgiYazisi("Filtreye uyan işlem yok"));
 
         // geri al butonu: yigindaki islem sayisini yazar, ustune gelince siradaki islemi gosterir
         int geriAlinabilecek=yonetici.geriAlinabilecekSayi();
@@ -487,7 +500,15 @@ public class ArayuzController {
         }
     }
 
-    // acili ture gore kategori kutusunu doldurur ve ilk kategoriyi secer
+    // islem filtre seridindeki kosullara uyuyor mu, uymuyorsa listede gosterilmez
+    private boolean filtreyeUyuyorMu(Islem islem) {
+        Locale tr = Locale.forLanguageTag("tr-TR");
+        String aranan = aciklamaFiltresi.getText().trim().toLowerCase(tr);
+        if(!aranan.isEmpty() && !islem.aciklamaGetir().toLowerCase(tr).contains(aranan)) return false;
+        return true;
+    }
+
+    // secili ture gore kategori kutusunu doldurur ve ilk kategoriyi secer
     private void kategorileriDoldur() {
         String[] liste = turKutusu.getValue().equals("GELIR") ? Kategoriler.GELIR : Kategoriler.GIDER;
         kategoriKutusu.getItems().setAll(liste);

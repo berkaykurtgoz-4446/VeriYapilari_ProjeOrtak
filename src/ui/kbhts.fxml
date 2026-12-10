@@ -361,6 +361,12 @@
                               <Button fx:id="siralamaButonu" mnemonicParsing="false" onAction="#siralamaDegistir" prefHeight="40.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-background-radius: 10;" text="Yeniden Eskiye" />
                            </children>
                         </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #F4F7FE; -fx-background-radius: 12; -fx-padding: 10 12 10 12;">
+                           <children>
+                              <Label style="-fx-text-fill: #A3AED0; -fx-font-weight: bold;" text="Filtrele" />
+                              <TextField fx:id="aciklamaFiltresi" prefHeight="36.0" prefWidth="220.0" promptText="Açıklamada ara" />
+                           </children>
+                        </HBox>
                         <HBox spacing="15.0">
                            <children>
                               <VBox prefWidth="200.0" spacing="6.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #F4F7FE; -fx-background-radius: 14; -fx-padding: 16;">
