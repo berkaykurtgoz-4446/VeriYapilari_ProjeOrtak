@@ -62,11 +62,12 @@ public class Main {
 
 				System.out.println("Tarih (yyyy-aa-gg): ");
 				LocalDate tarih = LocalDate.parse(scanner.nextLine());
-
+				System.out.println("Kategori: ");
+				String kategori = scanner.nextLine();
 				System.out.println("Aciklama: ");
 				String aciklama = scanner.nextLine();
 
-				Islem eklenen = yonetici.islemEkle(tur, tutar, tarih, aciklama);
+				Islem eklenen = yonetici.islemEkle(tur, tutar, tarih, kategori, aciklama);
 				System.out.println("Eklendi: " + eklenen);
 
 				// gider ise harcama agacina ekler kategori butce limitini kontrol eder.
@@ -74,7 +75,6 @@ public class Main {
 					harcamaAgaci.ekle(eklenen);
 					butceYoneticisi.harcamaEkle(aciklama, tutar, bildirimler);
 				}
-
 				System.out.println("Islem gecmisi: ");
 				yonetici.gecmisiGetir().bastanSonaYazdir();
 				break;
