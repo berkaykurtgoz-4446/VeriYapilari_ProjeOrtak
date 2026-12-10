@@ -169,10 +169,16 @@ public class ArayuzController {
 
         // sadeece filtreye uyan islemler listeye eklenir
         int listelenen = 0;
+        double listelenenGelir=0;
+        double listelenenGider=0;
         for(Islem islem : islemler) {
             if(filtreyeUyuyorMu(islem)) {
                 islemSatirlari.getChildren().add(satirOlustur(islem));
                 listelenen++;
+
+                // ozet kartlari icin listede gorunen islemlerin toplami
+                if(islem.turGetir().equals("GELIR")) listelenenGelir += islem.tutarGetir();
+                else listelenenGider += islem.tutarGetir();
             }
         }
 
@@ -208,11 +214,11 @@ public class ArayuzController {
         toplamGiderEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGider));
         bakiyeEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider));
 
-        // islemler sayfasindaki ozet kartlari (bakiye kartindaki toplamlar tekrar kullaniliyor)
-        ozetIslemSayisi.setText(String.valueOf(gecmis.boyut()));
-        ozetToplamGelir.setText(String.format(tr, "%,.2f ₺", toplamGelir));
-        ozetToplamGider.setText(String.format(tr, "%,.2f ₺", toplamGider));
-        ozetNet.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider));
+        // islemler sayfasindaki ozet kartlari: sadece listede gorunen (filtreye uyan) islemlerin toplamlari
+        ozetIslemSayisi.setText(String.valueOf(listelenen));
+        ozetToplamGelir.setText(String.format(tr, "%,.2f ₺", listelenenGelir));
+        ozetToplamGider.setText(String.format(tr, "%,.2f ₺", listelenenGider));
+        ozetNet.setText(String.format(tr, "%,.2f ₺", listelenenGelir - listelenenGider));
 
         ayOzetiniGuncelle(gecmis);
         kategoriKartiniGuncelle(gecmis);
