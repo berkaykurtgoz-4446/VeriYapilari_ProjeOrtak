@@ -365,6 +365,13 @@
                            <children>
                               <Label style="-fx-text-fill: #A3AED0; -fx-font-weight: bold;" text="Filtrele" />
                               <TextField fx:id="aciklamaFiltresi" prefHeight="36.0" prefWidth="220.0" promptText="Açıklamada ara" />
+                              <ComboBox fx:id="turFiltresi" prefHeight="36.0" prefWidth="130.0" />
+                              <ComboBox fx:id="kategoriFiltresi" prefHeight="36.0" prefWidth="180.0" />
+                              <DatePicker fx:id="baslangicFiltresi" prefHeight="36.0" prefWidth="140.0" promptText="Başlangıç" />
+                              <Label style="-fx-text-fill: #A3AED0;" text="-" />
+                              <DatePicker fx:id="bitisFiltresi" prefHeight="36.0" prefWidth="140.0" promptText="Bitiş" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Button mnemonicParsing="false" onAction="#filtreleriTemizle" prefHeight="36.0" style="-fx-background-color: white; -fx-text-fill: #4318FF; -fx-border-color: #E5E7EB; -fx-border-radius: 8; -fx-background-radius: 8;" text="Temizle" />
                            </children>
                         </HBox>
                         <HBox spacing="15.0">

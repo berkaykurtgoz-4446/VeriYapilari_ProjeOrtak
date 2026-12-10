@@ -36,6 +36,10 @@ public class ArayuzController {
     @FXML private Button geriAlButonu;
     @FXML private TextField aramaAlani;
     @FXML private TextField aciklamaFiltresi;
+    @FXML private ComboBox<String> turFiltresi;
+    @FXML private ComboBox<String> kategoriFiltresi;
+    @FXML private DatePicker baslangicFiltresi;
+    @FXML private DatePicker bitisFiltresi;
     @FXML private Button siralamaButonu;
     @FXML private VBox islemSatirlari;
     @FXML private VBox genelBakisSayfasi;
@@ -82,45 +86,11 @@ public class ArayuzController {
         grafikTuru.setValue("Giderler");
         grafikTuru.setOnAction(olay -> grafigiGuncelle());
         tarihSecici.setValue(LocalDate.now());
-        // takvimdeki her gun kutusunun gorunumu
-        tarihSecici.setDayCellFactory(takvim -> new DateCell() {
-            @Override
-            public void updateItem(LocalDate gun, boolean bos) {
-                super.updateItem(gun, bos);
-                if(bos || gun == null) return;
 
-                String temel = "-fx-background-radius: 8; -fx-alignment: center; -fx-padding: 4; -fx-pref-width: 36; -fx-min-width: 36; -fx-pref-height: 32;";
-                if(gun.equals(tarihSecici.getValue())) {
-                    // secili gunL: mor zemin, beyaz yazi
-                    setStyle(temel+"-fx-background-color: #4318FF; -fx-text-fill: white; -fx-font-weight: bold;");
-                }else if(gun.equals(LocalDate.now())) {
-                    // bugun: mor cerceve
-                    setStyle(temel+"-fx-background-color: white; -fx-text-fill: #4318FF; -fx-border-color: #4318FF; -fx-border-radius: 8;");
-                }else if(getStyleClass().contains("previous-month") || getStyleClass().contains("next-month")) {
-                    // onceki veya sonraki aya ait gun: soluk gri yapiyoruz
-                    setStyle(temel+"-fx-background-color: white; -fx-text-fill: #B0B7C3;");
-                }else {
-                    // diger gunler: beyaz zemin, koyu yazi
-                    setStyle(temel+"-fx-background-color: white; -fx-text-fill: #1B2559;");
-                }
-            }
-        });
-
-        // takvim acilinca ust kismi (ay ve yil) ve gun adlarini sade yap
-        tarihSecici.setOnShown(olay -> {
-            Node takvim = ((DatePickerSkin) tarihSecici.getSkin()).getPopupContent();
-            takvim.setStyle("-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 8;");
-            for(Node n : takvim.lookupAll(".month-year-pane"))
-                n.setStyle("-fx-background-color: white;");
-            for(Node n : takvim.lookupAll(".spinner-label"))
-                n.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold; -fx-font-size: 13px;");
-            for(Node n : takvim.lookupAll(".left-arrow"))
-                n.setStyle("-fx-background-color: #1B2559;");
-            for(Node n : takvim.lookupAll(".right-arrow"))
-                n.setStyle("-fx-background-color: #1B2559;");
-            for(Node n : takvim.lookupAll(".day-name-cell"))
-                n.setStyle("-fx-background-color: white; -fx-text-fill: #A3AED0;");
-        });
+        // uc tarih kutusunun takvimi de ayni gorunsun
+        takvimiSusle(tarihSecici);
+        takvimiSusle(baslangicFiltresi);
+        takvimiSusle(bitisFiltresi);
 
         // kutulara tiklaninca cerceve mor, cikinca gri olsun
         // -fx-focus-color ve -fx-faint-focus-color: javafx'in kendi mavi odak cizgisini kapatir, sadece bizim mor cerceve gorunur
@@ -141,6 +111,28 @@ public class ArayuzController {
         String filtreStili = "-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-border-color: ";
         odakRengiEkle(aciklamaFiltresi, aciklamaFiltresi, filtreStili + "#C8CCD4;", filtreStili + "#4318FF;");
         aciklamaFiltresi.textProperty().addListener((ozellik, eskiMetin, yeniMetin) -> listeyiGuncelle()); // her harf yazildiginda liste yeniden suzulur
+
+        // filtre seridindeki secim kutulari: beyaz zemin, acilan listede acik mor secim rengi
+        String filtreSecimStili="-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-acent: #EEF2FF; -fx-selection-bar: #EEF2FF; -fx-selection-bar-non-focused: #EEF2FF; -fx-selection-bar-text: #4318FF; -fx-border-color: ";
+        odakRengiEkle(turFiltresi, turFiltresi, filtreSecimStili+"#C8CCD4;", filtreSecimStili+"#4318FF;");
+        odakRengiEkle(kategoriFiltresi, kategoriFiltresi, filtreSecimStili+"#C8CCD4;", filtreSecimStili+"#4318FF;");
+        odakRengiEkle(baslangicFiltresi, baslangicFiltresi, filtreSecimStili+"#C8CCD4;", filtreSecimStili+"#4318FF;");
+        odakRengiEkle(bitisFiltresi, bitisFiltresi, filtreSecimStili+"#C8CCD4;", filtreSecimStili+"#4318FF;");
+
+        // once secenekler ve baslangic degerleri verilir, sonra degisince listeyi guncelleme baglanir
+        turFiltresi.getItems().addAll("Tüm türler", "GELIR", "GIDER");
+        turFiltresi.setValue("Tüm türler");
+        kategoriFiltresi.getItems().add("Tüm kategoriler");
+        kategoriFiltresi.getItems().add("Maaş");
+        kategoriFiltresi.getItems().addAll(Kategoriler.GIDER);
+        kategoriFiltresi.setValue("Tüm kategoriler");
+        kategoriFiltresi.setCellFactory(liste -> new KategoriHucresi());
+        kategoriFiltresi.setButtonCell(new KategoriHucresi());
+
+        turFiltresi.setOnAction(olay -> listeyiGuncelle());
+        kategoriFiltresi.setOnAction(olay -> listeyiGuncelle());
+        baslangicFiltresi.valueProperty().addListener((ozellik, eskiTarih, yeniTarih) -> listeyiGuncelle());
+        bitisFiltresi.valueProperty().addListener((ozellik, eskiTarih, yeniTarih) -> listeyiGuncelle());
 
         listeyiGuncelle();
         genelBakisSekmesineGec(); // acilista genel bakis secili gorunsun
@@ -505,7 +497,73 @@ public class ArayuzController {
         Locale tr = Locale.forLanguageTag("tr-TR");
         String aranan = aciklamaFiltresi.getText().trim().toLowerCase(tr);
         if(!aranan.isEmpty() && !islem.aciklamaGetir().toLowerCase(tr).contains(aranan)) return false;
+
+        String tur = turFiltresi.getValue();
+        if(!tur.equals("Tüm türler") && !islem.turGetir().equals(tur)) return false;
+
+        String kategori = kategoriFiltresi.getValue();
+        if(!kategori.equals("Tüm kategoriler") && !islem.kategoriGetir().equals(kategori)) return false;
+
+        // tarih araligi: secilen gunler de dahil
+        LocalDate baslangic = baslangicFiltresi.getValue();
+        if(baslangic !=null && islem.tarihGetir().isBefore(baslangic)) return false;
+        LocalDate bitis = bitisFiltresi.getValue();
+        if(bitis !=null && islem.tarihGetir().isAfter(bitis)) return false;
+
         return true;
+    }
+
+    // filtre seridindeki temizle butonuna basinca butun filtreleri baslangic haline getirir
+    @FXML
+    public void filtreleriTemizle() {
+        aciklamaFiltresi.clear();
+        turFiltresi.setValue("Tüm türler");
+        kategoriFiltresi.setValue("Tüm kategoriler");
+        baslangicFiltresi.setValue(null);
+        bitisFiltresi.setValue(null);
+    }
+
+    // takvimdeki gun kutularini ve ust kismi uygulamanin renklerine gore boyar
+    private void takvimiSusle(DatePicker secici) {
+        // takvimdeki her gun kutusunun gorunumu
+        secici.setDayCellFactory(takvim -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate gun, boolean bos) {
+                super.updateItem(gun, bos);
+                if(bos || gun == null) return;
+
+                String temel = "-fx-background-radius: 8; -fx-alignment: center; -fx-padding: 4; -fx-pref-width: 36; -fx-min-weight: 36; -fx-pref-height: 32;";
+                if(gun.equals(secici.getValue())) {
+                    // secili gun: mor zemin, beyaz yazi
+                    setStyle(temel + "-fx-background-color: #4318FF; -fx-text-fill: white; -fx-font-weight: bold;");
+                }else if(gun.equals(LocalDate.now())) {
+                    // bugun: mor cerceve
+                    setStyle(temel + "-fx-background-color: white; -fx-text-fill: #4318FF; -fx-border-color: #4318FF; -fx-border-radius: 8;");
+                }else if(getStyleClass().contains("previous-month") || getStyleClass().contains("next-month")) {
+                    // onceki veya sonraki aya ait gun: soluk gri yapiyoruz
+                    setStyle(temel + "-fx-background-color: white; -fx-text-fill: #B0B7C3;");
+                }else {
+                    // diger gunler: beyaz zemin, koyu yazi
+                    setStyle(temel + "-fx-background-color: white; -fx-text-fill: #1B2559;");
+                }
+            }
+        });
+
+        // takvim acilinca ust kismi (ay ve yil) ve gun adlarini sade yap
+        secici.setOnShown(olay -> {
+            Node takvim = ((DatePickerSkin) secici.getSkin()).getPopupContent();
+            takvim.setStyle("-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 8;");
+            for(Node n : takvim.lookupAll(".month-year-pane"))
+                n.setStyle("-fx-background-color: white;");
+            for(Node n : takvim.lookupAll(".spinner-label"))
+                n.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold; -fx-font-size: 13px;");
+            for(Node n : takvim.lookupAll(".left-arrow"))
+                n.setStyle("-fx-background-color: #1B2559;");
+            for(Node n : takvim.lookupAll(".right-arrow"))
+                n.setStyle("-fx-background-color: #1B2559;");
+            for(Node n : takvim.lookupAll(".day-name-cell"))
+                n.setStyle("-fx-background-color: white; -fx-text-fill: #A3AED0");
+        });
     }
 
     // secili ture gore kategori kutusunu doldurur ve ilk kategoriyi secer
@@ -525,7 +583,9 @@ public class ArayuzController {
                 setGraphic(null);
             }else {
                 setText(kategori);
-                setGraphic(Kategoriler.ikonKutusu(kategori, 24));
+
+                // "Tüm kategoriler" secenegine ikon konmaz
+                setGraphic(kategori.equals("Tüm kategoriler") ? null : Kategoriler.ikonKutusu(kategori, 24));
             }
         }
     }
