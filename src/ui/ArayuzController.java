@@ -22,6 +22,7 @@ import javafx.scene.Node;
 import javafx.scene.control.DateCell;
 import javafx.scene.control.skin.DatePickerSkin;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.SVGPath;
 import managers.Islem;
 import managers.IslemGecmisiYoneticisi;
 import managers.IslemGecmisi;
@@ -149,6 +150,17 @@ public class ArayuzController {
         listeyiGuncelle();
     }
 
+    // satirdaki cop kutusuna basinca o islemi siler
+    private void islemSilTiklandi(Islem islem) {
+        try {
+            yonetici.islemSil(islem.idGetir());
+        }catch(IOException e) {
+            e.printStackTrace();
+        }
+
+        listeyiGuncelle();
+    }
+
     // geri al butonuna basinca calisir
     @FXML
     public void geriAlTiklandi() throws IOException {
@@ -189,8 +201,14 @@ public class ArayuzController {
         Islem siradaki=yonetici.siradakiGeriAlinacak();
         if(geriAlinabilecek>0) geriAlButonu.setText("Geri Al ("+geriAlinabilecek+")");
         else geriAlButonu.setText("Geri Al");
-        if(siradaki!=null) geriAlButonu.setTooltip(new Tooltip("Sıradaki geri alınacak: #"+siradaki.idGetir()+" "+siradaki.aciklamaGetir()));
+
+        if(siradaki!=null) {
+            // son yapilan ekleme ise geri alinca silinir, silme ise geri gelir
+            String ne = yonetici.siradakiGeriAlmaTuru().equals("EKLEME") ? "Eklenen silinecek: #" : "Silinen geri gelecek: #";
+            geriAlButonu.setTooltip(new Tooltip(ne + siradaki.idGetir() + " " + siradaki.aciklamaGetir()));
+        }
         else geriAlButonu.setTooltip(null);
+
         geriAlButonu.setDisable(!yonetici.geriAlinabilirMi());
 
         // genel bakistaki son islemler karti: listeyi sondan basa gezip ilk 5 islemi alir
@@ -281,7 +299,22 @@ public class ArayuzController {
         tutar.setPrefWidth(150);
         tutar.setStyle("-fx-text-fill: " + renk + "; -fx-font-weight: bold;");
 
-        HBox satir = new HBox(10, noKutusu, tarih, tur, kategori, aciklama, tutar);
+        // satirin sonundaki cop kutusu: ustune gelince kirmizi olur, basinca islemi siler
+        SVGPath cop = new SVGPath();
+        cop.setContent("M4 7h16 M10 11v6 M14 11v6 M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12 M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3");
+        cop.setFill(Color.TRANSPARENT);
+        cop.setStroke(Color.web("#A3AED0"));
+        cop.setStrokeWidth(1.8);
+        Button sil = new Button();
+        sil.setGraphic(cop);
+        sil.setMinWidth(30);
+        sil.setPrefWidth(30);
+        sil.setStyle("-fx-background-color: transparent; -fx-padding: 4; -fx-cursor: hand;");
+        sil.setOnMouseEntered(olay -> cop.setStroke(Color.web("#D92D20")));
+        sil.setOnMouseExited(olay -> cop.setStroke(Color.web("#A3AED0")));
+        sil.setOnAction(olay -> islemSilTiklandi(islem));
+
+        HBox satir = new HBox(10, noKutusu, tarih, tur, kategori, aciklama, tutar, sil);
         satir.setAlignment(Pos.CENTER_LEFT);
         satir.setStyle("-fx-padding: 12; -fx-background-color: white; -fx-border-color: transparent transparent #F1F3F7 transparent;");
         return satir;

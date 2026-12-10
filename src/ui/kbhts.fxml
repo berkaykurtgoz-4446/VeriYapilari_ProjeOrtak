@@ -323,6 +323,7 @@
                                           <Label prefWidth="150.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="KATEGORİ" />
                                           <Label maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="AÇIKLAMA" />
                                           <Label prefWidth="150.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="TUTAR" />
+                                          <Region minWidth="30.0" prefWidth="30.0" />
                                        </children>
                                     </HBox>
                                     <VBox fx:id="sonIslemSatirlari" />
@@ -412,6 +413,7 @@
                                     <Label prefWidth="150.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="KATEGORİ" />
                                     <Label maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="AÇIKLAMA" />
                                     <Label prefWidth="150.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="TUTAR" />
+                                    <Region minWidth="30.0" prefWidth="30.0" />
                                  </children>
                               </HBox>
                               <VBox fx:id="islemSatirlari" />

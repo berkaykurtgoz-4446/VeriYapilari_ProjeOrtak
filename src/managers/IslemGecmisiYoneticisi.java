@@ -21,20 +21,39 @@ public class IslemGecmisiYoneticisi {
     public Islem islemEkle(String tur, double tutar, LocalDate tarih, String kategori, String aciklama) throws IOException {
         Islem islem = new Islem(sonrakiId++, tur, tutar, tarih, kategori, aciklama);
         gecmis.siraliEkle(islem);
-        geriAlmaYigini.ekle(islem); //yigina atilir geri alabilmek icin
+        geriAlmaYigini.ekle(islem, "EKLEME"); // geri alinirken silinecegini bilmek icin turuyle birlikte yigina atilir
         dosya.tumunuKaydet(gecmis);
         return islem;
     }
 
-    //undo son eklenen islemi yigindan cikarir,bagli listeden siler ve listenin guncel halini dosyaya bastan yazar boylece
-    // dosyadan da silinir, geri alinan islemi dondurur,geri alinacak islem yoksa null dondurur
+    // undo: yiginin tepesindeki kaydi cikarir, eklenmis bir islemse listeden siler, silinmis bir islemse listeye geri ekler
+    // listenin guncel halini dosyaya yazar, geri alinan islemi dondurur, geri alinacak islem yoksa null dondurur
     public Islem geriAl() throws IOException {
+        String tur = geriAlmaYigini.ustTuruGor(); // cikarmadan once ne tur bir kayit oldugunu ogreniyoruz
         Islem islem = geriAlmaYigini.cikar();
         if(islem == null) return null;
 
-        gecmis.sil(islem.idGetir());
+        if(tur.equals("EKLEME")) gecmis.sil(islem.idGetir()); // eklenen islem geri alinirsa silinir
+        else gecmis.siraliEkle(islem); // silinen islem geri alinirsa tarihine gore listeye geri eklenir
         dosya.tumunuKaydet(gecmis);
         return islem;
+    }
+
+    // id si verilen islemi listeden siler, geri alinabilmesi icin yigina "SILME" olarak atar ve dosyayi gunceller
+    // silinen islemi dondurur, bulunamazsa null
+    public Islem islemSil(int id) throws IOException {
+        Islem islem = gecmis.bul(id);
+        if(islem == null) return null;
+
+        gecmis.sil(id);
+        geriAlmaYigini.ekle(islem, "SILME");
+        dosya.tumunuKaydet(gecmis);
+        return islem;
+    }
+
+    // siradaki geri alinacak kaydin turunu dondurur ("EKLEME" veya "SILME"), arayuzdeki ipucu yazisi icin
+    public String siradakiGeriAlmaTuru() {
+        return geriAlmaYigini.ustTuruGor();
     }
 
     //geri alinabilecek islem kalip kalmadigini kontrol eder arayuzde is yapacak
