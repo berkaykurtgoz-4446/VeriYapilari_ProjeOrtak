@@ -23,11 +23,93 @@ public class HarcamaAgaci {
 		}
 
 		if (islem.tutarGetir() < dugum.islem.tutarGetir()) {
-			dugum.sol = ekleRec(dugum.sag, islem);
+			dugum.sol = ekleRec(dugum.sol, islem);
 		} else {
-			dugum.sag = ekleRec(dugum.sol, islem);
+			dugum.sag = ekleRec(dugum.sag, islem);
 		}
 		return dugum;
+	}
+
+	// yaprak dugum, tek cocuklu ve iki cocuklu dugumleri siler.
+	public boolean sil(Islem islem) {
+		// kok dugum yoksa veya verilen islem agacta yoksa
+		if (islem == null || kok == null) {
+			return false;
+		}
+		boolean[] silindi = { false };
+		kok = silRec(kok, islem.idGetir(), islem.tutarGetir(), silindi);
+		return silindi[0];
+	}
+
+	private AgacDugumu silRec(AgacDugumu dugum, int id, double tutar, boolean[] silindi) {
+		// silinecek eleman yok
+		if (dugum == null) {
+			return null;
+		}
+
+		double dugumTutar = dugum.islem.tutarGetir();
+		if (tutar < dugumTutar) {
+			dugum.sol = silRec(dugum.sol, id, dugumTutar, silindi);
+		} else if (tutar > dugumTutar) {
+			dugum.sag = silRec(dugum.sag, id, dugumTutar, silindi);
+		} else if (dugum.islem.idGetir() != id) {
+			dugum.sol = silRec(dugum.sol, id, dugumTutar, silindi);
+			if (!silindi[0]) {
+				dugum.sag = silRec(dugum.sag, id, dugumTutar, silindi);
+			}
+		} else {
+			silindi[0] = true;
+
+			// 0 veya 1 cocuklu durumu
+			if (dugum.sol == null) {
+				return dugum.sag;
+			}
+			if (dugum.sag == null) {
+				return dugum.sol;
+			}
+
+			// 2 cocuklu durmda
+			AgacDugumu enKucuk = enKucukDugumuBul(dugum.sag); // buyugun en kucugu
+			dugum.islem = enKucuk.islem;
+			dugum.sag = silRec(dugum, enKucuk.islem.idGetir(), enKucuk.islem.tutarGetir(), new boolean[1]);
+		}
+		return dugum;
+	}
+	
+	private AgacDugumu enKucukDugumuBul(AgacDugumu dugum) {
+		while (dugum.sol != null) {
+			dugum = dugum.sol;
+		}
+		return dugum;
+	}
+	
+	// Tutar araligindaki islemlerin saysını 0 ve toplamını 1 dondurur.
+	public double[] aralikSayiVeToplam(double minTutar, double maxTutar) {
+		if (minTutar > maxTutar || kok == null) {
+			return new double[] { 0, 0.0 };
+		}
+		double[] sonuc = new double[2];
+		aralikOzetRec(kok, minTutar, maxTutar, sonuc);
+		return sonuc;
+	}
+
+	private void aralikOzetRec(AgacDugumu dugum, double minTutar, double maxTutar, double[] sonuc) {
+		// dugum bossa
+		if (dugum == null) {
+			return;
+		}
+
+		double tutar = dugum.islem.tutarGetir();
+		if (tutar > minTutar) {
+			aralikOzetRec(dugum.sol, minTutar, maxTutar, sonuc);
+		}
+		if (tutar >= minTutar && tutar <= maxTutar) {
+			sonuc[0] += 1;
+			sonuc[1] += tutar;
+		}
+		if (tutar < maxTutar) {
+			aralikOzetRec(dugum.sag, minTutar, maxTutar, sonuc);
+		}
 	}
 
 	// en düşük tutar ve en yüksek tutar arasındaki islemleri aragezinti(inorder)
