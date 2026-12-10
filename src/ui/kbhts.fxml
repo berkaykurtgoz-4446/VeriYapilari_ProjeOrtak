@@ -279,7 +279,7 @@
                               <AylikGrafik fx:id="harcamaGrafigi" />
                            </children>
                         </VBox>
-                        <VBox prefHeight="200.0" prefWidth="250.0" spacing="20.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20;">
+                        <VBox prefWidth="280.0" spacing="16.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20;">
                            <padding>
                               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                            </padding>
@@ -289,85 +289,10 @@
                                     <Label style="-fx-text-fill: black;" text="Kategoriler" BorderPane.alignment="CENTER" />
                                  </left>
                                  <right>
-                                    <Button mnemonicParsing="false" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #E5E7EB; -fx-border-radius: 6;" text="Düzenle" BorderPane.alignment="CENTER" />
+                                    <Label style="-fx-text-fill: #A3AED0;" text="Bu ayın giderleri" BorderPane.alignment="CENTER" />
                                  </right>
                               </BorderPane>
-                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
-                                 <children>
-                                    <StackPane prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: #FEEEEE; -fx-background-radius: 15;">
-                                       <children>
-                                          <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
-                                             <image>
-                                                <Image url="@images/burger.png" />
-                                             </image>
-                                          </ImageView>
-                                       </children>
-                                    </StackPane>
-                                    <VBox prefHeight="200.0" prefWidth="100.0">
-                                       <children>
-                                          <Label style="-fx-text-fill: black;" text="Yemek" />
-                                          <Label style="-fx-text-fill: #A3AED0;" text="0,00 ₺" />
-                                       </children>
-                                    </VBox>
-                                 </children>
-                              </HBox>
-                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
-                                 <children>
-                                    <StackPane prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: #FBCFE8; -fx-background-radius: 15;">
-                                       <children>
-                                          <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
-                                             <image>
-                                                <Image url="@images/alisveris.png" />
-                                             </image>
-                                          </ImageView>
-                                       </children>
-                                    </StackPane>
-                                    <VBox prefHeight="200.0" prefWidth="100.0">
-                                       <children>
-                                          <Label style="-fx-text-fill: black;" text="Alışveriş" />
-                                          <Label style="-fx-text-fill: #A3AED0;" text="0,00 ₺" />
-                                       </children>
-                                    </VBox>
-                                 </children>
-                              </HBox>
-                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
-                                 <children>
-                                    <StackPane prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: #BFDBFE; -fx-background-radius: 15;">
-                                       <children>
-                                          <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
-                                             <image>
-                                                <Image url="@images/seyahat.png" />
-                                             </image>
-                                          </ImageView>
-                                       </children>
-                                    </StackPane>
-                                    <VBox prefHeight="200.0" prefWidth="100.0">
-                                       <children>
-                                          <Label style="-fx-text-fill: black;" text="Seyahat" />
-                                          <Label style="-fx-text-fill: #A3AED0;" text="0,00 ₺" />
-                                       </children>
-                                    </VBox>
-                                 </children>
-                              </HBox>
-                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
-                                 <children>
-                                    <StackPane prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: #FEEEEE; -fx-background-radius: 15;">
-                                       <children>
-                                          <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
-                                             <image>
-                                                <Image url="@images/hastane.png" />
-                                             </image>
-                                          </ImageView>
-                                       </children>
-                                    </StackPane>
-                                    <VBox prefHeight="200.0" prefWidth="100.0">
-                                       <children>
-                                          <Label style="-fx-text-fill: black;" text="Sağlık" />
-                                          <Label style="-fx-text-fill: #A3AED0;" text="0,00 ₺" />
-                                       </children>
-                                    </VBox>
-                                 </children>
-                              </HBox>
+                              <VBox fx:id="kategoriSatirlari" spacing="14.0" />
                            </children>
                         </VBox>
                      </children>

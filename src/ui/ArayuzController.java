@@ -42,6 +42,7 @@ public class ArayuzController {
     @FXML private Button genelBakisMenu;
     @FXML private Button islemlerMenu;
     @FXML private VBox sonIslemSatirlari;
+    @FXML private VBox kategoriSatirlari;
     @FXML private Label bakiyeEtiketi;
     @FXML private Label toplamGelirEtiketi;
     @FXML private Label toplamGiderEtiketi;
@@ -209,6 +210,7 @@ public class ArayuzController {
         ozetNet.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider));
 
         ayOzetiniGuncelle(gecmis);
+        kategoriKartiniGuncelle(gecmis);
         grafigiGuncelle();
     }
 
@@ -377,6 +379,62 @@ public class ArayuzController {
         durumBaslikEtiketi.setText(baslik);
         durumBaslikEtiketi.setStyle("-fx-text-fill: "+renk+"; -fx-font-size: 16px; -fx-font-weight: bold;");
         harcamaCubugu.setStyle("-fx-accent: "+renk+";");
+    }
+
+    // genel bakistaki kategoriler kartini bu ayin giderlerine gore doldurur, en cok harcanan 5 kategori gosterilir
+    private void kategoriKartiniGuncelle(IslemGecmisi gecmis) {
+        LocalDate bugun = LocalDate.now();
+        String[] kategoriler = Kategoriler.GIDER;
+        double[] toplamlar = new double[kategoriler.length]; // her kategorinin bu ayki toplami, sirasi kategoriler dizisiyle ayni
+        double genelToplam = 0;
+
+        // listeyi bastan sona gezip bu ayin giderlerini kategorisine gore toplar
+        for(Islem islem : gecmis.diziyeCevir()) {
+            LocalDate tarih = islem.tarihGetir();
+            if(!islem.turGetir().equals("GIDER") || tarih.getYear() != bugun.getYear() || tarih.getMonth() != bugun.getMonth()) continue;
+            for(int i=0; i<kategoriler.length; i++) {
+                if(kategoriler[i].equals(islem.kategoriGetir())) {
+                    toplamlar[i] += islem.tutarGetir();
+                    break;
+                }
+            }
+
+            genelToplam += islem.tutarGetir();
+        }
+
+        kategoriSatirlari.getChildren().clear();
+        if(genelToplam == 0) {
+            kategoriSatirlari.getChildren().add(bilgiYazisi("Bu ay gider kaydı yok"));
+            return;
+        }
+
+        Locale tr = Locale.forLanguageTag("tr-TR");
+        // her turda en buyuk toplami bulup satir yapar, sonra onu 0 yapar ki bir sonraki turda ikinci en buyuk bulunsun
+        for(int adet=0; adet<5; adet++) {
+            int enBuyuk=0;
+            for(int i=1; i<toplamlar.length; i++) {
+                if(toplamlar[i] > toplamlar[enBuyuk]) enBuyuk=i;
+            }
+
+            if(toplamlar[enBuyuk] == 0) break; // harcamasi olan kategori kalmadi
+
+            String kategori = kategoriler[enBuyuk];
+            Label ad = new Label(kategori);
+            ad.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold;");
+            Label tutar = new Label(String.format(tr, "%,.2f ₺", toplamlar[enBuyuk]));
+            tutar.setStyle("-fx-text-fill: #A3AED0;");
+            VBox yazilar=new VBox(2, ad, tutar);
+
+            Region bosluk = new Region();
+            HBox.setHgrow(bosluk, Priority.ALWAYS);
+            Label yuzde = new Label(String.format(tr, "%%%.0f", toplamlar[enBuyuk] / genelToplam * 100));
+            yuzde.setStyle("-fx-text-fill: "+Kategoriler.renkGetir(kategori) + "; -fx-font-weight: bold;");
+
+            HBox satir=new HBox(10, Kategoriler.ikonKutusu(kategori, 40), yazilar, bosluk, yuzde);
+            satir.setAlignment(Pos.CENTER_LEFT);
+            kategoriSatirlari.getChildren().add(satir);
+            toplamlar[enBuyuk] = 0;
+        }
     }
 
     // bu yilin islemlerini ay ay toplayip grafige cizer

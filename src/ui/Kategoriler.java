@@ -33,6 +33,11 @@ public class Kategoriler {
         return BILGILER[BILGILER.length - 1];
     }
 
+    // kategorinin ana rengini dondurur (yuzde yazisi gibi yerlerde kullanilir)
+    public static String renkGetir(String kategori) {
+        return bilgiBul(kategori)[2];
+    }
+
     // acik renkli yuvarlak koseli kutunun ortasina kategori ikonunu koyar
     public static StackPane ikonKutusu(String kategori, double boyut) {
         String[] bilgi = bilgiBul(kategori);
