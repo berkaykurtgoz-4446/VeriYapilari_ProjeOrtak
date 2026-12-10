@@ -1,7 +1,6 @@
 package reports;
 
-import java.util.Comparator;
-import java.util.PriorityQueue;
+import java.util.Locale;
 import managers.Islem;
 import managers.IslemGecmisi;
 
@@ -9,13 +8,13 @@ public class Rapor {
 	private double toplamGelir;
 	private double toplamGider;
 	private double bakiye;
-	private double tasarrufOrani; // yüzde cinsinden
+	private double tasarrufOrani;
 
 	// gider işlemlerini tutarına göre büyükten küçüğe tutan Max-Heap
-	private final PriorityQueue<Islem> enYuksekHarcamaKuyrugu;
+	private final OncelikKuyrugu enYuksekHarcamaKuyrugu;
 
 	public Rapor() {
-		this.enYuksekHarcamaKuyrugu = new PriorityQueue<>(Comparator.comparingDouble(Islem::tutarGetir).reversed());
+		this.enYuksekHarcamaKuyrugu = new OncelikKuyrugu();
 		sifirla();
 	}
 
@@ -24,117 +23,117 @@ public class Rapor {
 		this.bakiye = 0.0;
 		this.toplamGider = 0.0;
 		this.tasarrufOrani = 0.0;
-		this.enYuksekHarcamaKuyrugu.clear();
+		this.enYuksekHarcamaKuyrugu.temizle();
 	}
 
 	// Islem geçmişi içindeki tüm kayıtları tarayarak finansal özeti ve Max-Heap i
 	// günceller.
 	public void raporuHesapla(IslemGecmisi gecmis) {
 		sifirla();
-		if(gecmis==null || gecmis.bosMu()) {
+		if (gecmis == null || gecmis.bosMu()) {
 			return;
 		}
-		
-		//Şimdilik gecici yardımcı method 
+
+		// Şimdilik gecici yardımcı method
 		Islem[] islemler = gecmis.diziyeCevir();
 		diziUzerindenHesapla(islemler);
 	}
-	
-	//Dışarıdanişlem listesi verildiğinde hesaplama yapar
+
+	// Dışarıdanişlem listesi verildiğinde hesaplama yapar
 	public void diziUzerindenHesapla(Islem[] islemler) {
 		sifirla();
-		if(islemler==null) {
+		if (islemler == null) {
 			return;
 		}
-		
-		for(int i=0; i< islemler.length; i++) {
-			Islem islem = islemler[i]; 
-			if(islemler==null) {
+
+		for (int i = 0; i < islemler.length; i++) {
+			Islem islem = islemler[i];
+			if (islemler == null) {
 				continue;
 			}
 			kaydiIsle(islem);
 		}
-		
-	ozetMetrikleriHesapla();	
-}
-	
+		ozetMetrikleriHesapla();
+	}
 
 	private void kaydiIsle(Islem islem) {
-		String tur=islem.turGetir();
-		if(tur==null) {
+		String tur = islem.turGetir();
+		if (tur == null) {
 			return;
 		}
-		if(tur.equalsIgnoreCase("GELİR")) {
+		String normalize = tur.trim().toUpperCase(Locale.ROOT).replace('İ', 'I');
+		if ("GELIR".equals(normalize)) {
 			toplamGelir += islem.tutarGetir();
-		}else if(tur.equalsIgnoreCase("GİDER")){
+		} else if ("GIDER".equals(normalize)) {
 			toplamGider += islem.tutarGetir();
-			enYuksekHarcamaKuyrugu.offer(islem);
+			enYuksekHarcamaKuyrugu.ekle(islem);
 		}
 	}
-	
+
 	private void ozetMetrikleriHesapla() {
-		bakiye = toplamGelir-toplamGider;
-		if(toplamGelir > 0.0) {
-			tasarrufOrani=((toplamGelir-toplamGider)/toplamGelir)*100.0;
-		}else {
-			tasarrufOrani=0.0;
+		bakiye = toplamGelir - toplamGider;
+		if (toplamGelir > 0.0) {
+			tasarrufOrani = ((toplamGelir - toplamGider) / toplamGelir) * 100.0;
+		} else {
+			tasarrufOrani = 0.0;
 		}
 	}
-	
-	// En yuksek adet harcamayi Islem[] dizisi olarak döndürür  
-	public Islem[] enYuksekHarcamalariGetir(int adet){
-		if(adet <= 0 || enYuksekHarcamaKuyrugu.isEmpty()) {
+
+	// En yuksek adet harcamayi Islem[] dizisi olarak döndürür
+	public Islem[] enYuksekHarcamalariGetir(int adet) {
+		if (adet <= 0 || enYuksekHarcamaKuyrugu.bosMu()) {
 			return new Islem[0];
 		}
-		
-		PriorityQueue<Islem> kopyaKuyruk = new PriorityQueue<>(enYuksekHarcamaKuyrugu);
-		int alinacakSayi = Math.min(adet, kopyaKuyruk.size());
+
+		OncelikKuyrugu kopyaKuyruk = enYuksekHarcamaKuyrugu.kopyala();
+		int alinacakSayi = Math.min(adet, kopyaKuyruk.boyut());
 		Islem[] sonuc = new Islem[alinacakSayi];
-		for(int i=0;i<alinacakSayi;i++) {
-			sonuc[i]= kopyaKuyruk.poll();
-		}	
+		for (int i = 0; i < alinacakSayi; i++) {
+			sonuc[i] = kopyaKuyruk.cikar();
+		}
 		return sonuc;
 	}
-	
-	public Islem[] enYuksek5HarcamayiGetir(){
+
+	public Islem[] enYuksek5HarcamayiGetir() {
 		return enYuksekHarcamalariGetir(5);
 	}
-	
-	//En yüksek 5 harcamayı ekrana yazdırır
+
+	// En yüksek 5 harcamayı ekrana yazdırır
 	public void raporuYazdir() {
 		System.out.println("\n------------- FINANSAL RAPOR -------------");
-		System.out.println("Toplam Gelir   : %.2f TL%n"+ toplamGelir);
-		System.out.println("Toplam Gider   : %.2f TL%n"+ toplamGider);
-		System.out.println("Bakiye         : %.2f TL%n"+ bakiye);
-		System.out.println("Tasarruf Orani : %%%.2f%n"+ tasarrufOrani);
-		
+		System.out.println("Toplam Gelir   : %.2f TL%n" + toplamGelir);
+		System.out.println("Toplam Gider   : %.2f TL%n" + toplamGider);
+		System.out.println("Bakiye         : %.2f TL%n" + bakiye);
+		System.out.println("Tasarruf Orani : %%%.2f%n" + tasarrufOrani);
+
 		System.out.println("\n--- En Yuksek 5 Harcama ---");
 		Islem[] enYuksekler = enYuksek5HarcamayiGetir();
-		if(enYuksekler.length == 0) {
+		if (enYuksekler.length == 0) {
 			System.out.println("Kayıtlı gider islemi bulunamadi");
-		}else {
-			for(int i=0;i < enYuksekler.length;i++) {
-				System.out.println((i + 1)+". "+enYuksekler[i]);
+		} else {
+			for (int i = 0; i < enYuksekler.length; i++) {
+				System.out.println((i + 1) + ". " + enYuksekler[i]);
 			}
 		}
-		System.out.println("========================================");	
+		System.out.println("========================================");
 	}
-	//bakiye negatif ise veya tasarruf oranı düsük ise uyari verir
+
+	// bakiye negatif ise veya tasarruf oranı düsük ise uyari verir
 	public void finansalUyariKontrolu(BildirimKuyrugu bildirimkurugu) {
-		if(bildirimkurugu == null) {
+		if (bildirimkurugu == null) {
 			return;
 		}
-		if(bakiye < 0) {
-			bildirimkurugu.enqueue("Dikkat: Bakiye eksiye dustu (%.2f TL)!"+ bakiye);
-		}else if(toplamGelir > 0 && tasarrufOrani < 10.0) {
-			bildirimkurugu.enqueue("Uyari: Tasarruf oraniniz %%%.2f seviyesinde."+ tasarrufOrani);
+		if (bakiye < 0) {
+			bildirimkurugu.enqueue("Dikkat: Bakiye eksiye dustu (%.2f TL)!" + bakiye);
+		} else if (toplamGelir > 0 && tasarrufOrani < 10.0) {
+			bildirimkurugu.enqueue("Uyari: Tasarruf oraniniz %%%.2f seviyesinde." + tasarrufOrani);
 		}
 	}
-	
+
 	public double toplamGelirGetir() {
 		return toplamGelir;
 	}
-	
+
 	public double toplamGiderGetir() {
 		return toplamGider;
 	}
@@ -142,8 +141,8 @@ public class Rapor {
 	public double bakiyeGetir() {
 		return bakiye;
 	}
-	
+
 	public double tasarrufOraniGetir() {
 		return tasarrufOrani;
 	}
-}	
+}
