@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import reports.BildirimKuyrugu;
 
-class ButceYoneticisi {
+public class ButceYoneticisi {
 	// String : Kategori adi , Double : Butce Limiti
 	//her kategori adina gelen butce limitini tutar.
 	private final Map<String, Double> kategoriLimitleri;
