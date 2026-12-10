@@ -19,7 +19,8 @@ public class OncelikKuyrugu {
 		if (kapasite < 1) {
 			kapasite = 10;
 		}
-		this.kuyruk = kuyruk;
+		//diziyi olusturur ve atar
+		this.kuyruk = new Islem[kapasite];
 		this.elemanSayisi = 0;
 	}
 
@@ -42,14 +43,8 @@ public class OncelikKuyrugu {
 			kapasiteArttir(); // dizi dolarsa
 		}
 
-		// yeni eleman once sona koyulur sonra oncelige gore onlere gecer.
-		int i = elemanSayisi - 1;
-		while (i >= 0 && kuyruk[i].tutarGetir() < islem.tutarGetir()) {
-			kuyruk[i + 1] = kuyruk[i];
-			i--;
-		}
-
-		kuyruk[i + 1] = kuyruk[i];
+		kuyruk[elemanSayisi] = islem;
+		yukariTasi(elemanSayisi); // yeni islemi sona koyar kural(max heap) bozulmasın diye yukarri tasir.
 		elemanSayisi++;
 	}
 
@@ -60,14 +55,15 @@ public class OncelikKuyrugu {
 		}
 
 		Islem enYuksek = kuyruk[0]; // en yuksek islem en bastadir.
-
-		// bastaki eleman cikarsa kalanlar sola kayar.
-		for (int i = 0; i < elemanSayisi; i++) {
-			kuyruk[i] = kuyruk[i + 1];
-		}
-
-		kuyruk[elemanSayisi - 1] = null;// kuyruk bir kisi azaldı son eleman bir one gecti o yuzden son eleman null olur
 		elemanSayisi--;
+		//hala eleman varsa
+		if (elemanSayisi > 0) {
+			kuyruk[0] = kuyruk[elemanSayisi];//sondaki elemani basa tasir
+			kuyruk[elemanSayisi] = null;
+			asagiTasi(0);//max heap'e gore sıralar yerlerini degistirir.
+		} else {//cıkan eleman son elemansa 
+			kuyruk[0] = null;
+		}
 		return enYuksek;
 	}
 
@@ -98,14 +94,68 @@ public class OncelikKuyrugu {
 		elemanSayisi = 0;
 	}
 
+	// kuyrugun bir kopyasını olusturur.
+	public OncelikKuyrugu kopyala() {
+		OncelikKuyrugu kopya = new OncelikKuyrugu(Math.max(1, kuyruk.length));
+		for (int i = 0; i < elemanSayisi; i++) {
+			kopya.kuyruk[i] = this.kuyruk[i];
+		}
+		kopya.elemanSayisi = this.elemanSayisi;
+		return kopya;
+	}
+
 	// kuyruktaki elemanlari oncelik sirasina gore yazdirir.
 	public void yazdir() {
 		if (bosMu()) {
 			System.out.println("Oncelik Kuyrugu bos.");
 			return;
 		}
-		for (int i = 0; i < elemanSayisi; i++) {
-			System.out.println((i + 1) + ". " + kuyruk[i]);
+		//yazdirirken asil kurugu bozmamak için 
+		OncelikKuyrugu kopya = kopyala();
+		int sira = 1;
+		while (!kopya.bosMu()) {
+			System.out.println(sira + ". " + kopya.cikar());
+			sira++;
 		}
+	}
+	
+	//max heap kuralına gore sıralar sondakileri basa tasir.
+	private void yukariTasi(int index) {
+		while (index > 0) {
+			int ebeveyn = (index - 1) / 2;
+			if (kuyruk[index].tutarGetir() <= kuyruk[ebeveyn].tutarGetir()) {
+				break;
+			}
+			degistir(index, ebeveyn);
+			index = ebeveyn;
+		}
+	}
+	
+	//max heap kuralina gore sıralar bastakileri sona tasir.
+	private void asagiTasi(int index) {
+		while (true) {
+			int sol = 2 * index + 1;
+			int sag = 2 * index + 2;
+			int enBuyuk = index;
+
+			if (sol < elemanSayisi && kuyruk[sol].tutarGetir() > kuyruk[enBuyuk].tutarGetir()) {
+				enBuyuk = sol;
+			}
+			if (sag < elemanSayisi && kuyruk[sag].tutarGetir() > kuyruk[enBuyuk].tutarGetir()) {
+				enBuyuk = sag;
+			}
+			if (enBuyuk == index) {
+				break;
+			}
+			degistir(index, enBuyuk);
+			index = enBuyuk;
+		}
+	}
+	
+	//kuyruktaki iki elemanin yerini degistirir. 
+	private void degistir(int i, int j) {
+		Islem gecici = kuyruk[i];
+		kuyruk[i] = kuyruk[j];
+		kuyruk[j] = gecici;
 	}
 }
