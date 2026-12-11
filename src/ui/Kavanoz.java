@@ -13,8 +13,7 @@ import managers.Kumbara;
 // bir kumbarayi cam kavanoz olarak cizer, icine atilan madeni ve kagit paralar dipten baslayarak yigilir
 public class Kavanoz extends Pane {
     // her paranin rengi, Kumbara.DEGERLER ile ayni sirada: 1, 5, 10 TL madeni, 20 - 1000 Tl kagit
-    private static final String[] RENKLER = {"#C9874A", "#CBD2DA", "#E8B931", "#2E9E71", "#F08C2E", "#2F6FDE", "#B04A9A", "#0E9384", "#1B2559"};
-
+    public static final String[] RENKLER = {"#C9874A", "#CBD2DA", "#E8B931", "#2E9E71", "#F08C2E", "#2F6FDE", "#B04A9A", "#0E9384", "#1B2559"};
     private Canvas tuval = new Canvas();
     private Kumbara kumbara;
 

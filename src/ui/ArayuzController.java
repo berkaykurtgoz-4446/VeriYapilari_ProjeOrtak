@@ -29,6 +29,10 @@ import managers.IslemGecmisi;
 import managers.Kumbara;
 import managers.KumbaraYoneticisi;
 import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.layout.FlowPane;
 import java.util.Optional;
 
 // kbhts.fxml ekranini islem gecmisi yoneticisine baglayan sinif
@@ -258,7 +262,8 @@ public class ArayuzController {
         Locale tr = Locale.forLanguageTag("tr-TR");
         toplamGelirEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir));
         toplamGiderEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGider));
-        bakiyeEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider));
+        // kumbaralara atilan para bakiyeden dusulur
+        bakiyeEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider - kumbaraYonetici.toplamPara()));
 
         // islemler sayfasindaki ozet kartlari: sadece listede gorunen (filtreye uyan) islemlerin toplamlari
         ozetIslemSayisi.setText(String.valueOf(listelenen));
@@ -591,12 +596,56 @@ public class ArayuzController {
         for(int i = 0; i < kumbaraYonetici.sayi(); i++) {
             Kumbara kumbara = kumbaraYonetici.getir(i);
             Kavanoz kavanoz = new Kavanoz(kumbara);
+
+            kavanoz.setStyle("-fx-cursor: hand;");
+            kavanoz.setOnMouseClicked(olay -> paraAtmaPenceresi(kumbara, kavanoz)); // tiklaninca para atma penceresi acilir
+
             Label ad = new Label(kumbara.adGetir());
             ad.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold; -fx-font-size: 14px;");
             VBox kutu = new VBox(6, kavanoz, ad);
             kutu.setAlignment(Pos.CENTER);
             kumbaraSatiri.getChildren().add(kutu);
         }
+    }
+
+    // kavanoza tiklaninca para secme penceresi acar, her butona basildikca o paradan bir tane kumbaraya atilir
+    private void paraAtmaPenceresi(Kumbara kumbara, Kavanoz kavanoz) {
+        Dialog<Void> pencere = new Dialog<>();
+        pencere.setTitle(kumbara.adGetir() + " kumbarası");
+        pencere.setHeaderText("Atmak istediğin paraya tıkla");
+        pencere.getDialogPane().getButtonTypes().add(new ButtonType("Bitti", ButtonBar.ButtonData.OK_DONE));
+
+        Label atilan = new Label("Bu seferde atılan: 0 ₺");
+        atilan.setStyle("-fx-text-fill: #A3AED0;");
+        int[] buSefer = {0}; // lambda icinden degistirebilmek icin tek elemanli dizi
+
+        FlowPane paralar = new FlowPane(10, 10);
+        paralar.setPrefWrapLength(340); // satira sigmayan butonlar alt satira gecer
+        for(int s = 0; s < Kumbara.DEGERLER.length; s++) {
+            int sira = s; // lambda icinde kullanmak icin degismeyen bir kopya
+            Button para = new Button(Kumbara.DEGERLER[s] + " TL");
+            // madeni paralar yuvarlak ve koyu yazili, kagit paralar dikdortgen ve beyaz yazili
+            String sekil;
+            if(Kumbara.madeniMi(s)) sekil = "-fx-background-radius: 30; -fx-min-width: 56; -fx-min-height: 56; -fx-text-fill: #1B2559;";
+            else sekil = "-fx-background-radius: 6; -fx-min-width: 90; -fx-min-height: 44; -fx-text-fill: white;";
+            para.setStyle("-fx-background-color: " + Kavanoz.RENKLER[s] + "; -fx-font-weight: bold; -fx-cursor: hand; " + sekil);
+
+            para.setOnAction(olay -> {
+                try {
+                    kumbaraYonetici.paraAt(kumbara, sira);
+                }catch(IOException e) {
+                    e.printStackTrace();
+                }
+                buSefer[0] += Kumbara.DEGERLER[sira];
+                atilan.setText("Bu seferde atılan: " + buSefer[0] + " ₺");
+                kavanoz.yenile(); // kavanoz yeni parayla yeniden cizilir
+                listeyiGuncelle(); // bakiye karti guncellensin
+            });
+            paralar.getChildren().add(para);
+        }
+
+        pencere.getDialogPane().setContent(new VBox(12, paralar, atilan));
+        pencere.showAndWait();
     }
 
     // + Kumbara butonuna basinca ad sorar ve o adla bos bir kumbara acar
