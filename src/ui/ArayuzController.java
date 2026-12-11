@@ -602,7 +602,11 @@ public class ArayuzController {
             Kavanoz kavanoz = new Kavanoz(kumbara);
 
             kavanoz.setStyle("-fx-cursor: hand;");
-            kavanoz.setOnMouseClicked(olay -> paraAtmaPenceresi(kumbara, kavanoz)); // tiklaninca para atma penceresi acilir
+
+            // fare basildigi yerden hic kipirdamadan birakildiysa gercek tiklamadir, surukleyip birakmaksa pencere acilmaz
+            kavanoz.setOnMouseClicked(olay -> {
+                if(olay.isStillSincePress()) paraAtmaPenceresi(kumbara, kavanoz);
+            });
 
 
             Button kir = new Button("Kır");
