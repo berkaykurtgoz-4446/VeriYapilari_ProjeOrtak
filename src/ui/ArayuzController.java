@@ -28,6 +28,10 @@ import managers.IslemGecmisiYoneticisi;
 import managers.IslemGecmisi;
 import managers.Kumbara;
 import managers.KumbaraYoneticisi;
+import managers.OnekAgaci;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
+import javafx.geometry.Side;
 import javafx.scene.control.TextInputDialog;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.ButtonType;
@@ -87,12 +91,25 @@ public class ArayuzController {
 
     private IslemGecmisiYoneticisi yonetici;
     private KumbaraYoneticisi kumbaraYonetici;
+    private OnekAgaci onekAgaci = new OnekAgaci(); // aciklama onerileri icin
+    private ContextMenu oneriMenusu = new ContextMenu(); // aciklama kutusunun altinda acilan oneri listesi
 
     // ekran acilinca bir kere calisir
     @FXML
     public void initialize() throws IOException {
         yonetici = new IslemGecmisiYoneticisi("islemler.btc");
         kumbaraYonetici = new KumbaraYoneticisi("kumbaralar.btc");
+
+        // program acilirken mevcut butun aciklamalar onek agacina eklenir, ayni aciklama tekrar gectikce kullanim sayisi artar
+        for(Islem islem : yonetici.gecmisiGetir().diziyeCevir()) {
+            onekAgaci.ekle(islem.aciklamaGetir());
+        }
+
+        // aciklama kutusuna her harf yazildiginda oneriler yenilenir
+        aciklamaAlani.textProperty().addListener((ozellik, eskiMetin, yeniMetin) -> onerileriGoster(yeniMetin));
+        // oneri listesi: beyaz zemin, secili satir acik mor
+        oneriMenusu.setStyle("-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #E5E7EB; -fx-border-radius: 8; -fx-accent: #EEF2FF; -fx-selection-bar: #EEF2FF; -fx-selection-bar-text: #4318FF;");
+
         turKutusu.getItems().addAll("GELIR", "GIDER");
         turKutusu.setValue("GIDER");
         kategorileriDoldur();
@@ -162,6 +179,9 @@ public class ArayuzController {
         if(tutarAlani.getText().isBlank() || tarihSecici.getValue() == null) return;
         double tutar = Double.parseDouble(tutarAlani.getText());
         yonetici.islemEkle(turKutusu.getValue(), tutar, tarihSecici.getValue(), kategoriKutusu.getValue(), aciklamaAlani.getText());
+
+        onekAgaci.ekle(aciklamaAlani.getText()); // yeni aciklama da onek agacina eklenir
+
         tutarAlani.clear();
         aciklamaAlani.clear();
         listeyiGuncelle();
@@ -566,6 +586,25 @@ public class ArayuzController {
             islemSatirlari.getChildren().clear();
             islemSatirlari.getChildren().add(bilgiYazisi("Lütfen işlem numarası girin"));
         }
+    }
+
+    // aciklama kutusuna yazilan harflerle baslayan aciklamalari onek agacindan bulup kutunun altinda listeler
+    private void onerileriGoster(String yazilan) {
+        String[] oneriler = onekAgaci.oneriler(yazilan, 5);
+        oneriMenusu.getItems().clear();
+        for(String oneri : oneriler) {
+            if(oneri.equalsIgnoreCase(yazilan.trim())) continue; // tamamen yazilmis olan aciklamayi tekrar onerme
+            MenuItem secenek = new MenuItem(oneri);
+            secenek.setOnAction(olay -> {
+                aciklamaAlani.setText(oneri);
+                aciklamaAlani.positionCaret(oneri.length()); // imleci metnin sonuna al
+            });
+
+            oneriMenusu.getItems().add(secenek);
+        }
+
+        if(oneriMenusu.getItems().isEmpty()) oneriMenusu.hide();
+        else if(!oneriMenusu.isShowing()) oneriMenusu.show(aciklamaAlani, Side.BOTTOM, 0, 0); // kutunun hemen altinda ac
     }
 
     // islem filtre seridindeki kosullara uyuyor mu, uymuyorsa listede gosterilmez
