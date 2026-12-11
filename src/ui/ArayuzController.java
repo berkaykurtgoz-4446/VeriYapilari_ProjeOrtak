@@ -26,6 +26,18 @@ import javafx.scene.shape.SVGPath;
 import managers.Islem;
 import managers.IslemGecmisiYoneticisi;
 import managers.IslemGecmisi;
+import managers.Kumbara;
+import managers.KumbaraYoneticisi;
+import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.control.Alert;
+import javafx.animation.Timeline;
+import javafx.animation.KeyFrame;
+import javafx.util.Duration;
+import java.util.Optional;
 
 // kbhts.fxml ekranini islem gecmisi yoneticisine baglayan sinif
 public class ArayuzController {
@@ -68,16 +80,19 @@ public class ArayuzController {
     @FXML private Label ozetToplamGider;
     @FXML private Label ozetNet;
     @FXML private HBox aramaKutusu;
+    @FXML private HBox kumbaraSatiri;
 
     // liste hangi yonde gosteriliyor
     private boolean yenidenEskiye = false;
 
     private IslemGecmisiYoneticisi yonetici;
+    private KumbaraYoneticisi kumbaraYonetici;
 
     // ekran acilinca bir kere calisir
     @FXML
     public void initialize() throws IOException {
         yonetici = new IslemGecmisiYoneticisi("islemler.btc");
+        kumbaraYonetici = new KumbaraYoneticisi("kumbaralar.btc");
         turKutusu.getItems().addAll("GELIR", "GIDER");
         turKutusu.setValue("GIDER");
         kategorileriDoldur();
@@ -136,6 +151,7 @@ public class ArayuzController {
         baslangicFiltresi.valueProperty().addListener((ozellik, eskiTarih, yeniTarih) -> listeyiGuncelle());
         bitisFiltresi.valueProperty().addListener((ozellik, eskiTarih, yeniTarih) -> listeyiGuncelle());
 
+        kumbaralariGoster();
         listeyiGuncelle();
         genelBakisSekmesineGec(); // acilista genel bakis secili gorunsun
     }
@@ -250,7 +266,8 @@ public class ArayuzController {
         Locale tr = Locale.forLanguageTag("tr-TR");
         toplamGelirEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir));
         toplamGiderEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGider));
-        bakiyeEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider));
+        // kumbaralara atilan para bakiyeden dusulur
+        bakiyeEtiketi.setText(String.format(tr, "%,.2f ₺", toplamGelir - toplamGider - kumbaraYonetici.toplamPara()));
 
         // islemler sayfasindaki ozet kartlari: sadece listede gorunen (filtreye uyan) islemlerin toplamlari
         ozetIslemSayisi.setText(String.valueOf(listelenen));
@@ -570,6 +587,170 @@ public class ArayuzController {
         if(bitis !=null && islem.tarihGetir().isAfter(bitis)) return false;
 
         return true;
+    }
+
+    // genel bakistaki kumbaralar kartini bastan doldurur: her kumbara icin kavanoz ve altinda adi
+    private void kumbaralariGoster() {
+        kumbaraSatiri.getChildren().clear();
+        if(kumbaraYonetici.sayi() == 0) {
+            kumbaraSatiri.getChildren().add(bilgiYazisi("Henüz kumbara yok, + Kumbara ile yeni bir tane aç"));
+            return;
+        }
+
+        for(int i = 0; i < kumbaraYonetici.sayi(); i++) {
+            Kumbara kumbara = kumbaraYonetici.getir(i);
+            Kavanoz kavanoz = new Kavanoz(kumbara);
+
+            kavanoz.setStyle("-fx-cursor: hand;");
+
+            // fare basildigi yerden hic kipirdamadan birakildiysa gercek tiklamadir, surukleyip birakmaksa pencere acilmaz
+            kavanoz.setOnMouseClicked(olay -> {
+                if(olay.isStillSincePress()) paraAtmaPenceresi(kumbara, kavanoz);
+            });
+
+
+            Button kir = new Button("Kır");
+            kir.setStyle("-fx-background-color: #FEE4E2; -fx-text-fill: #D92D20; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;");
+            kir.setOnAction(olay -> kumbarayiKir(kumbara));
+            VBox kutu = new VBox(8, kavanoz, kir);
+
+            kutu.setAlignment(Pos.CENTER);
+            kumbaraSatiri.getChildren().add(kutu);
+        }
+    }
+
+    // kavanoza tiklaninca para secme penceresi acar, her butona basildikca o paradan bir tane kumbaraya atilir
+    private void paraAtmaPenceresi(Kumbara kumbara, Kavanoz kavanoz) {
+        Dialog<Void> pencere = new Dialog<>();
+        pencere.setTitle(kumbara.adGetir() + " kumbarası");
+        pencere.setHeaderText("Atmak istediğin paraya tıkla");
+        pencere.getDialogPane().getButtonTypes().add(new ButtonType("Bitti", ButtonBar.ButtonData.OK_DONE));
+
+        Label atilan = new Label("Bu seferde atılan: 0 ₺");
+        atilan.setStyle("-fx-text-fill: #A3AED0;");
+        int[] buSefer = {0}; // lambda icinden degistirebilmek icin tek elemanli dizi
+
+        FlowPane paralar = new FlowPane(10, 10);
+        paralar.setPrefWrapLength(340); // satira sigmayan butonlar alt satira gecer
+        for(int s = 0; s < Kumbara.DEGERLER.length; s++) {
+            int sira = s; // lambda icinde kullanmak icin degismeyen bir kopya
+            Button para = new Button(Kumbara.DEGERLER[s] + " TL");
+            // madeni paralar yuvarlak ve koyu yazili, kagit paralar dikdortgen ve beyaz yazili
+            String sekil;
+            if(Kumbara.madeniMi(s)) sekil = "-fx-background-radius: 30; -fx-min-width: 56; -fx-min-height: 56; -fx-text-fill: #1B2559;";
+            else sekil = "-fx-background-radius: 6; -fx-min-width: 90; -fx-min-height: 44; -fx-text-fill: white;";
+            para.setStyle("-fx-background-color: " + Kavanoz.RENKLER[s] + "; -fx-font-weight: bold; -fx-cursor: hand; " + sekil);
+
+            para.setOnAction(olay -> {
+                try {
+                    kumbaraYonetici.paraAt(kumbara, sira);
+                }catch(IOException e) {
+                    e.printStackTrace();
+                }
+                buSefer[0] += Kumbara.DEGERLER[sira];
+                atilan.setText("Bu seferde atılan: " + buSefer[0] + " ₺");
+                kavanoz.yenile(); // kavanoz yeni parayla yeniden cizilir
+                listeyiGuncelle(); // bakiye karti guncellensin
+            });
+            paralar.getChildren().add(para);
+        }
+
+        pencere.getDialogPane().setContent(new VBox(12, paralar, atilan));
+
+        pencere.getDialogPane().setMinHeight(Region.USE_PREF_SIZE); // pencere icerigine gore uzasin, butonlar kesilmesin
+
+        pencere.showAndWait();
+    }
+
+    // kir butonuna basinca onay ister, kumbarayi kirar ve paralari kucukten buyuge sayarak toplami gosterir
+    private void kumbarayiKir(Kumbara kumbara) {
+        Alert onay=new Alert(Alert.AlertType.CONFIRMATION, kumbara.adGetir() + " kumbarasını kırmak istediğine emin misin?");
+        onay.setHeaderText(null);
+
+        onay.setTitle("Kumbarayı kır");
+        ((Button) onay.getDialogPane().lookupButton(ButtonType.OK)).setText("Kır");
+        ((Button) onay.getDialogPane().lookupButton(ButtonType.CANCEL)).setText("Vazgeç");
+
+        if(onay.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) return;
+
+        // kumbara silinmeden once paralari kucukten buyuge bir diziye diz
+        // sayac dizisini 0. kutudan (1 TL) 8. kutuya (1000 TL) gezmek paralari zaten sirali verir (sayarak siralama)
+        int sayi=kumbara.paraSayisi();
+        int[] paralar=new int[sayi];
+        int k=0;
+        for(int s=0; s<Kumbara.DEGERLER.length; s++) {
+            for(int a=0; a<kumbara.adetGetir(s); a++) {
+                paralar[k]=s;
+                k++;
+            }
+        }
+
+        try {
+            kumbaraYonetici.kir(kumbara);
+        }catch(IOException e) {
+            e.printStackTrace();
+        }
+
+        kumbaralariGoster();
+        listeyiGuncelle(); // kumbaradaki para bakiyeye geri doner
+
+        // sayim penceresi: ustte siradaki para, ortada buyuk toplam, altta sonuc yazisi
+        Locale tr = Locale.forLanguageTag("tr-TR");
+        Label siradaki = new Label(" ");
+        Label toplamYazi = new Label("0 ₺");
+        toplamYazi.setStyle("-fx-text-fill: #1B2559; -fx-font-size: 32px; -fx-font-weight: bold;");
+        Label sonuc = new Label("Sayılıyor...");
+        sonuc.setStyle("-fx-text-fill: #A3AED0; -fx-font-size: 14px;");
+        VBox icerik = new VBox(14, siradaki, toplamYazi, sonuc);
+        icerik.setAlignment(Pos.CENTER);
+        icerik.setPrefWidth(340);
+
+        Dialog<Void> pencere = new Dialog<>();
+        pencere.setTitle(kumbara.adGetir() + " kumbarası");
+        pencere.setHeaderText("Kumbara kırıldı!");
+        pencere.getDialogPane().getButtonTypes().add(new ButtonType("Tamam", ButtonBar.ButtonData.OK_DONE));
+        pencere.getDialogPane().setContent(icerik);
+
+        pencere.getDialogPane().setPrefSize(380, 320); // pencerenin boyutunu sabitliyoruz, tamam butonu kesilmesin
+
+        // her adimda bir para cikar, toplam artar; butun sayim en fazla yaklasik 3 saniye surer
+        int[] toplam = {0};
+        int[] i = {0};
+        double aralik = Math.min(120, 3000.0 / Math.max(sayi, 1));
+        Timeline sayim = new Timeline(new KeyFrame(Duration.millis(aralik), olay -> {
+            int s = paralar[i[0]];
+            toplam[0] += Kumbara.DEGERLER[s];
+            String yaziRengi = Kumbara.madeniMi(s) ? "#1B2559" : "white";
+            String kose = Kumbara.madeniMi(s) ? "20" : "6";
+            siradaki.setText("+" + Kumbara.DEGERLER[s] + " TL");
+            siradaki.setStyle("-fx-background-color: " + Kavanoz.RENKLER[s] + "; -fx-text-fill: " + yaziRengi + "; -fx-font-weight: bold; -fx-font-size: 16px; -fx-padding: 6 16 6 16; -fx-background-radius: " + kose + ";");
+            toplamYazi.setText(String.format(tr, "%,d ₺", toplam[0]));
+            i[0]++;
+        }));
+        sayim.setCycleCount(sayi); // her para icin bir adim
+        sayim.setOnFinished(olay -> sonuc.setText(kumbara.adGetir() + " kumbarasından " + String.format(tr, "%,d ₺", toplam[0]) + " çıktı!"));
+
+        if(sayi == 0) sonuc.setText("Kumbara boşmuş!");
+        else sayim.play();
+        pencere.showAndWait();
+    }
+
+    // + Kumbara butonuna basinca ad sorar ve o adla bos bir kumbara acar
+    @FXML
+    public void yeniKumbaraTiklandi() throws IOException {
+        TextInputDialog pencere = new TextInputDialog();
+        pencere.setTitle("Yeni kumbara");
+        pencere.setHeaderText("Kumbaranın adı ne olsun?");
+        pencere.setContentText("Ad:");
+
+        ((Button) pencere.getDialogPane().lookupButton(ButtonType.OK)).setText("Tamam");
+        ((Button) pencere.getDialogPane().lookupButton(ButtonType.CANCEL)).setText("İptal");
+
+        Optional<String> sonuc = pencere.showAndWait(); // kullanici tamam veya iptal diyene kadar bekler
+        if(sonuc.isPresent() && !sonuc.get().isBlank()) {
+            kumbaraYonetici.kumbaraEkle(sonuc.get().trim());
+            kumbaralariGoster();
+        }
     }
 
     // filtre seridindeki temizle butonuna basinca butun filtreleri baslangic haline getirir
