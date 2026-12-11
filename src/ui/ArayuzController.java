@@ -33,6 +33,10 @@ import javafx.scene.control.Dialog;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.control.Alert;
+import javafx.animation.Timeline;
+import javafx.animation.KeyFrame;
+import javafx.util.Duration;
 import java.util.Optional;
 
 // kbhts.fxml ekranini islem gecmisi yoneticisine baglayan sinif
@@ -602,7 +606,12 @@ public class ArayuzController {
 
             Label ad = new Label(kumbara.adGetir());
             ad.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold; -fx-font-size: 14px;");
-            VBox kutu = new VBox(6, kavanoz, ad);
+
+            Button kir = new Button("Kır");
+            kir.setStyle("-fx-background-color: #FEE4E2; -fx-text-fill: #D92D20; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;");
+            kir.setOnAction(olay -> kumbarayiKir(kumbara));
+            VBox kutu = new VBox(6, kavanoz, ad, kir);
+
             kutu.setAlignment(Pos.CENTER);
             kumbaraSatiri.getChildren().add(kutu);
         }
@@ -645,6 +654,72 @@ public class ArayuzController {
         }
 
         pencere.getDialogPane().setContent(new VBox(12, paralar, atilan));
+        pencere.showAndWait();
+    }
+
+    // kir butonuna basinca onay ister, kumbarayi kirar ve paralari kucukten buyuge sayarak toplami gosterir
+    private void kumbarayiKir(Kumbara kumbara) {
+        Alert onay=new Alert(Alert.AlertType.CONFIRMATION, kumbara.adGetir() + " kumbarasını kırmak istediğine emin misin?");
+        onay.setHeaderText(null);
+        if(onay.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) return;
+
+        // kumbara silinmeden once paralari kucukten buyuge bir diziye diz
+        // sayac dizisini 0. kutudan (1 TL) 8. kutuya (1000 TL) gezmek paralari zaten sirali verir (sayarak siralama)
+        int sayi=kumbara.paraSayisi();
+        int[] paralar=new int[sayi];
+        int k=0;
+        for(int s=0; s<Kumbara.DEGERLER.length; s++) {
+            for(int a=0; a<kumbara.adetGetir(s); a++) {
+                paralar[k]=s;
+                k++;
+            }
+        }
+
+        try {
+            kumbaraYonetici.kir(kumbara);
+        }catch(IOException e) {
+            e.printStackTrace();
+        }
+
+        kumbaralariGoster();
+        listeyiGuncelle(); // kumbaradaki para bakiyeye geri doner
+
+        // sayim penceresi: ustte siradaki para, ortada buyuk toplam, altta sonuc yazisi
+        Locale tr = Locale.forLanguageTag("tr-TR");
+        Label siradaki = new Label(" ");
+        Label toplamYazi = new Label("0 ₺");
+        toplamYazi.setStyle("-fx-text-fill: #1B2559; -fx-font-size: 32px; -fx-font-weight: bold;");
+        Label sonuc = new Label("Sayılıyor...");
+        sonuc.setStyle("-fx-text-fill: #A3AED0; -fx-font-size: 14px;");
+        VBox icerik = new VBox(14, siradaki, toplamYazi, sonuc);
+        icerik.setAlignment(Pos.CENTER);
+        icerik.setPrefWidth(340);
+
+        Dialog<Void> pencere = new Dialog<>();
+        pencere.setTitle(kumbara.adGetir() + " kumbarası");
+        pencere.setHeaderText("Kumbara kırıldı!");
+        pencere.getDialogPane().getButtonTypes().add(new ButtonType("Tamam", ButtonBar.ButtonData.OK_DONE));
+        pencere.getDialogPane().setContent(icerik);
+
+        // her adimda bir para cikar, toplam artar; butun sayim en fazla yaklasik 3 saniye surer
+        int[] toplam = {0};
+        int[] i = {0};
+        double aralik = Math.min(120, 3000.0 / Math.max(sayi, 1));
+        Timeline sayim = new Timeline(new KeyFrame(Duration.millis(aralik), olay -> {
+            int s = paralar[i[0]];
+            toplam[0] += Kumbara.DEGERLER[s];
+            String yaziRengi = Kumbara.madeniMi(s) ? "#1B2559" : "white";
+            String kose = Kumbara.madeniMi(s) ? "20" : "6";
+            siradaki.setText("+" + Kumbara.DEGERLER[s] + " TL");
+            siradaki.setStyle("-fx-background-color: " + Kavanoz.RENKLER[s] + "; -fx-text-fill: " + yaziRengi + "; -fx-font-weight: bold; -fx-font-size: 16px; -fx-padding: 6 16 6 16; -fx-background-radius: " + kose + ";");
+            toplamYazi.setText(String.format(tr, "%,d ₺", toplam[0]));
+            i[0]++;
+        }));
+        sayim.setCycleCount(sayi); // her para icin bir adim
+        sayim.setOnFinished(olay -> sonuc.setText(kumbara.adGetir() + " kumbarasından " + String.format(tr, "%,d ₺", toplam[0]) + " çıktı!"));
+
+        if(sayi == 0) sonuc.setText("Kumbara boşmuş!");
+        else sayim.play();
         pencere.showAndWait();
     }
 
