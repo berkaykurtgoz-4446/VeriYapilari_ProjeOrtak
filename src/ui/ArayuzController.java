@@ -604,13 +604,11 @@ public class ArayuzController {
             kavanoz.setStyle("-fx-cursor: hand;");
             kavanoz.setOnMouseClicked(olay -> paraAtmaPenceresi(kumbara, kavanoz)); // tiklaninca para atma penceresi acilir
 
-            Label ad = new Label(kumbara.adGetir());
-            ad.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold; -fx-font-size: 14px;");
 
             Button kir = new Button("Kır");
             kir.setStyle("-fx-background-color: #FEE4E2; -fx-text-fill: #D92D20; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;");
             kir.setOnAction(olay -> kumbarayiKir(kumbara));
-            VBox kutu = new VBox(6, kavanoz, ad, kir);
+            VBox kutu = new VBox(8, kavanoz, kir);
 
             kutu.setAlignment(Pos.CENTER);
             kumbaraSatiri.getChildren().add(kutu);
@@ -654,6 +652,9 @@ public class ArayuzController {
         }
 
         pencere.getDialogPane().setContent(new VBox(12, paralar, atilan));
+
+        pencere.getDialogPane().setMinHeight(Region.USE_PREF_SIZE); // pencere icerigine gore uzasin, butonlar kesilmesin
+
         pencere.showAndWait();
     }
 
@@ -661,6 +662,11 @@ public class ArayuzController {
     private void kumbarayiKir(Kumbara kumbara) {
         Alert onay=new Alert(Alert.AlertType.CONFIRMATION, kumbara.adGetir() + " kumbarasını kırmak istediğine emin misin?");
         onay.setHeaderText(null);
+
+        onay.setTitle("Kumbarayı kır");
+        ((Button) onay.getDialogPane().lookupButton(ButtonType.OK)).setText("Kır");
+        ((Button) onay.getDialogPane().lookupButton(ButtonType.CANCEL)).setText("Vazgeç");
+
         if(onay.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) return;
 
         // kumbara silinmeden once paralari kucukten buyuge bir diziye diz
@@ -701,6 +707,8 @@ public class ArayuzController {
         pencere.getDialogPane().getButtonTypes().add(new ButtonType("Tamam", ButtonBar.ButtonData.OK_DONE));
         pencere.getDialogPane().setContent(icerik);
 
+        pencere.getDialogPane().setPrefSize(380, 320); // pencerenin boyutunu sabitliyoruz, tamam butonu kesilmesin
+
         // her adimda bir para cikar, toplam artar; butun sayim en fazla yaklasik 3 saniye surer
         int[] toplam = {0};
         int[] i = {0};
@@ -730,6 +738,10 @@ public class ArayuzController {
         pencere.setTitle("Yeni kumbara");
         pencere.setHeaderText("Kumbaranın adı ne olsun?");
         pencere.setContentText("Ad:");
+
+        ((Button) pencere.getDialogPane().lookupButton(ButtonType.OK)).setText("Tamam");
+        ((Button) pencere.getDialogPane().lookupButton(ButtonType.CANCEL)).setText("İptal");
+
         Optional<String> sonuc = pencere.showAndWait(); // kullanici tamam veya iptal diyene kadar bekler
         if(sonuc.isPresent() && !sonuc.get().isBlank()) {
             kumbaraYonetici.kumbaraEkle(sonuc.get().trim());
