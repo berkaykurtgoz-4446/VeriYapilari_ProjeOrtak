@@ -1,48 +1,164 @@
 package reports;
 
 public class BildirimKuyrugu {
-	private class Node {
-		String message;
-		Node next;
+	private static class Dugum {
+		String mesaj;
+		Dugum sonraki;
 
-		Node(String message) {
-			this.message = message;
-			this.next = null;
+		Dugum(String mesaj) {
+			this.mesaj = mesaj;
+			this.sonraki = null;
 		}
 	}
 
-	private Node front;
-	private Node rear;
+	private Dugum bas;
+	private Dugum son;
+	private int boyut;
+	private int okunmamisSayisi;
+
+	private final String[] sonUyarilar;
+	private int uyariSayisi;
+	private int yazmaIndeksi;
 
 	public BildirimKuyrugu() {
-		this.front = null; //front=bas
-		this.rear = null; //rear=son
+		this.bas = null; // front=bas
+		this.son = null; // rear=son
+		this.boyut = 0;
+		this.okunmamisSayisi = 0;
+		this.sonUyarilar = new String[64];
+		this.uyariSayisi = 0;
+		this.yazmaIndeksi = 0;
 	}
-	//kuyruğun sonuna bildirim ekler.
-	public void enqueue(String message) {
-		Node newNode = new Node(message);
-		if(this.rear == null) {
-			this.front=this.rear=newNode;
-			return;
+
+	// Metni kirpip tekrar kontrolu yapmadan kuyruga ekler.
+	private void kuyrugaEkle(String mesaj) {
+		Dugum yeni = new Dugum(mesaj);
+		if (son == null) {
+			bas = yeni;
+			son = yeni;
+		} else {
+			son.sonraki = yeni;
+			son = yeni;
 		}
-		this.rear.next = newNode;
-		this.rear = newNode;	
+		boyut++;
+		okunmamisSayisi++;
 	}
-	//kuyruğun başından bildirim alır ve siler(FIFO) 
+
+	// kuyruğun sonuna bildirim ekler.
+	public boolean enqueue(String mesaj) {
+		if (mesaj == null) {
+			return false;
+		}
+		String kirpilmis = mesaj.trim();
+		if (kirpilmis.length() == 0) {
+			return false;
+		}
+		if (tekrarVarMi(kirpilmis)) {
+			return false;
+		}
+		kuyrugaEkle(kirpilmis);
+		gecmiseKaydet(kirpilmis);
+		return true;
+	}
+
+	// kuyruğun başından bildirim alır ve siler(FIFO)
 	public String dequeue() {
-		if (this.front == null) {
+		if (bas == null) {
 			return null;
 		}
-		String geciciMesaj = this.front.message;
-		this.front = this.front.next;
-
-		if (this.front == null) {
-			this.rear = null;
+		String mesaj = bas.mesaj;
+		bas = bas.sonraki;
+		if (bas == null) {
+			son = null;
 		}
-		return geciciMesaj;
+		boyut--;
+		if (okunmamisSayisi > 0) {
+			okunmamisSayisi--;
+		}
+		return mesaj;
 	}
-	//bildirim kontrolü 
+
+	// bildirim kontrolü
 	public boolean BildirimVarMi() {
-		return this.front != null;
+		return boyut > 0;
+	}
+
+	// okunmamis bildirim sayisini dondurur.
+	public int okunmamisBildirimSayisi() {
+		return okunmamisSayisi;
+	}
+
+	// boyutu dondurur.
+	public int boyut() {
+		return boyut;
+	}
+
+	// Kategori limiti %80 dolunca ve asilinca ilgili uyarilari kuyruga ekler
+	public void butceLimitKontrolu(String kategori, double harcanan, double limit) {
+		if (kategori == null || limit <= 0.0) {
+			return;
+		}
+		String k = kategori.trim();
+		double oran = harcanan / limit;
+
+		if (harcanan > limit) {
+			enqueue("BUTCE ASIMI: " + k + " kategorisinde harcama (" + harcanan + " TL), limiti (" + limit
+					+ " TL) asti.");
+		} else if (oran >= 0.80) {
+			enqueue("LIMIT UYARISI (%80+): " + k + " kategorisi limitinin %" + (int) (oran * 100) + "'i doldu.");
+		}
+	}
+
+	// Tasarruf orani dusukse kuyruga uyari ekler
+	public void tasarrufKontrolu(double toplamGelir, double tasarrufOrani, double esikYuzde) {
+		if (toplamGelir > 0.0 && tasarrufOrani < esikYuzde) {
+			enqueue("TASARRUF UYARISI: Tasarruf oraniniz %" + String.format("%.1f", tasarrufOrani)
+					+ " seviyesinde (hedef: %" + String.format("%.1f", esikYuzde) + ").");
+		}
+	}
+
+	// Yeni donem veya kategori sifirlamasinda gecmis tekrar kilidini temizler
+	public void gecmisiTemizle() {
+		for (int i = 0; i < sonUyarilar.length; i++) {
+			sonUyarilar[i] = null;
+		}
+		uyariSayisi = 0;
+		yazmaIndeksi = 0;
+	}
+
+	private boolean tekrarVarMi(String mesaj) {
+		Dugum gezen = bas;
+		while (gezen != null) {
+			if (metinEsitMi(gezen.mesaj, mesaj)) {
+				return true;
+			}
+			gezen = gezen.sonraki;
+		}
+		for (int i = 0; i < uyariSayisi; i++) {
+			if (sonUyarilar[i] != null && metinEsitMi(sonUyarilar[i], mesaj)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private void gecmiseKaydet(String mesaj) {
+		sonUyarilar[yazmaIndeksi] = mesaj;
+		yazmaIndeksi = (yazmaIndeksi + 1) % sonUyarilar.length;
+		if (uyariSayisi < sonUyarilar.length) {
+			uyariSayisi++;
+		}
+	}
+
+	private boolean metinEsitMi(String a, String b) {
+		if (a == null || b == null || a.length() != b.length()) {
+			return false;
+		}
+		for (int i = 0; i < a.length(); i++) {
+			if (a.charAt(i) != b.charAt(i)) {
+				return false;
+			}
+		}
+		return true;
 	}
 }
