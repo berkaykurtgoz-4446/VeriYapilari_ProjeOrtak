@@ -35,6 +35,11 @@ public class Kumbara {
         return adetler[sira];
     }
 
+    // dosyadan okurken sayaclari dogrudan yerine koymak icin
+    public void adetAyarla(int sira, int adet) {
+        adetler[sira] = adet;
+    }
+
     // kumbaradaki toplam parayi TL olarak dondurur
     public int toplam() {
         int toplam = 0;
