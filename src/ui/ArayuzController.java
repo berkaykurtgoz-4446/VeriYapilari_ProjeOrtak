@@ -26,6 +26,10 @@ import javafx.scene.shape.SVGPath;
 import managers.Islem;
 import managers.IslemGecmisiYoneticisi;
 import managers.IslemGecmisi;
+import managers.Kumbara;
+import managers.KumbaraYoneticisi;
+import javafx.scene.control.TextInputDialog;
+import java.util.Optional;
 
 // kbhts.fxml ekranini islem gecmisi yoneticisine baglayan sinif
 public class ArayuzController {
@@ -68,16 +72,19 @@ public class ArayuzController {
     @FXML private Label ozetToplamGider;
     @FXML private Label ozetNet;
     @FXML private HBox aramaKutusu;
+    @FXML private HBox kumbaraSatiri;
 
     // liste hangi yonde gosteriliyor
     private boolean yenidenEskiye = false;
 
     private IslemGecmisiYoneticisi yonetici;
+    private KumbaraYoneticisi kumbaraYonetici;
 
     // ekran acilinca bir kere calisir
     @FXML
     public void initialize() throws IOException {
         yonetici = new IslemGecmisiYoneticisi("islemler.btc");
+        kumbaraYonetici = new KumbaraYoneticisi("kumbaralar.btc");
         turKutusu.getItems().addAll("GELIR", "GIDER");
         turKutusu.setValue("GIDER");
         kategorileriDoldur();
@@ -136,6 +143,7 @@ public class ArayuzController {
         baslangicFiltresi.valueProperty().addListener((ozellik, eskiTarih, yeniTarih) -> listeyiGuncelle());
         bitisFiltresi.valueProperty().addListener((ozellik, eskiTarih, yeniTarih) -> listeyiGuncelle());
 
+        kumbaralariGoster();
         listeyiGuncelle();
         genelBakisSekmesineGec(); // acilista genel bakis secili gorunsun
     }
@@ -570,6 +578,39 @@ public class ArayuzController {
         if(bitis !=null && islem.tarihGetir().isAfter(bitis)) return false;
 
         return true;
+    }
+
+    // genel bakistaki kumbaralar kartini bastan doldurur: her kumbara icin kavanoz ve altinda adi
+    private void kumbaralariGoster() {
+        kumbaraSatiri.getChildren().clear();
+        if(kumbaraYonetici.sayi() == 0) {
+            kumbaraSatiri.getChildren().add(bilgiYazisi("Henüz kumbara yok, + Kumbara ile yeni bir tane aç"));
+            return;
+        }
+
+        for(int i = 0; i < kumbaraYonetici.sayi(); i++) {
+            Kumbara kumbara = kumbaraYonetici.getir(i);
+            Kavanoz kavanoz = new Kavanoz(kumbara);
+            Label ad = new Label(kumbara.adGetir());
+            ad.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold; -fx-font-size: 14px;");
+            VBox kutu = new VBox(6, kavanoz, ad);
+            kutu.setAlignment(Pos.CENTER);
+            kumbaraSatiri.getChildren().add(kutu);
+        }
+    }
+
+    // + Kumbara butonuna basinca ad sorar ve o adla bos bir kumbara acar
+    @FXML
+    public void yeniKumbaraTiklandi() throws IOException {
+        TextInputDialog pencere = new TextInputDialog();
+        pencere.setTitle("Yeni kumbara");
+        pencere.setHeaderText("Kumbaranın adı ne olsun?");
+        pencere.setContentText("Ad:");
+        Optional<String> sonuc = pencere.showAndWait(); // kullanici tamam veya iptal diyene kadar bekler
+        if(sonuc.isPresent() && !sonuc.get().isBlank()) {
+            kumbaraYonetici.kumbaraEkle(sonuc.get().trim());
+            kumbaralariGoster();
+        }
     }
 
     // filtre seridindeki temizle butonuna basinca butun filtreleri baslangic haline getirir
