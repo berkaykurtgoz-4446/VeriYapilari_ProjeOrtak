@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!-- butce sekmesi icin fxml-->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.ButceController" spacing="22.0"
+      style="-fx-background-color: #F4F7FE;">
+    <padding>
+        <Insets top="24.0" right="32.0" bottom="32.0" left="32.0"/>
+    </padding>
+
+    <!-- baslik ve limitleri dosyaya kaydetme butonu -->
+    <HBox alignment="CENTER_LEFT">
+        <VBox spacing="4.0">
+            <Label text="Bütçe ve Limitler" style="-fx-text-fill: #1B2559;">
+                <font>
+                    <Font name="System Bold" size="24.0"/>
+                </font>
+            </Label>
+            <Label text="Kategori bazlı limit belirle ve doluluk durumunu takip et"
+                   style="-fx-text-fill: #A3AED0; -fx-font-size: 13px;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Limitleri Kaydet" onAction="#dosyayaKaydetTiklandi"
+                style="-fx-background-color: #FFFFFF; -fx-text-fill: #1B2559; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 8 14 8 14;"/>
+    </HBox>
+
+    <!-- butce ozet kartlari -->
+    <HBox spacing="18.0">
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 18;">
+            <Label text="Toplam Limit" style="-fx-text-fill: #A3AED0; -fx-font-size: 12px;"/>
+            <Label fx:id="toplamLimitEtiketi" text="0,00 ₺"
+                   style="-fx-text-fill: #1B2559; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 18;">
+            <Label text="Toplam Harcanan" style="-fx-text-fill: #A3AED0; -fx-font-size: 12px;"/>
+            <Label fx:id="toplamHarcananEtiketi" text="0,00 ₺"
+                   style="-fx-text-fill: #D92D20; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 18;">
+            <Label text="Kalan Bütçe" style="-fx-text-fill: #A3AED0; -fx-font-size: 12px;"/>
+            <Label fx:id="kalanButceEtiketi" text="0,00 ₺"
+                   style="-fx-text-fill: #067647; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+        </VBox>
+    </HBox>
+
+    <!-- kategori limiti belirleme formu -->
+    <HBox spacing="12.0" alignment="CENTER_LEFT"
+          style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 20;">
+        <ComboBox fx:id="kategoriKutusu" editable="true" prefWidth="240.0" promptText="Kategori seç veya yaz"
+                  style="-fx-background-color: #F4F7FE; -fx-background-radius: 10;"/>
+        <TextField fx:id="limitAlani" prefWidth="180.0" promptText="Aylık Limit (₺)"
+                   style="-fx-background-color: #FFFFFF; -fx-border-color: #C8CCD4; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 8 12 8 12;"/>
+        <Button text="Kaydet" onAction="#limitKaydetTiklandi"
+                style="-fx-background-color: #4318FF; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-weight: bold; -fx-padding: 10 18 10 18;"/>
+        <Label fx:id="durumMesajiEtiketi" text="" style="-fx-text-fill: #067647; -fx-font-size: 12px;"/>
+    </HBox>
+
+    <!-- kategori bazli ilerleme cubuklari buraya dolacak -->
+    <VBox spacing="12.0" VBox.vgrow="ALWAYS"
+          style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 22;">
+        <Label text="Kategori Doluluk Durumu"
+               style="-fx-text-fill: #1B2559; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <VBox fx:id="butceKartlariKutusu" spacing="12.0"/>
+    </VBox>
+</VBox>
