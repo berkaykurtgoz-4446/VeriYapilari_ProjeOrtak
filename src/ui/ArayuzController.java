@@ -43,6 +43,7 @@ import javafx.animation.KeyFrame;
 import javafx.util.Duration;
 import java.util.Optional;
 import managers.Siralayici;
+import javafx.application.Platform;
 
 // kbhts.fxml ekranini islem gecmisi yoneticisine baglayan sinif
 public class ArayuzController {
@@ -65,6 +66,12 @@ public class ArayuzController {
     @FXML private VBox islemlerSayfasi;
     @FXML private Button genelBakisMenu;
     @FXML private Button islemlerMenu;
+    @FXML private Button butceMenu;
+    @FXML private Button raporlarMenu;
+    @FXML private Button ayarlarMenu;
+    @FXML private VBox butceSayfasi;   // fx:include ile gelen sayfalarin kok kutusu
+    @FXML private VBox raporlarSayfasi;
+    @FXML private VBox ayarlarSayfasi;
     @FXML private VBox sonIslemSatirlari;
     @FXML private VBox kategoriSatirlari;
     @FXML private Label bakiyeEtiketi;
@@ -410,20 +417,47 @@ public class ArayuzController {
         sayfaGoster(islemlerSayfasi, islemlerMenu);
     }
 
+
+    // menudeki Butce butonuna basinca calisir, sayfa berkayin butce.fxml dosyasindan gelir
+    @FXML
+    public void butceSekmesineGec() {
+        sayfaGoster(butceSayfasi, butceMenu);
+    }
+
+    // menudeki Raporlar butonuna basinca calisir, sayfa berkayin raporlar.fxml dosyasindan gelir
+    @FXML
+    public void raporlarSekmesineGec() {
+        sayfaGoster(raporlarSayfasi, raporlarMenu);
+    }
+
+    // menudeki Ayarlar butonuna basinca calisir, sayfa berkayin ayarlar.fxml dosyasindan gelir
+    @FXML
+    public void ayarlarSekmesineGec() {
+        sayfaGoster(ayarlarSayfasi, ayarlarMenu);
+    }
+
+    // menudeki Cikis butonuna basinca uygulamayi kapatir
+    @FXML
+    public void cikisMenusuTiklandi() {
+        Platform.exit();
+    }
+
     // tum sayfalari gizler, sadece verilen sayfayi gosterir ve menude onu secili yapar
     private void sayfaGoster(VBox sayfa, Button menu) {
-        genelBakisSayfasi.setVisible(false);
-        genelBakisSayfasi.setManaged(false);
-        islemlerSayfasi.setVisible(false);
-        islemlerSayfasi.setManaged(false);
+        VBox[] sayfalar = {genelBakisSayfasi, islemlerSayfasi, butceSayfasi, raporlarSayfasi, ayarlarSayfasi};
+        for(VBox s : sayfalar) {
+            s.setVisible(false);
+            s.setManaged(false);
+        }
+
         sayfa.setVisible(true);
         sayfa.setManaged(true);
 
         // normal: seffaf zemin, gri yazi | secili: acik mavi zemin, solda mor cizgi, kalin mor yazi
         String normal = "-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-font-size: 16px; -fx-font-weight: normal; -fx-border-width: 0 0 0 4; -fx-background-radius: 0 10 10 0;";
         String secili = "-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-font-size: 16px; -fx-font-weight: bold; -fx-border-color: transparent transparent transparent #4318FF; -fx-border-width: 0 0 0 4; -fx-background-radius: 0 10 10 0;";
-        genelBakisMenu.setStyle(normal);
-        islemlerMenu.setStyle(normal);
+        Button[] menuler = {genelBakisMenu, butceMenu, raporlarMenu, islemlerMenu, ayarlarMenu};
+        for(Button m : menuler) m.setStyle(normal);
         menu.setStyle(secili);
     }
 
