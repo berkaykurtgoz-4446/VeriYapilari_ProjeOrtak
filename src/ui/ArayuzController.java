@@ -42,6 +42,7 @@ import javafx.animation.Timeline;
 import javafx.animation.KeyFrame;
 import javafx.util.Duration;
 import java.util.Optional;
+import managers.Siralayici;
 
 // kbhts.fxml ekranini islem gecmisi yoneticisine baglayan sinif
 public class ArayuzController {
@@ -58,7 +59,7 @@ public class ArayuzController {
     @FXML private ComboBox<String> kategoriFiltresi;
     @FXML private DatePicker baslangicFiltresi;
     @FXML private DatePicker bitisFiltresi;
-    @FXML private Button siralamaButonu;
+    @FXML private ComboBox<String> siralamaKutusu;
     @FXML private VBox islemSatirlari;
     @FXML private VBox genelBakisSayfasi;
     @FXML private VBox islemlerSayfasi;
@@ -86,8 +87,6 @@ public class ArayuzController {
     @FXML private HBox aramaKutusu;
     @FXML private HBox kumbaraSatiri;
 
-    // liste hangi yonde gosteriliyor
-    private boolean yenidenEskiye = false;
 
     private IslemGecmisiYoneticisi yonetici;
     private KumbaraYoneticisi kumbaraYonetici;
@@ -168,6 +167,12 @@ public class ArayuzController {
         baslangicFiltresi.valueProperty().addListener((ozellik, eskiTarih, yeniTarih) -> listeyiGuncelle());
         bitisFiltresi.valueProperty().addListener((ozellik, eskiTarih, yeniTarih) -> listeyiGuncelle());
 
+        // siralama secenekleri, tarih secenekleri listeyi bastan/sondan gezer, digerleri merge sort ile siralanir
+        siralamaKutusu.getItems().addAll("Tarih: yeniden eskiye", "Tarih: eskiden yeniye", "Tutar: çoktan aza", "Tutar: azdan çoğa", "Açıklama: A → Z");
+        siralamaKutusu.setValue("Tarih: yeniden eskiye");
+        odakRengiEkle(siralamaKutusu, siralamaKutusu, turStili+"transparent;", turStili+"#4318FF;"); // tur kutusuyla ayni gorunum
+        siralamaKutusu.setOnAction(olay -> listeyiGuncelle());
+
         kumbaralariGoster();
         listeyiGuncelle();
         genelBakisSekmesineGec(); // acilista genel bakis secili gorunsun
@@ -212,16 +217,25 @@ public class ArayuzController {
         listeyiGuncelle();
     }
 
-    // listeyi secilen yone gore bastan doldurur, alttaki bilgileri gunceller
+    // secili siralamaya gore islemleri dizi olarak dondurur
+    // tarih siralamalarinda siralama yapilmaz, cift yonlu liste ya sondan ya bastan gezilir
+    private Islem[] siraliDiziGetir(IslemGecmisi gecmis) {
+        String secim = siralamaKutusu.getValue();
+        if(secim.equals("Tarih: yeniden eskiye")) return gecmis.tersDiziyeCevir();
+        if(secim.equals("Tarih: eskiden yeniye")) return gecmis.diziyeCevir();
+        if(secim.equals("Tutar: çoktan aza")) return Siralayici.sirala(gecmis.diziyeCevir(), "TUTAR", false);
+        if(secim.equals("Tutar: azdan çoğa")) return Siralayici.sirala(gecmis.diziyeCevir(), "TUTAR", true);
+        return Siralayici.sirala(gecmis.diziyeCevir(), "ACIKLAMA", true);
+    }
+
+    // listeyi secilen siralamaya gore bastan doldurur, alttaki bilgileri gunceller
     private void listeyiGuncelle() {
         islemSatirlari.getChildren().clear();
         IslemGecmisi gecmis = yonetici.gecmisiGetir();
 
         if(gecmis.bosMu()) islemSatirlari.getChildren().add(bilgiYazisi("Henüz işlem yok"));
 
-        Islem[] islemler;
-        if(yenidenEskiye) islemler = gecmis.tersDiziyeCevir(); //sondan basa gezer
-        else islemler = gecmis.diziyeCevir(); //bastan sona gezer
+        Islem[] islemler = siraliDiziGetir(gecmis);
 
         // sadeece filtreye uyan islemler listeye eklenir
         int listelenen = 0;
@@ -556,15 +570,6 @@ public class ArayuzController {
         // hesaplanan 12 aylik degerleri grafige verir, grafik kendini cizer
         if(gelirMi) harcamaGrafigi.veriVer(aylik, Color.web("#067647"), "Gelir");
         else harcamaGrafigi.veriVer(aylik, Color.web("#D92D20"), "Gider"); // gider kirmizi (listedeki ve kartlardaki renkle ayni)
-    }
-
-    //siralama butonuna basinca listenin yonunu degistirir
-    @FXML
-    public void siralamaDegistir() {
-        yenidenEskiye = !yenidenEskiye;
-        if(yenidenEskiye) siralamaButonu.setText("Eskiden Yeniye");
-        else siralamaButonu.setText("Yeniden Eskiye");
-        listeyiGuncelle();
     }
 
     // arama kutusunda enter'a basinca id ile islemi bulur, kutu bossa tum listeyi gosterir
