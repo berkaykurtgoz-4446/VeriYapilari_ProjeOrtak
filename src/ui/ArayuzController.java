@@ -29,6 +29,7 @@ import managers.IslemGecmisi;
 import managers.Kumbara;
 import managers.KumbaraYoneticisi;
 import managers.OnekAgaci;
+import managers.HarcamaAgaci;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.MenuItem;
 import javafx.geometry.Side;
@@ -67,6 +68,8 @@ public class ArayuzController {
     @FXML private ComboBox<String> kategoriFiltresi;
     @FXML private DatePicker baslangicFiltresi;
     @FXML private DatePicker bitisFiltresi;
+    @FXML private TextField enAzFiltresi;
+    @FXML private TextField enCokFiltresi;
     @FXML private ComboBox<String> siralamaKutusu;
     @FXML private VBox islemSatirlari;
     @FXML private VBox genelBakisSayfasi;
@@ -114,6 +117,7 @@ public class ArayuzController {
     private BildirimPaneli bildirimPaneli = new BildirimPaneli();
     private Popup bildirimPenceresi = new Popup(); // zilin altinda acilan kucuk pencere
     private Islem duzenlenen = null; // kalemle secilen islem, null ise form yeni islem ekler
+    private boolean[] aralikta = null; // tutar araligina uyan islemlerin id'leri true, null ise tutar filtresi yok
 
     // ekran acilinca bir kere calisir
     @FXML
@@ -191,6 +195,13 @@ public class ArayuzController {
         odakRengiEkle(kategoriFiltresi, kategoriFiltresi, filtreSecimStili+"#C8CCD4;", filtreSecimStili+"#4318FF;");
         odakRengiEkle(baslangicFiltresi, baslangicFiltresi, filtreSecimStili+"#C8CCD4;", filtreSecimStili+"#4318FF;");
         odakRengiEkle(bitisFiltresi, bitisFiltresi, filtreSecimStili+"#C8CCD4;", filtreSecimStili+"#4318FF;");
+
+
+        // tutar araligi kutulari: aciklama filtresiyle ayni gorunum, her yazildiginda liste yeniden suzulur
+        odakRengiEkle(enAzFiltresi, enAzFiltresi, filtreStili + "#C8CCD4;", filtreStili + "#4318FF;");
+        odakRengiEkle(enCokFiltresi, enCokFiltresi, filtreStili + "#C8CCD4;", filtreStili + "#4318FF;");
+        enAzFiltresi.textProperty().addListener((ozellik, eskiMetin, yeniMetin) -> listeyiGuncelle());
+        enCokFiltresi.textProperty().addListener((ozellik, eskiMetin, yeniMetin) -> listeyiGuncelle());
 
         // once secenekler ve baslangic degerleri verilir, sonra degisince listeyi guncelleme baglanir
         turFiltresi.getItems().addAll("Tüm türler", "GELIR", "GIDER");
@@ -350,6 +361,8 @@ public class ArayuzController {
         if(gecmis.bosMu()) islemSatirlari.getChildren().add(bilgiYazisi("Henüz işlem yok"));
 
         Islem[] islemler = siraliDiziGetir(gecmis);
+
+        tutarAraliginiHesapla(gecmis); // tutar filtresi doluysa agactan araliktaki islemler bulunur
 
         // sadeece filtreye uyan islemler listeye eklenir
         int listelenen = 0;
@@ -807,7 +820,45 @@ public class ArayuzController {
         LocalDate bitis = bitisFiltresi.getValue();
         if(bitis !=null && islem.tarihGetir().isAfter(bitis)) return false;
 
+        // tutar araligi: agactan bulunan islemlerden degilse gosterilmez
+        if(aralikta != null && (islem.idGetir() >= aralikta.length || !aralikta[islem.idGetir()])) return false;
+
         return true;
+    }
+
+
+    // en az / en cok kutularina gore harcama agacini (BST) kurar, araliktaki islemleri agactan bulur ve id'lerini isaretler
+    private void tutarAraliginiHesapla(IslemGecmisi gecmis) {
+        double enAz = sayiyaCevir(enAzFiltresi.getText(), 0);
+        double enCok = sayiyaCevir(enCokFiltresi.getText(), Double.MAX_VALUE);
+
+        // iki kutu da bossa tutar filtresi yok
+        if(enAz == 0 && enCok == Double.MAX_VALUE) {
+            aralikta = null;
+            return;
+        }
+
+        // butun islemler tutarina gore agaca eklenir, aralik sorgusu agacta yapilir
+        HarcamaAgaci agac = new HarcamaAgaci();
+        for(Islem islem : gecmis.diziyeCevir()) agac.ekle(islem);
+        Islem[] sonuc = agac.aralikFiltrele(enAz, enCok);
+
+        // araliktaki islemlerin id'si dizide true yapilir, listede sadece bunlar gosterilir
+        int enBuyukId = 0;
+        for(Islem islem : sonuc) {
+            if(islem.idGetir() > enBuyukId) enBuyukId = islem.idGetir();
+        }
+        aralikta = new boolean[enBuyukId + 1];
+        for(Islem islem : sonuc) aralikta[islem.idGetir()] = true;
+    }
+
+    // kutudaki yaziyi sayiya cevirir, bos veya sayi degilse verilen degeri dondurur
+    private double sayiyaCevir(String metin, double bosIse) {
+        try {
+            return Double.parseDouble(metin.trim().replace(',', '.'));
+        }catch(NumberFormatException e) {
+            return bosIse;
+        }
     }
 
     // genel bakistaki kumbaralar kartini bastan doldurur: her kumbara icin kavanoz ve altinda adi
@@ -982,6 +1033,9 @@ public class ArayuzController {
         kategoriFiltresi.setValue("Tüm kategoriler");
         baslangicFiltresi.setValue(null);
         bitisFiltresi.setValue(null);
+
+        enAzFiltresi.clear();
+        enCokFiltresi.clear();
     }
 
     // takvimdeki gun kutularini ve ust kismi uygulamanin renklerine gore boyar
