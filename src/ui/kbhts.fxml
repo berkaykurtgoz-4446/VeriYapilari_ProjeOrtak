@@ -246,8 +246,6 @@
                                     </ScrollPane>
                                  </children>
                               </VBox>
-                              <!-- sag taraf ileride baska bir kart icin bos birakildi, genisligi kategoriler kartiyla ayni -->
-                              <VBox prefWidth="280.0" />
                            </children>
                         </HBox>
                   <HBox spacing="20.0">
