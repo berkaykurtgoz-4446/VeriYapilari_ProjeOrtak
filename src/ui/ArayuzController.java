@@ -133,6 +133,9 @@ public class ArayuzController {
 
         // berkayin sayfalarina veri baglanir: butce sayfasina butce yoneticisi, raporlar sayfasina islem gecmisi ve bildirim kuyrugu
         butceSayfasiController.yoneticideBagla(butceYoneticisi); // kayitli limitler dosyadan okunur
+
+        butceSayfasiController.gecmisiBagla(yonetici.gecmisiGetir()); // kategori silinirken o kategoride islem var mi diye bakilir
+
         for(Islem islem : yonetici.gecmisiGetir().diziyeCevir()) {
             // limitler aylik oldugu icin sadece bu ayin giderleri butceye eklenir
             LocalDate tarih = islem.tarihGetir();
@@ -206,10 +209,9 @@ public class ArayuzController {
         // once secenekler ve baslangic degerleri verilir, sonra degisince listeyi guncelleme baglanir
         turFiltresi.getItems().addAll("Tüm türler", "GELIR", "GIDER");
         turFiltresi.setValue("Tüm türler");
-        kategoriFiltresi.getItems().add("Tüm kategoriler");
-        kategoriFiltresi.getItems().add("Maaş");
-        kategoriFiltresi.getItems().addAll(Kategoriler.GIDER);
-        kategoriFiltresi.setValue("Tüm kategoriler");
+
+        kategoriFiltresiniDoldur();
+
         kategoriFiltresi.setCellFactory(liste -> new KategoriHucresi());
         kategoriFiltresi.setButtonCell(new KategoriHucresi());
 
@@ -449,6 +451,7 @@ public class ArayuzController {
         ayOzetiniGuncelle(gecmis);
         kategoriKartiniGuncelle(gecmis);
         grafigiGuncelle();
+        butceyiYenile(gecmis); // islem eklenince, silinince, guncellenince veya geri alininca butce de guncellenir
     }
 
     // odaklanan kutuya tiklaninca boyanan kutuya oda k stilini verir, kutudan cikinca normal stile dondurur
@@ -559,6 +562,9 @@ public class ArayuzController {
     // menudeki Islemler butonuna basinca calisir
     @FXML
     public void islemlerSekmesineGec() {
+        // butce sayfasinda kategori eklenmis veya silinmis olabilir, listeler yenilenir
+        kategorileriDoldur();
+        kategoriFiltresiniDoldur();
         sayfaGoster(islemlerSayfasi, islemlerMenu);
     }
 
@@ -689,7 +695,7 @@ public class ArayuzController {
     // genel bakistaki kategoriler kartini bu ayin giderlerine gore doldurur, en cok harcanan 5 kategori gosterilir
     private void kategoriKartiniGuncelle(IslemGecmisi gecmis) {
         LocalDate bugun = LocalDate.now();
-        String[] kategoriler = Kategoriler.GIDER;
+        String[] kategoriler = butceYoneticisi.kategorileriGetir(); // butce sayfasinda eklenen kategoriler de sayilir
         double[] toplamlar = new double[kategoriler.length]; // her kategorinin bu ayki toplami, sirasi kategoriler dizisiyle ayni
         double genelToplam = 0;
 
@@ -859,6 +865,28 @@ public class ArayuzController {
         }catch(NumberFormatException e) {
             return bosIse;
         }
+    }
+
+    // butceyi islem listesine gore bastan hesaplar: harcananlar sifirlanir, bu ayin giderleri tekrar eklenir
+    // boylece silme, guncelleme, geri alma ve ileri almadan sonra da butce dogru kalir
+    private void butceyiYenile(IslemGecmisi gecmis) {
+        butceYoneticisi.harcamalariSifirla();
+        BildirimKuyrugu gecici = new BildirimKuyrugu(); // her yenilemede ayni uyarilar zile tekrar tekrar dusmesin diye
+        LocalDate bugun=LocalDate.now();
+        for(Islem islem : gecmis.diziyeCevir()) {
+            LocalDate tarih = islem.tarihGetir();
+            boolean buAy = tarih.getYear() == bugun.getYear() && tarih.getMonth() == bugun.getMonth();
+            if(islem.turGetir().equals("GIDER") && buAy) butceYoneticisi.harcamaEkle(islem.kategoriGetir(), islem.tutarGetir(), gecici);
+        }
+    }
+
+    // filtre seridindeki kategori kutusunu doldurur, secili filtre listede hala varsa korunur
+    private void kategoriFiltresiniDoldur() {
+        String secili=kategoriFiltresi.getValue();
+        kategoriFiltresi.getItems().setAll("Tüm kategoriler", "Maaş");
+        kategoriFiltresi.getItems().addAll(butceYoneticisi.kategorileriGetir());
+        if(secili != null && kategoriFiltresi.getItems().contains(secili)) kategoriFiltresi.setValue(secili);
+        else kategoriFiltresi.setValue("Tüm kategoriler");
     }
 
     // genel bakistaki kumbaralar kartini bastan doldurur: her kumbara icin kavanoz ve altinda adi
@@ -1083,9 +1111,13 @@ public class ArayuzController {
 
     // secili ture gore kategori kutusunu doldurur ve ilk kategoriyi secer
     private void kategorileriDoldur() {
-        String[] liste = turKutusu.getValue().equals("GELIR") ? Kategoriler.GELIR : Kategoriler.GIDER;
+        // gider kategorileri butce yoneticisinden gelir: varsayilanlar + butce sayfasinda eklenenler, silinenler haric
+        String[] liste = turKutusu.getValue().equals("GELIR") ? Kategoriler.GELIR : butceYoneticisi.kategorileriGetir();
+        String secili = kategoriKutusu.getValue();
         kategoriKutusu.getItems().setAll(liste);
-        kategoriKutusu.setValue(liste[0]);
+        // onceki secim yeni listede hala varsa korunur, yoksa ilk kategori secilir
+        if(secili != null && kategoriKutusu.getItems().contains(secili)) kategoriKutusu.setValue(secili);
+        else kategoriKutusu.setValue(liste[0]);
     }
 
     // kategori kutusundaki her secenegi ikon ve isim olarak gosterir
