@@ -373,7 +373,7 @@ public class ArayuzController {
         double listelenenGider=0;
         for(Islem islem : islemler) {
             if(filtreyeUyuyorMu(islem)) {
-                islemSatirlari.getChildren().add(satirOlustur(islem));
+                islemSatirlari.getChildren().add(satirOlustur(islem, true));
                 listelenen++;
 
                 // ozet kartlari icin listede gorunen islemlerin toplami
@@ -426,7 +426,7 @@ public class ArayuzController {
         if(gecmis.bosMu()) sonIslemSatirlari.getChildren().add(bilgiYazisi("Henüz işlem yok"));
         Islem[] tersten = gecmis.tersDiziyeCevir();
         for(int i=0; i<tersten.length && i<5; i++) {
-            sonIslemSatirlari.getChildren().add(satirOlustur(tersten[i]));
+            sonIslemSatirlari.getChildren().add(satirOlustur(tersten[i], false));
         }
 
         // bakiye karti: tum islemleri bastan sona gezip gelir ve gideri ayri toplar
@@ -472,7 +472,8 @@ public class ArayuzController {
     }
 
     // bir islemi tablo satiri gibi gorunen yatay bir kutuya cevirir
-    private HBox satirOlustur(Islem islem) {
+    // butonlu false ise satirin sonuna duzenle ve sil butonlari konmaz (genel bakistaki son islemler icin)
+    private HBox satirOlustur(Islem islem, boolean butonlu) {
         boolean gelir = islem.turGetir().equals("GELIR");
         String renk = gelir ? "#067647" : "#D92D20"; // gelir yesil, gider kirmizi
         String yaziStili = "-fx-text-fill: #1B2559; -fx-font-weight: bold;"; // koyu lacivert ve kalin
@@ -541,7 +542,8 @@ public class ArayuzController {
         duzenle.setOnMouseExited(olay -> kalem.setStroke(Color.web("#A3AED0")));
         duzenle.setOnAction(olay -> duzenleTiklandi(islem));
 
-        HBox satir = new HBox(10, noKutusu, tarih, tur, kategori, aciklama, tutar, duzenle, sil);
+        HBox satir = new HBox(10, noKutusu, tarih, tur, kategori, aciklama, tutar);
+        if(butonlu) satir.getChildren().addAll(duzenle, sil);
         satir.setAlignment(Pos.CENTER_LEFT);
         satir.setStyle("-fx-padding: 12; -fx-background-color: white; -fx-border-color: transparent transparent #F1F3F7 transparent;");
         return satir;
@@ -783,7 +785,7 @@ public class ArayuzController {
             Islem bulunan = yonetici.gecmisiGetir().bul(id);
             islemSatirlari.getChildren().clear();
             if(bulunan == null) islemSatirlari.getChildren().add(bilgiYazisi(id + " numaralı işlem bulunamadı"));
-            else islemSatirlari.getChildren().add(satirOlustur(bulunan));
+            else islemSatirlari.getChildren().add(satirOlustur(bulunan, true));
         }catch(NumberFormatException e) {
             islemSatirlari.getChildren().clear();
             islemSatirlari.getChildren().add(bilgiYazisi("Lütfen işlem numarası girin"));
