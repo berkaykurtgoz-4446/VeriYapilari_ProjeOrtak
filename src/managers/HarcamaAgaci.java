@@ -48,14 +48,15 @@ public class HarcamaAgaci {
 		}
 
 		double dugumTutar = dugum.islem.tutarGetir();
+		// aranan tutari dugumTutar yerine gelen tutar ile kiyasliyorum ki yanlis dala inmesin
 		if (tutar < dugumTutar) {
-			dugum.sol = silRec(dugum.sol, id, dugumTutar, silindi);
+			dugum.sol = silRec(dugum.sol, id, tutar, silindi);
 		} else if (tutar > dugumTutar) {
-			dugum.sag = silRec(dugum.sag, id, dugumTutar, silindi);
+			dugum.sag = silRec(dugum.sag, id, tutar, silindi);
 		} else if (dugum.islem.idGetir() != id) {
-			dugum.sol = silRec(dugum.sol, id, dugumTutar, silindi);
+			dugum.sol = silRec(dugum.sol, id, tutar, silindi);
 			if (!silindi[0]) {
-				dugum.sag = silRec(dugum.sag, id, dugumTutar, silindi);
+				dugum.sag = silRec(dugum.sag, id, tutar, silindi);
 			}
 		} else {
 			silindi[0] = true;
@@ -71,7 +72,8 @@ public class HarcamaAgaci {
 			// 2 cocuklu durmda
 			AgacDugumu enKucuk = enKucukDugumuBul(dugum.sag); // buyugun en kucugu
 			dugum.islem = enKucuk.islem;
-			dugum.sag = silRec(dugum, enKucuk.islem.idGetir(), enKucuk.islem.tutarGetir(), new boolean[1]);
+			// yedek dugumu sag alt agactan siliyorum, kokun kendisini degil
+			dugum.sag = silRec(dugum.sag, enKucuk.islem.idGetir(), enKucuk.islem.tutarGetir(), new boolean[1]);
 		}
 		return dugum;
 	}
