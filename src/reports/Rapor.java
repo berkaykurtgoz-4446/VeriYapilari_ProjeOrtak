@@ -26,20 +26,18 @@ public class Rapor {
 		this.enYuksekHarcamaKuyrugu.temizle();
 	}
 
-	// Islem geçmişi içindeki tüm kayıtları tarayarak finansal özeti ve Max-Heap i
-	// günceller.
+	// Islem geçmişi içindeki tüm kayıtları tarayarak finansal özeti ve Max-Heap i günceller.
 	public void raporuHesapla(IslemGecmisi gecmis) {
 		sifirla();
 		if (gecmis == null || gecmis.bosMu()) {
 			return;
 		}
 
-		// Şimdilik gecici yardımcı method
 		Islem[] islemler = gecmis.diziyeCevir();
 		diziUzerindenHesapla(islemler);
 	}
 
-	// Dışarıdanişlem listesi verildiğinde hesaplama yapar
+	// Dışarıdan işlem listesi verildiğinde hesaplama yapar
 	public void diziUzerindenHesapla(Islem[] islemler) {
 		sifirla();
 		if (islemler == null) {
@@ -48,7 +46,7 @@ public class Rapor {
 
 		for (int i = 0; i < islemler.length; i++) {
 			Islem islem = islemler[i];
-			if (islemler == null) {
+			if (islem == null) {
 				continue;
 			}
 			kaydiIsle(islem);
@@ -100,11 +98,12 @@ public class Rapor {
 
 	// En yüksek 5 harcamayı ekrana yazdırır
 	public void raporuYazdir() {
+		Locale tr = Locale.forLanguageTag("tr-TR");
 		System.out.println("\n------------- FINANSAL RAPOR -------------");
-		System.out.println("Toplam Gelir   : %.2f TL%n" + toplamGelir);
-		System.out.println("Toplam Gider   : %.2f TL%n" + toplamGider);
-		System.out.println("Bakiye         : %.2f TL%n" + bakiye);
-		System.out.println("Tasarruf Orani : %%%.2f%n" + tasarrufOrani);
+		System.out.printf(tr, "Toplam Gelir   : %.2f TL%n", toplamGelir);
+		System.out.printf(tr, "Toplam Gider   : %.2f TL%n", toplamGider);
+		System.out.printf(tr, "Bakiye         : %.2f TL%n", bakiye);
+		System.out.printf(tr, "Tasarruf Orani : %%%.2f%n", tasarrufOrani);
 
 		System.out.println("\n--- En Yuksek 5 Harcama ---");
 		Islem[] enYuksekler = enYuksek5HarcamayiGetir();
@@ -123,10 +122,11 @@ public class Rapor {
 		if (bildirimkurugu == null) {
 			return;
 		}
+		Locale tr = Locale.forLanguageTag("tr-TR");
 		if (bakiye < 0) {
-			bildirimkurugu.enqueue("Dikkat: Bakiye eksiye dustu (%.2f TL)!" + bakiye);
+			bildirimkurugu.enqueue(String.format(tr, "Dikkat: Bakiye eksiye dustu (%.2f TL)!", bakiye));
 		} else if (toplamGelir > 0 && tasarrufOrani < 10.0) {
-			bildirimkurugu.enqueue("Uyari: Tasarruf oraniniz %%%.2f seviyesinde." + tasarrufOrani);
+			bildirimkurugu.enqueue(String.format(tr, "Uyari: Tasarruf oraniniz %%%.2f seviyesinde.", tasarrufOrani));
 		}
 	}
 

@@ -20,11 +20,11 @@ public class Main {
 		HarcamaAgaci harcamaAgaci = new HarcamaAgaci();
 		Rapor rapor = new Rapor();
 
-		// mevcut dosyadan yuklenen gider islemleri varsa harcama agacina aktarir.
+		// mevcut dosyadan yuklenen gider islemleri varsa harcama agacina ve butceye aktarir.
 		for (Islem mevcut : yonetici.gecmisiGetir().diziyeCevir()) {
 			if (mevcut != null && "GIDER".equalsIgnoreCase(mevcut.turGetir())) {
 				harcamaAgaci.ekle(mevcut);
-				butceYoneticisi.harcamaEkle(mevcut.aciklamaGetir(), mevcut.tutarGetir(), null);
+				butceYoneticisi.harcamaEkle(mevcut.kategoriGetir(), mevcut.tutarGetir(), null);
 			}
 		}
 
@@ -70,10 +70,10 @@ public class Main {
 				Islem eklenen = yonetici.islemEkle(tur, tutar, tarih, kategori, aciklama);
 				System.out.println("Eklendi: " + eklenen);
 
-				// gider ise harcama agacina ekler kategori butce limitini kontrol eder.
+				// gider ise harcama agacina ekler ve kategori butce limitini kontrol eder.
 				if ("GIDER".equalsIgnoreCase(tur)) {
 					harcamaAgaci.ekle(eklenen);
-					butceYoneticisi.harcamaEkle(aciklama, tutar, bildirimler);
+					butceYoneticisi.harcamaEkle(kategori, tutar, bildirimler);
 				}
 				System.out.println("Islem gecmisi: ");
 				yonetici.gecmisiGetir().bastanSonaYazdir();
@@ -85,14 +85,14 @@ public class Main {
 				} else {
 					System.out.println("Geri alindi: " + geriAlinan);
 					if ("GIDER".equalsIgnoreCase(geriAlinan.turGetir())) {
-						butceYoneticisi.harcamaCikar(geriAlinan.aciklamaGetir(), geriAlinan.tutarGetir());
+						butceYoneticisi.harcamaCikar(geriAlinan.kategoriGetir(), geriAlinan.tutarGetir());
 					}
 				}
 				System.out.println("Islem gecmisi: ");
 				yonetici.gecmisiGetir().bastanSonaYazdir();
 				break;
 			case 3:
-				// guncel islem gecmisine gore raporu hesaplar ve uyarıları kuruga ekler.
+				// guncel islem gecmisine gore raporu hesaplar ve uyarilari kuyruga ekler.
 				rapor.raporuHesapla(yonetici.gecmisiGetir());
 				rapor.finansalUyariKontrolu(bildirimler);
 				rapor.raporuYazdir();
