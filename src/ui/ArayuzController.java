@@ -43,6 +43,12 @@ import javafx.animation.KeyFrame;
 import javafx.util.Duration;
 import java.util.Optional;
 import managers.Siralayici;
+import javafx.application.Platform;
+import javafx.stage.Popup;
+import javafx.geometry.Bounds;
+import javafx.scene.image.ImageView;
+import managers.ButceYoneticisi;
+import reports.BildirimKuyrugu;
 
 // kbhts.fxml ekranini islem gecmisi yoneticisine baglayan sinif
 public class ArayuzController {
@@ -65,6 +71,15 @@ public class ArayuzController {
     @FXML private VBox islemlerSayfasi;
     @FXML private Button genelBakisMenu;
     @FXML private Button islemlerMenu;
+    @FXML private Button butceMenu;
+    @FXML private Button raporlarMenu;
+    @FXML private Button ayarlarMenu;
+    @FXML private VBox butceSayfasi;   // fx:include ile gelen sayfalarin kok kutusu
+    @FXML private VBox raporlarSayfasi;
+    @FXML private VBox ayarlarSayfasi;
+    @FXML private ButceController butceSayfasiController;    // fx:id + "Controller": include edilen sayfanin controller'i
+    @FXML private RaporController raporlarSayfasiController;
+    @FXML private ImageView zilIkonu;
     @FXML private VBox sonIslemSatirlari;
     @FXML private VBox kategoriSatirlari;
     @FXML private Label bakiyeEtiketi;
@@ -92,6 +107,10 @@ public class ArayuzController {
     private KumbaraYoneticisi kumbaraYonetici;
     private OnekAgaci onekAgaci = new OnekAgaci(); // aciklama onerileri icin
     private ContextMenu oneriMenusu = new ContextMenu(); // aciklama kutusunun altinda acilan oneri listesi
+    private BildirimKuyrugu bildirimler = new BildirimKuyrugu(); // butce ve rapor uyarilari bu kuyruga duser
+    private ButceYoneticisi butceYoneticisi = new ButceYoneticisi(); // kategori limitleri ve harcanan tutarlar
+    private BildirimPaneli bildirimPaneli = new BildirimPaneli();
+    private Popup bildirimPenceresi = new Popup(); // zilin altinda acilan kucuk pencere
 
     // ekran acilinca bir kere calisir
     @FXML
@@ -103,6 +122,24 @@ public class ArayuzController {
         for(Islem islem : yonetici.gecmisiGetir().diziyeCevir()) {
             onekAgaci.ekle(islem.aciklamaGetir());
         }
+
+
+        // berkayin sayfalarina veri baglanir: butce sayfasina butce yoneticisi, raporlar sayfasina islem gecmisi ve bildirim kuyrugu
+        butceSayfasiController.yoneticideBagla(butceYoneticisi); // kayitli limitler dosyadan okunur
+        for(Islem islem : yonetici.gecmisiGetir().diziyeCevir()) {
+            // limitler aylik oldugu icin sadece bu ayin giderleri butceye eklenir
+            LocalDate tarih = islem.tarihGetir();
+            boolean buAy = tarih.getYear() == LocalDate.now().getYear() && tarih.getMonth() == LocalDate.now().getMonth();
+            if(islem.turGetir().equals("GIDER") && buAy) butceYoneticisi.harcamaEkle(islem.kategoriGetir(), islem.tutarGetir(), bildirimler);
+        }
+        butceSayfasiController.kartlariYenile();
+        raporlarSayfasiController.verileriBagla(yonetici.gecmisiGetir(), bildirimler);
+
+        // bildirim paneli zile tiklaninca acilan kucuk pencerenin icine konur
+        bildirimler.enqueue("Sisteme giriş yapıldı.");
+        bildirimPaneli.kuyruguBagla(bildirimler);
+        bildirimPenceresi.getContent().add(bildirimPaneli);
+        bildirimPenceresi.setAutoHide(true); // disariya tiklaninca kapanir
 
         // aciklama kutusuna her harf yazildiginda oneriler yenilenir
         aciklamaAlani.textProperty().addListener((ozellik, eskiMetin, yeniMetin) -> onerileriGoster(yeniMetin));
@@ -184,6 +221,11 @@ public class ArayuzController {
         if(tutarAlani.getText().isBlank() || tarihSecici.getValue() == null) return;
         double tutar = Double.parseDouble(tutarAlani.getText());
         yonetici.islemEkle(turKutusu.getValue(), tutar, tarihSecici.getValue(), kategoriKutusu.getValue(), aciklamaAlani.getText());
+
+        // gider ise butce yoneticisine de eklenir, kategori limiti asilirsa kuyruga bildirim duser
+        LocalDate secilen = tarihSecici.getValue();
+        boolean buAy = secilen.getYear() == LocalDate.now().getYear() && secilen.getMonth() == LocalDate.now().getMonth();
+        if(turKutusu.getValue().equals("GIDER") && buAy) butceYoneticisi.harcamaEkle(kategoriKutusu.getValue(), tutar, bildirimler);
 
         onekAgaci.ekle(aciklamaAlani.getText()); // yeni aciklama da onek agacina eklenir
 
@@ -410,20 +452,58 @@ public class ArayuzController {
         sayfaGoster(islemlerSayfasi, islemlerMenu);
     }
 
+
+    // menudeki Butce butonuna basinca calisir, sayfa berkayin butce.fxml dosyasindan gelir
+    @FXML
+    public void butceSekmesineGec() {
+        butceSayfasiController.kartlariYenile(); // limit cubuklari son harcamalara gore yeniden cizilir
+        sayfaGoster(butceSayfasi, butceMenu);
+    }
+
+    // menudeki Raporlar butonuna basinca calisir, sayfa berkayin raporlar.fxml dosyasindan gelir
+    @FXML
+    public void raporlarSekmesineGec() {
+        raporlarSayfasiController.yenileTiklandi(); // sayfa her acildiginda son islemlere gore yeniden hesaplanir
+        sayfaGoster(raporlarSayfasi, raporlarMenu);
+    }
+
+    // menudeki Ayarlar butonuna basinca calisir, sayfa berkayin ayarlar.fxml dosyasindan gelir
+    @FXML
+    public void ayarlarSekmesineGec() {
+        sayfaGoster(ayarlarSayfasi, ayarlarMenu);
+    }
+
+    // menudeki Cikis butonuna basinca uygulamayi kapatir
+    @FXML
+    public void cikisMenusuTiklandi() {
+        Platform.exit();
+    }
+
+
+    // zile tiklaninca bildirim panelini zilin hemen altinda acar, disari tiklaninca kapanir
+    @FXML
+    public void zilTiklandi() {
+        bildirimPaneli.kuyruktakiBildirimleriCek(); // kuyrukta bekleyen yeni bildirimler panele alinir
+        Bounds zil = zilIkonu.localToScreen(zilIkonu.getBoundsInLocal());
+        bildirimPenceresi.show(zilIkonu, zil.getMaxX() - 360, zil.getMaxY() + 8);
+    }
+
     // tum sayfalari gizler, sadece verilen sayfayi gosterir ve menude onu secili yapar
     private void sayfaGoster(VBox sayfa, Button menu) {
-        genelBakisSayfasi.setVisible(false);
-        genelBakisSayfasi.setManaged(false);
-        islemlerSayfasi.setVisible(false);
-        islemlerSayfasi.setManaged(false);
+        VBox[] sayfalar = {genelBakisSayfasi, islemlerSayfasi, butceSayfasi, raporlarSayfasi, ayarlarSayfasi};
+        for(VBox s : sayfalar) {
+            s.setVisible(false);
+            s.setManaged(false);
+        }
+
         sayfa.setVisible(true);
         sayfa.setManaged(true);
 
         // normal: seffaf zemin, gri yazi | secili: acik mavi zemin, solda mor cizgi, kalin mor yazi
         String normal = "-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-font-size: 16px; -fx-font-weight: normal; -fx-border-width: 0 0 0 4; -fx-background-radius: 0 10 10 0;";
         String secili = "-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-font-size: 16px; -fx-font-weight: bold; -fx-border-color: transparent transparent transparent #4318FF; -fx-border-width: 0 0 0 4; -fx-background-radius: 0 10 10 0;";
-        genelBakisMenu.setStyle(normal);
-        islemlerMenu.setStyle(normal);
+        Button[] menuler = {genelBakisMenu, butceMenu, raporlarMenu, islemlerMenu, ayarlarMenu};
+        for(Button m : menuler) m.setStyle(normal);
         menu.setStyle(secili);
     }
 

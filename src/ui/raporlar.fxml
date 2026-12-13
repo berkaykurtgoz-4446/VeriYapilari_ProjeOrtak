@@ -63,7 +63,7 @@
         <VBox spacing="8.0" HBox.hgrow="ALWAYS"
               style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 20;">
             <Label text="Tasarruf Orani" style="-fx-text-fill: #A3AED0; -fx-font-size: 12px;"/>
-            <Label fx:id="tasarrufOraniEtiketi" text="%0,0"
+            <Label fx:id="tasarrufOraniEtiketi" text="\%0,0"
                    style="-fx-text-fill: #4318FF; -fx-font-size: 24px; -fx-font-weight: bold;"/>
         </VBox>
     </HBox>
