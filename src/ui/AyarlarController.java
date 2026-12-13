@@ -21,7 +21,6 @@ public class AyarlarController {
 
     private static final String AYAR_DOSYASI = "ayarlar.cfg";
 
-    @FXML private TextField islemDosyasiAlani;
     @FXML private TextField limitDosyasiAlani;
     @FXML private TextField limitEsigiAlani;
     @FXML private TextField tasarrufHedefiAlani;
@@ -33,7 +32,6 @@ public class AyarlarController {
     // ekran acilinca varsayilanlari koyup varsa dosyadan okuyorum
     @FXML
     public void initialize() {
-        islemDosyasiAlani.setText("islemler.btc");
         limitDosyasiAlani.setText("butce_limitleri.txt");
         limitEsigiAlani.setText("80");
         tasarrufHedefiAlani.setText("10");
@@ -50,8 +48,6 @@ public class AyarlarController {
     public void kaydetTiklandi() {
         File dosya = new File(AYAR_DOSYASI);
         try (BufferedWriter yazici = new BufferedWriter(new FileWriter(dosya, false))) {
-            yazici.write("islemDosyasi=" + islemDosyasiAlani.getText().trim());
-            yazici.newLine();
             yazici.write("limitDosyasi=" + limitDosyasiAlani.getText().trim());
             yazici.newLine();
             yazici.write("limitEsigi=" + limitEsigiAlani.getText().trim());
@@ -108,9 +104,7 @@ public class AyarlarController {
                 String anahtar = satir.substring(0, esit).trim();
                 String deger = satir.substring(esit + 1).trim();
 
-                if ("islemDosyasi".equals(anahtar)) {
-                    islemDosyasiAlani.setText(deger);
-                } else if ("limitDosyasi".equals(anahtar)) {
+                if ("limitDosyasi".equals(anahtar)) {
                     limitDosyasiAlani.setText(deger);
                 } else if ("limitEsigi".equals(anahtar)) {
                     limitEsigiAlani.setText(deger);
