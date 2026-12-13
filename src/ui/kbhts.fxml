@@ -162,42 +162,24 @@
                               <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
                            </padding>
                            <children>
-                              <Label style="-fx-text-fill: #A3AED0;" text="Bakiye" />
-                              <Label fx:id="bakiyeEtiketi" style="-fx-text-fill: black;" text="0,00 ₺">
+                              <Label style="-fx-text-fill: #A3AED0; -fx-font-size: 14px; -fx-font-weight: bold;" text="Bakiye" />
+                              <Label fx:id="bakiyeEtiketi" style="-fx-text-fill: #1B2559;" text="0,00 ₺">
                                  <font>
                                     <Font name="System Bold" size="32.0" />
                                  </font>
                               </Label>
-                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="50.0">
+                              <HBox spacing="40.0">
                                  <children>
-                                    <VBox prefHeight="200.0" prefWidth="100.0">
+                                    <VBox spacing="4.0">
                                        <children>
-                                          <HBox prefHeight="100.0" prefWidth="200.0" spacing="2.0">
-                                             <children>
-                                                <Label style="-fx-text-fill: #12d900;" text="↑" />
-                                                <Label fx:id="toplamGelirEtiketi" style="-fx-text-fill: black;" text="0,00 ₺" />
-                                             </children>
-                                          </HBox>
-                                          <Label style="-fx-text-fill: #A3AED0;" text="Toplam gelir">
-                                             <font>
-                                                <Font size="10.0" />
-                                             </font>
-                                          </Label>
+                                          <Label style="-fx-text-fill: #A3AED0; -fx-font-size: 13px;" text="↑ Toplam gelir" />
+                                          <Label fx:id="toplamGelirEtiketi" style="-fx-text-fill: #067647; -fx-font-size: 18px; -fx-font-weight: bold;" text="0,00 ₺" />
                                        </children>
                                     </VBox>
-                                    <VBox prefHeight="200.0" prefWidth="100.0">
+                                    <VBox spacing="4.0">
                                        <children>
-                                          <HBox prefHeight="100.0" prefWidth="200.0" spacing="2.0">
-                                             <children>
-                                                <Label style="-fx-text-fill: #bf0808;" text="↓" />
-                                                <Label fx:id="toplamGiderEtiketi" style="-fx-text-fill: black;" text="0,00 ₺" />
-                                             </children>
-                                          </HBox>
-                                          <Label style="-fx-text-fill: #A3AED0;" text="Toplam gider">
-                                             <font>
-                                                <Font size="10.0" />
-                                             </font>
-                                          </Label>
+                                          <Label style="-fx-text-fill: #A3AED0; -fx-font-size: 13px;" text="↓ Toplam gider" />
+                                          <Label fx:id="toplamGiderEtiketi" style="-fx-text-fill: #D92D20; -fx-font-size: 18px; -fx-font-weight: bold;" text="0,00 ₺" />
                                        </children>
                                     </VBox>
                                  </children>
@@ -264,8 +246,6 @@
                                     </ScrollPane>
                                  </children>
                               </VBox>
-                              <!-- sag taraf ileride baska bir kart icin bos birakildi, genisligi kategoriler kartiyla ayni -->
-                              <VBox prefWidth="280.0" />
                            </children>
                         </HBox>
                   <HBox spacing="20.0">
@@ -277,7 +257,7 @@
                            <children>
                               <BorderPane>
                                  <left>
-                                    <Label style="-fx-text-fill: black;" text="Harcama grafiği" BorderPane.alignment="CENTER" />
+                                    <Label style="-fx-text-fill: black; -fx-font-size: 16px; -fx-font-weight: bold;" text="Aylık grafik" BorderPane.alignment="CENTER" />
                                  </left>
                                  <right>
                                     <ComboBox fx:id="grafikTuru" prefWidth="150.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #E5E7EB; -fx-border-radius: 6;" BorderPane.alignment="CENTER" />
@@ -293,7 +273,7 @@
                            <children>
                               <BorderPane>
                                  <left>
-                                    <Label style="-fx-text-fill: black;" text="Kategoriler" BorderPane.alignment="CENTER" />
+                                    <Label style="-fx-text-fill: black; -fx-font-size: 16px; -fx-font-weight: bold;" text="Kategoriler" BorderPane.alignment="CENTER" />
                                  </left>
                                  <right>
                                     <Label style="-fx-text-fill: #A3AED0;" text="Bu ayın giderleri" BorderPane.alignment="CENTER" />
@@ -330,7 +310,6 @@
                                           <Label prefWidth="150.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="KATEGORİ" />
                                           <Label maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="AÇIKLAMA" />
                                           <Label prefWidth="150.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="TUTAR" />
-                                          <Region minWidth="70.0" prefWidth="70.0" />
                                        </children>
                                     </HBox>
                                     <VBox fx:id="sonIslemSatirlari" />

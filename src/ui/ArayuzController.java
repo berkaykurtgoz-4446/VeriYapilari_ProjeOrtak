@@ -174,15 +174,16 @@ public class ArayuzController {
 
         // kutulara tiklaninca cerceve mor, cikinca gri olsun
         // -fx-focus-color ve -fx-faint-focus-color: javafx'in kendi mavi odak cizgisini kapatir, sadece bizim mor cerceve gorunur
-        String yaziStili="-fx-background-color: white; -fx-background-radius: 3; -fx-border-radius: 3; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-border-color: ";
+        String yaziStili="-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-border-color: ";
         odakRengiEkle(tutarAlani, tutarAlani, yaziStili+"#C8CCD4;", yaziStili+"#4318FF;");
         odakRengiEkle(aciklamaAlani, aciklamaAlani, yaziStili+"#C8CCD4;", yaziStili+"#4318FF;");
         odakRengiEkle(tarihSecici, tarihSecici, yaziStili+"#C8CCD4;", yaziStili+"#4318FF;");
 
         // -fx-accent ve -fx-selection-bar: acilan listede secili ve uzerine gelinen satirin zemini, -fx-selection-bar-text: o satirin yazi rengi
-        String turStili="-fx-background-color: #F4F7FE; -fx-background-radius: 10; -fx-border-radius: 10; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-accent: #EEF2FF; -fx-selection-bar: #EEF2FF; -fx-selection-bar-non-focused: #EEF2FF; -fx-selection-bar-text: #4318FF; -fx-border-color: ";
-        odakRengiEkle(turKutusu, turKutusu, turStili+"transparent;", turStili+"#4318FF;");
-        odakRengiEkle(kategoriKutusu, kategoriKutusu, turStili+"transparent;", turStili+"#4318FF;");
+        String turStili="-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-accent: #EEF2FF; -fx-selection-bar: #EEF2FF; -fx-selection-bar-non-focused: #EEF2FF; -fx-selection-bar-text: #4318FF; -fx-border-color: ";
+
+        odakRengiEkle(turKutusu, turKutusu, turStili+"#C8CCD4;", turStili+"#4318FF;");
+        odakRengiEkle(kategoriKutusu, kategoriKutusu, turStili+"#C8CCD4;", turStili+"#4318FF;");
 
         String aramaStili="-fx-background-color: white; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 0 12 0 12; -fx-border-color: ";
         odakRengiEkle(aramaAlani, aramaKutusu, aramaStili+"#C8CCD4;", aramaStili+"#4318FF;");
@@ -193,7 +194,7 @@ public class ArayuzController {
         aciklamaFiltresi.textProperty().addListener((ozellik, eskiMetin, yeniMetin) -> listeyiGuncelle()); // her harf yazildiginda liste yeniden suzulur
 
         // filtre seridindeki secim kutulari: beyaz zemin, acilan listede acik mor secim rengi
-        String filtreSecimStili="-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-acent: #EEF2FF; -fx-selection-bar: #EEF2FF; -fx-selection-bar-non-focused: #EEF2FF; -fx-selection-bar-text: #4318FF; -fx-border-color: ";
+        String filtreSecimStili="-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-accent: #EEF2FF; -fx-selection-bar: #EEF2FF; -fx-selection-bar-non-focused: #EEF2FF; -fx-selection-bar-text: #4318FF; -fx-border-color: ";
         odakRengiEkle(turFiltresi, turFiltresi, filtreSecimStili+"#C8CCD4;", filtreSecimStili+"#4318FF;");
         odakRengiEkle(kategoriFiltresi, kategoriFiltresi, filtreSecimStili+"#C8CCD4;", filtreSecimStili+"#4318FF;");
         odakRengiEkle(baslangicFiltresi, baslangicFiltresi, filtreSecimStili+"#C8CCD4;", filtreSecimStili+"#4318FF;");
@@ -223,7 +224,7 @@ public class ArayuzController {
         // siralama secenekleri, tarih secenekleri listeyi bastan/sondan gezer, digerleri merge sort ile siralanir
         siralamaKutusu.getItems().addAll("Tarih: yeniden eskiye", "Tarih: eskiden yeniye", "Tutar: çoktan aza", "Tutar: azdan çoğa", "Açıklama: A → Z");
         siralamaKutusu.setValue("Tarih: yeniden eskiye");
-        odakRengiEkle(siralamaKutusu, siralamaKutusu, turStili+"transparent;", turStili+"#4318FF;"); // tur kutusuyla ayni gorunum
+        odakRengiEkle(siralamaKutusu, siralamaKutusu, turStili+"#C8CCD4;", turStili+"#4318FF;"); // tur kutusuyla ayni gorunum
         siralamaKutusu.setOnAction(olay -> listeyiGuncelle());
 
         kumbaralariGoster();
@@ -372,7 +373,7 @@ public class ArayuzController {
         double listelenenGider=0;
         for(Islem islem : islemler) {
             if(filtreyeUyuyorMu(islem)) {
-                islemSatirlari.getChildren().add(satirOlustur(islem));
+                islemSatirlari.getChildren().add(satirOlustur(islem, true));
                 listelenen++;
 
                 // ozet kartlari icin listede gorunen islemlerin toplami
@@ -425,7 +426,7 @@ public class ArayuzController {
         if(gecmis.bosMu()) sonIslemSatirlari.getChildren().add(bilgiYazisi("Henüz işlem yok"));
         Islem[] tersten = gecmis.tersDiziyeCevir();
         for(int i=0; i<tersten.length && i<5; i++) {
-            sonIslemSatirlari.getChildren().add(satirOlustur(tersten[i]));
+            sonIslemSatirlari.getChildren().add(satirOlustur(tersten[i], false));
         }
 
         // bakiye karti: tum islemleri bastan sona gezip gelir ve gideri ayri toplar
@@ -471,7 +472,8 @@ public class ArayuzController {
     }
 
     // bir islemi tablo satiri gibi gorunen yatay bir kutuya cevirir
-    private HBox satirOlustur(Islem islem) {
+    // butonlu false ise satirin sonuna duzenle ve sil butonlari konmaz (genel bakistaki son islemler icin)
+    private HBox satirOlustur(Islem islem, boolean butonlu) {
         boolean gelir = islem.turGetir().equals("GELIR");
         String renk = gelir ? "#067647" : "#D92D20"; // gelir yesil, gider kirmizi
         String yaziStili = "-fx-text-fill: #1B2559; -fx-font-weight: bold;"; // koyu lacivert ve kalin
@@ -540,7 +542,8 @@ public class ArayuzController {
         duzenle.setOnMouseExited(olay -> kalem.setStroke(Color.web("#A3AED0")));
         duzenle.setOnAction(olay -> duzenleTiklandi(islem));
 
-        HBox satir = new HBox(10, noKutusu, tarih, tur, kategori, aciklama, tutar, duzenle, sil);
+        HBox satir = new HBox(10, noKutusu, tarih, tur, kategori, aciklama, tutar);
+        if(butonlu) satir.getChildren().addAll(duzenle, sil);
         satir.setAlignment(Pos.CENTER_LEFT);
         satir.setStyle("-fx-padding: 12; -fx-background-color: white; -fx-border-color: transparent transparent #F1F3F7 transparent;");
         return satir;
@@ -782,7 +785,7 @@ public class ArayuzController {
             Islem bulunan = yonetici.gecmisiGetir().bul(id);
             islemSatirlari.getChildren().clear();
             if(bulunan == null) islemSatirlari.getChildren().add(bilgiYazisi(id + " numaralı işlem bulunamadı"));
-            else islemSatirlari.getChildren().add(satirOlustur(bulunan));
+            else islemSatirlari.getChildren().add(satirOlustur(bulunan, true));
         }catch(NumberFormatException e) {
             islemSatirlari.getChildren().clear();
             islemSatirlari.getChildren().add(bilgiYazisi("Lütfen işlem numarası girin"));
