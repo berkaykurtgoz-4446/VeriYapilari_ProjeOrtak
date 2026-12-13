@@ -153,12 +153,6 @@
                               </Label>
                            </children>
                         </VBox>
-                        <Region HBox.hgrow="ALWAYS" />
-                        <Button mnemonicParsing="false" style="-fx-background-color: white; -fx-text-fill: black; -fx-background-radius: 10;" text="Günlük" />
-                        <Button mnemonicParsing="false" style="-fx-background-color: white; -fx-text-fill: black; -fx-background-radius: 10;" text="Haftalık" />
-                        <Button mnemonicParsing="false" style="-fx-background-color: #111C44; -fx-text-fill: white; -fx-background-radius: 10;" text="Aylık" />
-                        <Button mnemonicParsing="false" style="-fx-background-color: white; -fx-text-fill: black; -fx-background-radius: 10;" text="Yıllık" />
-                        <Button mnemonicParsing="false" style="-fx-background-color: white; -fx-text-fill: black; -fx-background-radius: 10;" text="Özel" />
                      </children>
                   </HBox>
                   <HBox spacing="20.0">
