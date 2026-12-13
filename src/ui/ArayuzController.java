@@ -872,6 +872,30 @@ public class ArayuzController {
         }
     }
 
+
+    // butceyi islem listesine gore bastan hesaplar: harcananlar sifirlanir, bu ayin giderleri tekrar eklenir
+    // boylece silme, guncelleme, geri alma ve ileri almadan sonra da butce dogru kalirr
+    private void butceyiYenile(IslemGecmisi gecmis) {
+        butceYoneticisi.harcamalariSifirla();
+        BildirimKuyrugu gecici = new BildirimKuyrugu(); // her yenilemede ayni uyarilar zile tekrar tekrar dusmesin diye
+        LocalDate bugun = LocalDate.now();
+        for(Islem islem : gecmis.diziyeCevir()) {
+            LocalDate tarih = islem.tarihGetir();
+            boolean buAy = tarih.getYear() == bugun.getYear() && tarih.getMonth() == bugun.getMonth();
+            if(islem.turGetir().equals("GIDER") && buAy) butceYoneticisi.harcamaEkle(islem.kategoriGetir(), islem.tutarGetir(), gecici);
+        }
+    }
+
+    // filtre seridindeki kategori kutusunu doldurur, secili filtre listede hala varsa korunur
+    private void kategoriFiltresiniDoldur() {
+        String secili = kategoriFiltresi.getValue();
+        kategoriFiltresi.getItems().setAll("Tüm kategoriler", "Maaş");
+        kategoriFiltresi.getItems().addAll(butceYoneticisi.kategorileriGetir());
+        if(secili != null && kategoriFiltresi.getItems().contains(secili)) kategoriFiltresi.setValue(secili);
+        else kategoriFiltresi.setValue("Tüm kategoriler");
+        kategoriFiltresi.setButtonCell(new KategoriHucresi()); // liste yenilenince secili kategori kutuda tekrar gorunsun
+    }
+
     // genel bakistaki kumbaralar kartini bastan doldurur: her kumbara icin kavanoz ve altinda adi
     private void kumbaralariGoster() {
         kumbaraSatiri.getChildren().clear();
