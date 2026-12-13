@@ -887,6 +887,7 @@ public class ArayuzController {
         kategoriFiltresi.getItems().addAll(butceYoneticisi.kategorileriGetir());
         if(secili != null && kategoriFiltresi.getItems().contains(secili)) kategoriFiltresi.setValue(secili);
         else kategoriFiltresi.setValue("Tüm kategoriler");
+        kategoriFiltresi.setButtonCell(new KategoriHucresi()); // liste yenilenince secili kategori kutuda tekrar gorunsun
     }
 
     // genel bakistaki kumbaralar kartini bastan doldurur: her kumbara icin kavanoz ve altinda adi
