@@ -128,7 +128,7 @@
                      <children>
                         <Region HBox.hgrow="ALWAYS" />
                         <Button mnemonicParsing="false" onAction="#yeniIslemTiklandi" prefHeight="40.0" style="-fx-background-color: #4318FF; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-weight: bold; -fx-padding: 0 18 0 18;" text="+ Yeni İşlem" />
-                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fx:id="zilIkonu" onMouseClicked="#zilTiklandi" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
                            <image>
                               <Image url="@images/zil.png" />
                            </image>

@@ -44,6 +44,11 @@ import javafx.util.Duration;
 import java.util.Optional;
 import managers.Siralayici;
 import javafx.application.Platform;
+import javafx.stage.Popup;
+import javafx.geometry.Bounds;
+import javafx.scene.image.ImageView;
+import managers.ButceYoneticisi;
+import reports.BildirimKuyrugu;
 
 // kbhts.fxml ekranini islem gecmisi yoneticisine baglayan sinif
 public class ArayuzController {
@@ -72,6 +77,9 @@ public class ArayuzController {
     @FXML private VBox butceSayfasi;   // fx:include ile gelen sayfalarin kok kutusu
     @FXML private VBox raporlarSayfasi;
     @FXML private VBox ayarlarSayfasi;
+    @FXML private ButceController butceSayfasiController;    // fx:id + "Controller": include edilen sayfanin controller'i
+    @FXML private RaporController raporlarSayfasiController;
+    @FXML private ImageView zilIkonu;
     @FXML private VBox sonIslemSatirlari;
     @FXML private VBox kategoriSatirlari;
     @FXML private Label bakiyeEtiketi;
@@ -99,6 +107,10 @@ public class ArayuzController {
     private KumbaraYoneticisi kumbaraYonetici;
     private OnekAgaci onekAgaci = new OnekAgaci(); // aciklama onerileri icin
     private ContextMenu oneriMenusu = new ContextMenu(); // aciklama kutusunun altinda acilan oneri listesi
+    private BildirimKuyrugu bildirimler = new BildirimKuyrugu(); // butce ve rapor uyarilari bu kuyruga duser
+    private ButceYoneticisi butceYoneticisi = new ButceYoneticisi(); // kategori limitleri ve harcanan tutarlar
+    private BildirimPaneli bildirimPaneli = new BildirimPaneli();
+    private Popup bildirimPenceresi = new Popup(); // zilin altinda acilan kucuk pencere
 
     // ekran acilinca bir kere calisir
     @FXML
@@ -110,6 +122,21 @@ public class ArayuzController {
         for(Islem islem : yonetici.gecmisiGetir().diziyeCevir()) {
             onekAgaci.ekle(islem.aciklamaGetir());
         }
+
+
+        // berkayin sayfalarina veri baglanir: butce sayfasina butce yoneticisi, raporlar sayfasina islem gecmisi ve bildirim kuyrugu
+        butceSayfasiController.yoneticideBagla(butceYoneticisi); // kayitli limitler dosyadan okunur
+        for(Islem islem : yonetici.gecmisiGetir().diziyeCevir()) {
+            if(islem.turGetir().equals("GIDER")) butceYoneticisi.harcamaEkle(islem.kategoriGetir(), islem.tutarGetir(), bildirimler);
+        }
+        butceSayfasiController.kartlariYenile();
+        raporlarSayfasiController.verileriBagla(yonetici.gecmisiGetir(), bildirimler);
+
+        // bildirim paneli zile tiklaninca acilan kucuk pencerenin icine konur
+        bildirimler.enqueue("Sisteme giriş yapıldı.");
+        bildirimPaneli.kuyruguBagla(bildirimler);
+        bildirimPenceresi.getContent().add(bildirimPaneli);
+        bildirimPenceresi.setAutoHide(true); // disariya tiklaninca kapanir
 
         // aciklama kutusuna her harf yazildiginda oneriler yenilenir
         aciklamaAlani.textProperty().addListener((ozellik, eskiMetin, yeniMetin) -> onerileriGoster(yeniMetin));
@@ -191,6 +218,9 @@ public class ArayuzController {
         if(tutarAlani.getText().isBlank() || tarihSecici.getValue() == null) return;
         double tutar = Double.parseDouble(tutarAlani.getText());
         yonetici.islemEkle(turKutusu.getValue(), tutar, tarihSecici.getValue(), kategoriKutusu.getValue(), aciklamaAlani.getText());
+
+        // gider ise butce yoneticisine de eklenir, kategori limiti asilirsa kuyruga bildirim duser
+        if(turKutusu.getValue().equals("GIDER")) butceYoneticisi.harcamaEkle(kategoriKutusu.getValue(), tutar, bildirimler);
 
         onekAgaci.ekle(aciklamaAlani.getText()); // yeni aciklama da onek agacina eklenir
 
@@ -421,12 +451,14 @@ public class ArayuzController {
     // menudeki Butce butonuna basinca calisir, sayfa berkayin butce.fxml dosyasindan gelir
     @FXML
     public void butceSekmesineGec() {
+        butceSayfasiController.kartlariYenile(); // limit cubuklari son harcamalara gore yeniden cizilir
         sayfaGoster(butceSayfasi, butceMenu);
     }
 
     // menudeki Raporlar butonuna basinca calisir, sayfa berkayin raporlar.fxml dosyasindan gelir
     @FXML
     public void raporlarSekmesineGec() {
+        raporlarSayfasiController.yenileTiklandi(); // sayfa her acildiginda son islemlere gore yeniden hesaplanir
         sayfaGoster(raporlarSayfasi, raporlarMenu);
     }
 
@@ -440,6 +472,15 @@ public class ArayuzController {
     @FXML
     public void cikisMenusuTiklandi() {
         Platform.exit();
+    }
+
+
+    // zile tiklaninca bildirim panelini zilin hemen altinda acar, disari tiklaninca kapanir
+    @FXML
+    public void zilTiklandi() {
+        bildirimPaneli.kuyruktakiBildirimleriCek(); // kuyrukta bekleyen yeni bildirimler panele alinir
+        Bounds zil = zilIkonu.localToScreen(zilIkonu.getBoundsInLocal());
+        bildirimPenceresi.show(zilIkonu, zil.getMaxX() - 360, zil.getMaxY() + 8);
     }
 
     // tum sayfalari gizler, sadece verilen sayfayi gosterir ve menude onu secili yapar
