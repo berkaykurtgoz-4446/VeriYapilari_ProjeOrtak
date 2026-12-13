@@ -221,8 +221,27 @@ public class ArayuzController {
     // ekle butonuna basinca calisir, duzenleme modundaysa (buton "Kaydet" yaziyorsa) secili islemi gunceller
     @FXML
     public void ekleTiklandi() throws IOException {
-        if(tutarAlani.getText().isBlank() || tarihSecici.getValue() == null) return;
-        double tutar = Double.parseDouble(tutarAlani.getText());
+        // tutar ve tarih kontrolu: hatali girisse uyari cikar ve islem yapilmaz
+        if(tutarAlani.getText().isBlank()) {
+            uyariGoster("Tutar boş bırakılamaz.");
+            return;
+        }
+        if(tarihSecici.getValue() == null) {
+            uyariGoster("Tarih seçilmeli.");
+            return;
+        }
+        double tutar;
+        try {
+            // "99,90" yazilirsa da kabul edilsin diye virgul noktaya cevrilir
+            tutar = Double.parseDouble(tutarAlani.getText().trim().replace(',', '.'));
+        }catch(NumberFormatException e) {
+            uyariGoster("Tutar sadece sayı olmalı (ör. 250 veya 99,90).");
+            return;
+        }
+        if(tutar <= 0) {
+            uyariGoster("Tutar sıfırdan büyük olmalı.");
+            return;
+        }
 
         if(duzenlenen != null) {
             // duzenleme modu: islemin numarasi ayni kalir, bilgileri degisir
@@ -275,6 +294,16 @@ public class ArayuzController {
         ekleButonu.setText("Ekle");
         vazgecButonu.setVisible(false);
         vazgecButonu.setManaged(false);
+    }
+
+
+    // hatali giriste kullaniciya uyari penceresi gosterir
+    private void uyariGoster(String mesaj) {
+        Alert uyari = new Alert(Alert.AlertType.WARNING);
+        uyari.setTitle("Hatalı giriş");
+        uyari.setHeaderText(null);
+        uyari.setContentText(mesaj);
+        uyari.showAndWait();
     }
 
     // ileri al butonuna basinca calisir
