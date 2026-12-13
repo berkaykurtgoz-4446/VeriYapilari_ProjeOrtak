@@ -18,6 +18,8 @@ public class BildirimPaneli extends VBox {
     private final VBox listeKutusu = new VBox(8.0);
     private BildirimKuyrugu kuyruk;
 
+    private int okunmamis = 0; // panele gelip henuz okundu denmemis bildirim sayisi
+
     public BildirimPaneli() {
         setSpacing(12.0);
         setPadding(new Insets(16.0));
@@ -33,7 +35,11 @@ public class BildirimPaneli extends VBox {
         HBox.setHgrow(bosluk, Priority.ALWAYS);
 
         Button temizle = new Button("Okundu");
-        temizle.setOnAction(e -> kuyruktakiBildirimleriCek());
+        temizle.setOnAction(e -> {
+            okunmamis = 0;
+            okunmamisEtiketi.setText("0 okunmamış");
+        });
+
         temizle.setStyle("-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-background-radius: 8;");
 
         ust.getChildren().addAll(baslikEtiketi, okunmamisEtiketi, bosluk, temizle);
@@ -51,8 +57,6 @@ public class BildirimPaneli extends VBox {
         if (kuyruk == null) {
             return;
         }
-        int okunmamis = kuyruk.okunmamisBildirimSayisi();
-        okunmamisEtiketi.setText(okunmamis + " okunmamış");
 
         while (kuyruk.BildirimVarMi()) {
             String mesaj = kuyruk.dequeue();
@@ -63,7 +67,10 @@ public class BildirimPaneli extends VBox {
             satir.setWrapText(true);
             satir.setStyle("-fx-background-color: #F4F7FE; -fx-text-fill: #1B2559; -fx-background-radius: 10; -fx-padding: 10;");
             listeKutusu.getChildren().add(0, satir);
+            okunmamis++;
         }
+
+        okunmamisEtiketi.setText(okunmamis + " okunmamış");
 
         if (listeKutusu.getChildren().isEmpty()) {
             Label bos = new Label("Yeni bildirim yok.");
