@@ -330,7 +330,7 @@
                                           <Label prefWidth="150.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="KATEGORİ" />
                                           <Label maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="AÇIKLAMA" />
                                           <Label prefWidth="150.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="TUTAR" />
-                                          <Region minWidth="30.0" prefWidth="30.0" />
+                                          <Region minWidth="70.0" prefWidth="70.0" />
                                        </children>
                                     </HBox>
                                     <VBox fx:id="sonIslemSatirlari" />
@@ -364,7 +364,8 @@
                               <ComboBox fx:id="kategoriKutusu" prefHeight="40.0" prefWidth="170.0" promptText="Kategori" style="-fx-background-color: #F4F7FE; -fx-background-radius: 10;" />
                               <DatePicker fx:id="tarihSecici" prefHeight="40.0" prefWidth="150.0" promptText="Tarih" style="-fx-background-color: #F4F7FE; -fx-background-radius: 10;" />
                               <TextField fx:id="aciklamaAlani" prefHeight="40.0" prefWidth="260.0" promptText="Açıklama" style="-fx-background-color: white; -fx-border-color: #C8CCD4; -fx-border-radius: 3; -fx-background-radius: 3;" />
-                              <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#ekleTiklandi" prefHeight="40.0" style="-fx-background-color: #4318FF; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-weight: bold;" text="Ekle" />
+                              <Button fx:id="ekleButonu" minWidth="-Infinity" mnemonicParsing="false" onAction="#ekleTiklandi" prefHeight="40.0" style="-fx-background-color: #4318FF; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-weight: bold;" text="Ekle" />
+                              <Button fx:id="vazgecButonu" visible="false" managed="false" minWidth="-Infinity" mnemonicParsing="false" onAction="#vazgecTiklandi" prefHeight="40.0" style="-fx-background-color: white; -fx-text-fill: #D92D20; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-background-radius: 10;" text="Vazgeç" />
                               <Button fx:id="geriAlButonu" minWidth="-Infinity" mnemonicParsing="false" onAction="#geriAlTiklandi" prefHeight="40.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-background-radius: 10;" text="Geri Al" />
                               <Button fx:id="ileriAlButonu" minWidth="-Infinity" mnemonicParsing="false" onAction="#ileriAlTiklandi" prefHeight="40.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-background-radius: 10;" text="İleri Al" />
                               <ComboBox fx:id="siralamaKutusu" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #F4F7FE; -fx-background-radius: 10;" />
@@ -373,12 +374,15 @@
                         <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #F4F7FE; -fx-background-radius: 12; -fx-padding: 10 12 10 12;">
                            <children>
                               <Label style="-fx-text-fill: #A3AED0; -fx-font-weight: bold;" text="Filtrele" />
-                              <TextField fx:id="aciklamaFiltresi" prefHeight="36.0" prefWidth="220.0" promptText="Açıklamada ara" />
-                              <ComboBox fx:id="turFiltresi" prefHeight="36.0" prefWidth="130.0" />
-                              <ComboBox fx:id="kategoriFiltresi" prefHeight="36.0" prefWidth="180.0" />
-                              <DatePicker fx:id="baslangicFiltresi" prefHeight="36.0" prefWidth="140.0" promptText="Başlangıç" />
+                              <TextField fx:id="aciklamaFiltresi" prefHeight="36.0" prefWidth="150.0" promptText="Açıklamada ara" />
+                              <ComboBox fx:id="turFiltresi" prefHeight="36.0" prefWidth="120.0" />
+                              <ComboBox fx:id="kategoriFiltresi" prefHeight="36.0" prefWidth="160.0" />
+                              <DatePicker fx:id="baslangicFiltresi" prefHeight="36.0" prefWidth="125.0" promptText="Başlangıç" />
                               <Label style="-fx-text-fill: #A3AED0;" text="-" />
-                              <DatePicker fx:id="bitisFiltresi" prefHeight="36.0" prefWidth="140.0" promptText="Bitiş" />
+                              <DatePicker fx:id="bitisFiltresi" prefHeight="36.0" prefWidth="125.0" promptText="Bitiş" />
+                              <TextField fx:id="enAzFiltresi" prefHeight="36.0" prefWidth="80.0" promptText="En az ₺" />
+                              <Label style="-fx-text-fill: #A3AED0;" text="-" />
+                              <TextField fx:id="enCokFiltresi" prefHeight="36.0" prefWidth="80.0" promptText="En çok ₺" />
                               <Region HBox.hgrow="ALWAYS" />
                               <Button mnemonicParsing="false" onAction="#filtreleriTemizle" prefHeight="36.0" style="-fx-background-color: white; -fx-text-fill: #4318FF; -fx-border-color: #E5E7EB; -fx-border-radius: 8; -fx-background-radius: 8;" text="Temizle" />
                            </children>
@@ -421,7 +425,7 @@
                                     <Label prefWidth="150.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="KATEGORİ" />
                                     <Label maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="AÇIKLAMA" />
                                     <Label prefWidth="150.0" style="-fx-text-fill: #A3AED0; -fx-font-size: 11px;" text="TUTAR" />
-                                    <Region minWidth="30.0" prefWidth="30.0" />
+                                    <Region minWidth="70.0" prefWidth="70.0" />
                                  </children>
                               </HBox>
                               <VBox fx:id="islemSatirlari" />

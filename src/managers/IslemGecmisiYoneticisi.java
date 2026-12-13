@@ -36,7 +36,8 @@ public class IslemGecmisiYoneticisi {
         if(islem == null) return null;
 
         if(tur.equals("EKLEME")) gecmis.sil(islem.idGetir()); // eklenen islem geri alinirsa silinir
-        else gecmis.siraliEkle(islem); // silinen islem geri alinirsa tarihine gore listeye geri eklenir
+        else if(tur.equals("SILME")) gecmis.siraliEkle(islem); // silinen islem geri alinirsa tarihine gore listeye geri eklenir
+        else islem = degistir(islem); // guncelleme geri alinirsa eski hal geri konur, cikan yeni hal ileri alma yiginina gider
 
         ileriAlmaYigini.ekle(islem, tur); // geri alinan kayit ileri alinabilsin diye ikinci yigina atilir
 
@@ -52,7 +53,9 @@ public class IslemGecmisiYoneticisi {
         if(islem == null) return null;
 
         if(tur.equals("EKLEME")) gecmis.siraliEkle(islem);
-        else gecmis.sil(islem.idGetir());
+        else if(tur.equals("SILME")) gecmis.sil(islem.idGetir());
+        else islem = degistir(islem); // guncelleme: yeni hal tekrar konur, cikan eski hal geri alma yiginina gider
+
         geriAlmaYigini.ekle(islem, tur); // ileri alinan kayit tekrar geri alinabilir
         dosya.tumunuKaydet(gecmis);
         return islem;
@@ -84,6 +87,30 @@ public class IslemGecmisiYoneticisi {
         ileriAlmaYigini.temizle(); // yeni islem yapilinca daha once geri alinanlar artik ileri alinamaz
         dosya.tumunuKaydet(gecmis);
         return islem;
+    }
+
+    // id si verilen islemi yeni bilgileriyle degistirir, numarasi ayni kalir
+    // tarih de degismis olabilecegi icin eski hali listeden cikarilir, yeni hali tarihine gore sirali eklenir
+    // geri alinabilmesi icin eski hali yigina "GUNCELLEME" olarak atilir, guncellenen islemi dondurur, bulamazsa null
+    public Islem islemGuncelle(int id, String tur, double tutar, LocalDate tarih, String kategori, String aciklama) throws IOException {
+        Islem eski=gecmis.bul(id);
+        if(eski==null) return null;
+
+        Islem yeni=new Islem(id, tur, tutar, tarih, kategori, aciklama);
+        degistir(yeni);
+        geriAlmaYigini.ekle(eski, "GUNCELLEME"); // geri alinirken bu eski hal listeye geri konacak
+        ileriAlmaYigini.temizle(); // yeni islem yapilinca daha once geri alinanlar artik ileri alinamaz
+        dosya.tumunuKaydet(gecmis);
+        return yeni;
+    }
+
+    // listedeki ayni numarali islemi cikarip yerine verilen islemi tarihine gore sirali ekler
+    // cikarilan (listede olan) hali dondurur, geri alma ve ileri almada obur yigina bu atilir
+    private Islem degistir(Islem konacak) {
+        Islem cikan=gecmis.bul(konacak.idGetir());
+        gecmis.sil(konacak.idGetir());
+        gecmis.siraliEkle(konacak);
+        return cikan;
     }
 
     // siradaki geri alinacak kaydin turunu dondurur ("EKLEME" veya "SILME"), arayuzdeki ipucu yazisi icin

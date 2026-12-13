@@ -38,13 +38,7 @@
     <VBox spacing="14.0"
           style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 22;">
         <Label text="Veri ve Bildirim Ayarları"
-               style="-fx-text-fill: #1B2559; -fx-font-size: 16px; -fx-font-weight: bold;"/>
-
-        <VBox spacing="6.0">
-            <Label text="İşlem Dosyası" style="-fx-text-fill: #A3AED0; -fx-font-size: 12px;"/>
-            <TextField fx:id="islemDosyasiAlani" promptText="islemler.btc"
-                       style="-fx-background-color: #F4F7FE; -fx-background-radius: 10; -fx-padding: 10 12 10 12;"/>
-        </VBox>
+               style="-fx-text-fill: #1B2559; -fx-font-size: 16px; -fx-font-weight: bold;"/> 
 
         <VBox spacing="6.0">
             <Label text="Bütçe Limit Dosyası" style="-fx-text-fill: #A3AED0; -fx-font-size: 12px;"/>
