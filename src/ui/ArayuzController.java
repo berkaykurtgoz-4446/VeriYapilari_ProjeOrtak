@@ -818,7 +818,9 @@ public class ArayuzController {
         if(!tur.equals("Tüm türler") && !islem.turGetir().equals(tur)) return false;
 
         String kategori = kategoriFiltresi.getValue();
-        if(!kategori.equals("Tüm kategoriler") && !islem.kategoriGetir().equals(kategori)) return false;
+
+        // liste yenilenirken kutunun degeri bir anligina null olabilir, o an kategori filtresi yok sayilir
+        if(kategori != null && !kategori.equals("Tüm kategoriler") && !islem.kategoriGetir().equals(kategori)) return false;
 
         // tarih araligi: secilen gunler de dahil
         LocalDate baslangic = baslangicFiltresi.getValue();
