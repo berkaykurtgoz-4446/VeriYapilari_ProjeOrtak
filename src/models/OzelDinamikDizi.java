@@ -228,11 +228,11 @@ public class OzelDinamikDizi {
 
 	// Islem içindeki kategori bilgisini cikarir.
 	private String kategoriAdiAl(Islem islem) {
-		String aciklama = islem.aciklamaGetir();
-		if (aciklama == null || aciklama.isBlank()) {
-			return "Genel";
+		String kategori = islem.kategoriGetir();
+		if (kategori == null || kategori.isBlank()) {
+			return "Diğer";
 		}
-		return aciklama.trim(); // aciklamayi kirpar.
+		return kategori.trim();
 	}
 
 	// Turkce karakter farklarini esitleyerek turu normalize eder.
