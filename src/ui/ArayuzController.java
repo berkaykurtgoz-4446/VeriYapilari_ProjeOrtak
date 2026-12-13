@@ -127,7 +127,10 @@ public class ArayuzController {
         // berkayin sayfalarina veri baglanir: butce sayfasina butce yoneticisi, raporlar sayfasina islem gecmisi ve bildirim kuyrugu
         butceSayfasiController.yoneticideBagla(butceYoneticisi); // kayitli limitler dosyadan okunur
         for(Islem islem : yonetici.gecmisiGetir().diziyeCevir()) {
-            if(islem.turGetir().equals("GIDER")) butceYoneticisi.harcamaEkle(islem.kategoriGetir(), islem.tutarGetir(), bildirimler);
+            // limitler aylik oldugu icin sadece bu ayin giderleri butceye eklenir
+            LocalDate tarih = islem.tarihGetir();
+            boolean buAy = tarih.getYear() == LocalDate.now().getYear() && tarih.getMonth() == LocalDate.now().getMonth();
+            if(islem.turGetir().equals("GIDER") && buAy) butceYoneticisi.harcamaEkle(islem.kategoriGetir(), islem.tutarGetir(), bildirimler);
         }
         butceSayfasiController.kartlariYenile();
         raporlarSayfasiController.verileriBagla(yonetici.gecmisiGetir(), bildirimler);
@@ -220,7 +223,9 @@ public class ArayuzController {
         yonetici.islemEkle(turKutusu.getValue(), tutar, tarihSecici.getValue(), kategoriKutusu.getValue(), aciklamaAlani.getText());
 
         // gider ise butce yoneticisine de eklenir, kategori limiti asilirsa kuyruga bildirim duser
-        if(turKutusu.getValue().equals("GIDER")) butceYoneticisi.harcamaEkle(kategoriKutusu.getValue(), tutar, bildirimler);
+        LocalDate secilen = tarihSecici.getValue();
+        boolean buAy = secilen.getYear() == LocalDate.now().getYear() && secilen.getMonth() == LocalDate.now().getMonth();
+        if(turKutusu.getValue().equals("GIDER") && buAy) butceYoneticisi.harcamaEkle(kategoriKutusu.getValue(), tutar, bildirimler);
 
         onekAgaci.ekle(aciklamaAlani.getText()); // yeni aciklama da onek agacina eklenir
 
