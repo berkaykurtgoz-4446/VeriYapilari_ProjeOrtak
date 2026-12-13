@@ -146,7 +146,7 @@ public class ButceYoneticisi {
 			return;
 		}
 
-		silinenKategoriler.koy(normalizeAnahtar(anahtar), 0.0);
+		silinenKategoriler.sil(normalizeAnahtar(anahtar)); // harcama eklenen kategori silinmis listesinden cikar
 		kategoriLimitleri.koy(anahtar, limit);
 
 		if (!kategoriHarcamalari.iceriyorMu(anahtar)) {
@@ -163,7 +163,7 @@ public class ButceYoneticisi {
 		if (anahtar.length() == 0) {
 			return;
 		}
-		silinenKategoriler.koy(normalizeAnahtar(anahtar), 0.0);
+		silinenKategoriler.sil(normalizeAnahtar(anahtar)); // limit verilen kategori silinmis listesinden cikar
 		double mevcutToplam = kategoriHarcamalari.getirVeyaVarsayilan(anahtar, 0.0);
 		double yeniToplam = mevcutToplam + tutar;
 		kategoriHarcamalari.koy(anahtar, yeniToplam);
