@@ -59,6 +59,8 @@ public class ArayuzController {
     @FXML private TextField aciklamaAlani;
     @FXML private Button geriAlButonu;
     @FXML private Button ileriAlButonu;
+    @FXML private Button ekleButonu;
+    @FXML private Button vazgecButonu;
     @FXML private TextField aramaAlani;
     @FXML private TextField aciklamaFiltresi;
     @FXML private ComboBox<String> turFiltresi;
@@ -111,6 +113,7 @@ public class ArayuzController {
     private ButceYoneticisi butceYoneticisi = new ButceYoneticisi(); // kategori limitleri ve harcanan tutarlar
     private BildirimPaneli bildirimPaneli = new BildirimPaneli();
     private Popup bildirimPenceresi = new Popup(); // zilin altinda acilan kucuk pencere
+    private Islem duzenlenen = null; // kalemle secilen islem, null ise form yeni islem ekler
 
     // ekran acilinca bir kere calisir
     @FXML
@@ -215,23 +218,92 @@ public class ArayuzController {
         genelBakisSekmesineGec(); // acilista genel bakis secili gorunsun
     }
 
-    // ekle butonuna basinca calisir
+    // ekle butonuna basinca calisir, duzenleme modundaysa (buton "Kaydet" yaziyorsa) secili islemi gunceller
     @FXML
     public void ekleTiklandi() throws IOException {
-        if(tutarAlani.getText().isBlank() || tarihSecici.getValue() == null) return;
-        double tutar = Double.parseDouble(tutarAlani.getText());
-        yonetici.islemEkle(turKutusu.getValue(), tutar, tarihSecici.getValue(), kategoriKutusu.getValue(), aciklamaAlani.getText());
+        // tutar ve tarih kontrolu: hatali girisse uyari cikar ve islem yapilmaz
+        if(tutarAlani.getText().isBlank()) {
+            uyariGoster("Tutar boş bırakılamaz.");
+            return;
+        }
+        if(tarihSecici.getValue() == null) {
+            uyariGoster("Tarih seçilmeli.");
+            return;
+        }
+        double tutar;
+        try {
+            // "99,90" yazilirsa da kabul edilsin diye virgul noktaya cevrilir
+            tutar = Double.parseDouble(tutarAlani.getText().trim().replace(',', '.'));
+        }catch(NumberFormatException e) {
+            uyariGoster("Tutar sadece sayı olmalı (ör. 250 veya 99,90).");
+            return;
+        }
+        if(tutar <= 0) {
+            uyariGoster("Tutar sıfırdan büyük olmalı.");
+            return;
+        }
 
-        // gider ise butce yoneticisine de eklenir, kategori limiti asilirsa kuyruga bildirim duser
-        LocalDate secilen = tarihSecici.getValue();
-        boolean buAy = secilen.getYear() == LocalDate.now().getYear() && secilen.getMonth() == LocalDate.now().getMonth();
-        if(turKutusu.getValue().equals("GIDER") && buAy) butceYoneticisi.harcamaEkle(kategoriKutusu.getValue(), tutar, bildirimler);
+        if(duzenlenen != null) {
+            // duzenleme modu: islemin numarasi ayni kalir, bilgileri degisir
+            yonetici.islemGuncelle(duzenlenen.idGetir(), turKutusu.getValue(), tutar, tarihSecici.getValue(), kategoriKutusu.getValue(), aciklamaAlani.getText());
+        }else {
+            yonetici.islemEkle(turKutusu.getValue(), tutar, tarihSecici.getValue(), kategoriKutusu.getValue(), aciklamaAlani.getText());
+
+            // gider ise butce yoneticisine de eklenir, kategori limiti asilirsa kuyruga bildirim duser
+            LocalDate secilen = tarihSecici.getValue();
+            boolean buAy = secilen.getYear() == LocalDate.now().getYear() && secilen.getMonth() == LocalDate.now().getMonth();
+            if(turKutusu.getValue().equals("GIDER") && buAy) butceYoneticisi.harcamaEkle(kategoriKutusu.getValue(), tutar, bildirimler);
+        }
 
         onekAgaci.ekle(aciklamaAlani.getText()); // yeni aciklama da onek agacina eklenir
+        formuSifirla();
+        listeyiGuncelle();
+    }
 
+    // satirdaki kalem butonuna basinca islemin bilgilerini forma doldurur ve formu duzenleme moduna alir
+    private void duzenleTiklandi(Islem islem) {
+        islemlerSekmesineGec(); // genel bakistaki son islemlerden basilirsa da form gorunsun
+        duzenlenen = islem;
+
+        turKutusu.setValue(islem.turGetir()); // tur degisince kategori listesi de ona gore dolar
+        kategoriKutusu.setValue(islem.kategoriGetir());
+        // tam sayi tutarlar "15000.0" yerine "15000" gorunsun
+        double t = islem.tutarGetir();
+        tutarAlani.setText(t == Math.floor(t) ? String.valueOf((long) t) : String.valueOf(t));
+        tarihSecici.setValue(islem.tarihGetir());
+        aciklamaAlani.setText(islem.aciklamaGetir());
+        oneriMenusu.hide(); // aciklama yazilinca acilan oneri listesi kapansin
+
+        ekleButonu.setText("Kaydet");
+        vazgecButonu.setVisible(true);
+        vazgecButonu.setManaged(true);
+        tutarAlani.requestFocus();
+    }
+
+    // vazgec butonuna basinca duzenlemeden cikar, hicbir sey degismez
+    @FXML
+    public void vazgecTiklandi() {
+        formuSifirla();
+    }
+
+    // formu bosaltir ve tekrar yeni islem ekleme moduna dondurur
+    private void formuSifirla() {
+        duzenlenen = null;
         tutarAlani.clear();
         aciklamaAlani.clear();
-        listeyiGuncelle();
+        ekleButonu.setText("Ekle");
+        vazgecButonu.setVisible(false);
+        vazgecButonu.setManaged(false);
+    }
+
+
+    // hatali giriste kullaniciya uyari penceresi gosterir
+    private void uyariGoster(String mesaj) {
+        Alert uyari = new Alert(Alert.AlertType.WARNING);
+        uyari.setTitle("Hatalı giriş");
+        uyari.setHeaderText(null);
+        uyari.setContentText(mesaj);
+        uyari.showAndWait();
     }
 
     // ileri al butonuna basinca calisir
@@ -304,7 +376,12 @@ public class ArayuzController {
 
         if(siradaki!=null) {
             // son yapilan ekleme ise geri alinca silinir, silme ise geri gelir
-            String ne = yonetici.siradakiGeriAlmaTuru().equals("EKLEME") ? "Eklenen silinecek: #" : "Silinen geri gelecek: #";
+            String kayitTuru = yonetici.siradakiGeriAlmaTuru();
+            String ne;
+            if(kayitTuru.equals("EKLEME")) ne = "Eklenen silinecek: #";
+            else if(kayitTuru.equals("SILME")) ne = "Silinen geri gelecek: #";
+            else ne = "Eski haline dönecek: #";
+
             geriAlButonu.setTooltip(new Tooltip(ne + siradaki.idGetir() + " " + siradaki.aciklamaGetir()));
         }
         else geriAlButonu.setTooltip(null);
@@ -318,7 +395,12 @@ public class ArayuzController {
         else ileriAlButonu.setText("İleri Al");
 
         if(ileriSiradaki != null) {
-            String ne = yonetici.siradakiIleriAlmaTuru().equals("EKLEME") ? "Tekrar eklenecek: #" : "Tekrar silinecek: #";
+            String kayitTuru = yonetici.siradakiIleriAlmaTuru();
+            String ne;
+            if(kayitTuru.equals("EKLEME")) ne = "Tekrar eklenecek: #";
+            else if(kayitTuru.equals("SILME")) ne = "Tekrar silinecek: #";
+            else ne = "Tekrar güncellenecek: #";
+
             ileriAlButonu.setTooltip(new Tooltip(ne + ileriSiradaki.idGetir() + " " + ileriSiradaki.aciklamaGetir()));
         }else ileriAlButonu.setTooltip(null);
         ileriAlButonu.setDisable(ileriAlinabilecek == 0);
@@ -427,7 +509,22 @@ public class ArayuzController {
         sil.setOnMouseExited(olay -> cop.setStroke(Color.web("#A3AED0")));
         sil.setOnAction(olay -> islemSilTiklandi(islem));
 
-        HBox satir = new HBox(10, noKutusu, tarih, tur, kategori, aciklama, tutar, sil);
+        // cop kutusunun yanindaki kalem: ustune gelince mor olur, basinca islemin bilgilerini duzenlemek icin forma dolar
+        SVGPath kalem=new SVGPath();
+        kalem.setContent("M4 20h4L19 9l-4-4L4 16v4z M13 7l4 4");
+        kalem.setFill(Color.TRANSPARENT);
+        kalem.setStroke(Color.web("#A3AED0"));
+        kalem.setStrokeWidth(1.8);
+        Button duzenle = new Button();
+        duzenle.setGraphic(kalem);
+        duzenle.setMinWidth(30);
+        duzenle.setPrefWidth(30);
+        duzenle.setStyle("-fx-background-color: transparent; -fx-padding: 4; -fx-cursor: hand;");
+        duzenle.setOnMouseEntered(olay -> kalem.setStroke(Color.web("#4318FF")));
+        duzenle.setOnMouseExited(olay -> kalem.setStroke(Color.web("#A3AED0")));
+        duzenle.setOnAction(olay -> duzenleTiklandi(islem));
+
+        HBox satir = new HBox(10, noKutusu, tarih, tur, kategori, aciklama, tutar, duzenle, sil);
         satir.setAlignment(Pos.CENTER_LEFT);
         satir.setStyle("-fx-padding: 12; -fx-background-color: white; -fx-border-color: transparent transparent #F1F3F7 transparent;");
         return satir;
