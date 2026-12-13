@@ -117,12 +117,18 @@ public class ButceController {
 		}
 	}
 
-	// sadece butcesini asan kategoriler filtresini acar kapatir
+	
+	// secili filtre durumunu ekranda net belli edeyim
 	@FXML
 	public void sadeceAsanlariDegistir() {
 		sadeceAsanlar = !sadeceAsanlar;
+		if (durumMesajiEtiketi != null) {
+			durumMesajiEtiketi.setStyle("-fx-text-fill: #4318FF;");
+			durumMesajiEtiketi.setText(sadeceAsanlar ? "Filtre: Bütçesini aşanlar" : "Filtre: Tüm kategoriler");
+		}
 		kartlariYenile();
 	}
+	
 
 	// kategorileri toplam harcamaya gore coktan aza siralar
 	@FXML
