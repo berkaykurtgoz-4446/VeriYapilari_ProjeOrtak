@@ -18,7 +18,7 @@ public class AylikGrafik extends Pane {
     private static final String[] AYLAR = {"Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"};
     private static final String[] AY_ADLARI = {"Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"};
     // cizim alaninin kenar bosluklari (solda tutar yazilari, altta ay isimleri icin yer)
-    private static final double SOL = 80, SAG = 20, UST = 40, ALT = 30;
+    private static final double SOL = 90, SAG = 20, UST = 44, ALT = 36;
 
     private Canvas tuval = new Canvas();
     private double[] degerler = new double[12];
@@ -102,7 +102,7 @@ public class AylikGrafik extends Pane {
         Locale tr = Locale.forLanguageTag("tr-TR");
 
         // 1- yatay kesikli cizgiler ve soldaki tutarlar
-        g.setFont(Font.font(11));
+        g.setFont(Font.font("System", FontWeight.BOLD, 13));
         g.setTextAlign(TextAlignment.RIGHT);
         g.setTextBaseline(VPos.CENTER);
         g.setLineWidth(1);
@@ -112,7 +112,7 @@ public class AylikGrafik extends Pane {
             double y = yKonum(deger, ust);
             g.setStroke(Color.web("#EEF0F5"));
             g.strokeLine(SOL, y, w - SAG, y);
-            g.setFill(Color.web("#A3AED0"));
+            g.setFill(Color.web("#8F9BBA"));
             g.fillText(String.format(tr, "%,.0f ₺", deger), SOL-10, y);
         }
 
@@ -130,9 +130,9 @@ public class AylikGrafik extends Pane {
         g.setTextBaseline(VPos.TOP);
         for(int i=0; i<12; i++) {
             boolean secili = i == secilenAy;
-            g.setFont(Font.font("System", secili ? FontWeight.BOLD : FontWeight.NORMAL, 11));
-            g.setFill(secili ? Color.web("#1B2559") : Color.web("#A3AED0"));
-            g.fillText(AYLAR[i], xKonum(i), altY+10);
+            g.setFont(Font.font("System", secili ? FontWeight.BOLD : FontWeight.NORMAL, 13));
+            g.setFill(secili ? Color.web("#1B2559") : Color.web("#8F9BBA"));
+            g.fillText(AYLAR[i], xKonum(i), altY+12);
         }
 
         // 4- egrinin alti: yukarida koyu, asagi indikce solan renk
@@ -196,7 +196,7 @@ public class AylikGrafik extends Pane {
         g.strokeOval(x-6, y-6, 12, 12);
 
         // kutunun yeri: noktanin ustunde, grafikten tasmayacak sekilde
-        double kutuG = 180, kutuY = 52;
+        double kutuG = 200, kutuY = 60;
         double kx = Math.max(SOL, Math.min(x-kutuG / 2, tuval.getWidth() - SAG - kutuG));
         double ky = y - kutuY - 15;
         if(ky < 0) ky = y + 15;
@@ -207,13 +207,13 @@ public class AylikGrafik extends Pane {
 
         g.setTextAlign(TextAlignment.LEFT);
         g.setTextBaseline(VPos.TOP);
-        g.setFont(Font.font(11));
+        g.setFont(Font.font(12));
         g.setFill(Color.web("#A3AED0"));
         g.fillText(AY_ADLARI[secilenAy], kx+12, ky+8);
         g.setFill(renk);
-        g.fillOval(kx+12, ky+31, 7, 7);
-        g.setFont(Font.font("System", FontWeight.BOLD, 13));
+        g.fillOval(kx+12, ky+36, 8, 8);
+        g.setFont(Font.font("System", FontWeight.BOLD, 14));
         g.setFill(Color.web("#1B2559"));
-        g.fillText(seriAdi + "  " + String.format(tr, "%,.2f ₺", degerler[secilenAy]), kx + 25, ky + 26);
+        g.fillText(seriAdi + "  " + String.format(tr, "%,.2f ₺", degerler[secilenAy]), kx + 25, ky + 30);
     }
 }

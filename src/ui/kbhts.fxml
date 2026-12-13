@@ -259,7 +259,7 @@
                            <children>
                               <BorderPane>
                                  <left>
-                                    <Label style="-fx-text-fill: black;" text="Harcama grafiği" BorderPane.alignment="CENTER" />
+                                    <Label style="-fx-text-fill: black; -fx-font-size: 16px; -fx-font-weight: bold;" text="Aylık grafik" BorderPane.alignment="CENTER" />
                                  </left>
                                  <right>
                                     <ComboBox fx:id="grafikTuru" prefWidth="150.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #E5E7EB; -fx-border-radius: 6;" BorderPane.alignment="CENTER" />
@@ -275,7 +275,7 @@
                            <children>
                               <BorderPane>
                                  <left>
-                                    <Label style="-fx-text-fill: black;" text="Kategoriler" BorderPane.alignment="CENTER" />
+                                    <Label style="-fx-text-fill: black; -fx-font-size: 16px; -fx-font-weight: bold;" text="Kategoriler" BorderPane.alignment="CENTER" />
                                  </left>
                                  <right>
                                     <Label style="-fx-text-fill: #A3AED0;" text="Bu ayın giderleri" BorderPane.alignment="CENTER" />
