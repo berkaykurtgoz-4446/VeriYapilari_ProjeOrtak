@@ -28,7 +28,7 @@ public class ButceController {
     @FXML private VBox butceKartlariKutusu;
 
     private ButceYoneticisi butceYoneticisi;
-    private final String[] varsayilanKategoriler = new String[] { "Yemek", "Alışveriş", "Seyahat", "Sağlık" };
+    private final String[] varsayilanKategoriler = Kategoriler.GIDER; // islemlerdeki kategorilerle ayni liste
 
     // acilista hazir kategorileri kutuya ekler.
     @FXML
