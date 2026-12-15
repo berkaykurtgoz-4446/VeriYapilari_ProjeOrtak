@@ -30,7 +30,7 @@ public class ButceController {
 	            OturumYonetimi.girisYap(hesaplar[0]);
 	        }
 	    }
-	    return OturumYonetimi.getDosyaYolu("butce_limitleri.txt");
+		return OturumYonetimi.getDosyaYolu("butce_limitleri.btc");
 	}
 
 	@FXML private ComboBox<String> kategoriKutusu;
@@ -133,7 +133,7 @@ public class ButceController {
 	public void sadeceAsanlariDegistir() {
 		sadeceAsanlar = !sadeceAsanlar;
 		if (durumMesajiEtiketi != null) {
-			durumMesajiEtiketi.setStyle("-fx-text-fill: #4318FF;");
+			durumMesajiEtiketi.setStyle("-fx-text-fill: #4B2A7A;");
 			durumMesajiEtiketi.setText(sadeceAsanlar ? "Filtre: Bütçesini aşanlar" : "Filtre: Tüm kategoriler");
 		}
 		kartlariYenile();
@@ -197,7 +197,7 @@ public class ButceController {
 
 		if (gorunen == 0) {
 			Label bos = new Label(sadeceAsanlar ? "Bütçesini aşan kategori yok." : "Gösterilecek kategori yok.");
-			bos.setStyle("-fx-text-fill: #A3AED0;");
+			bos.setStyle("-fx-text-fill: #8A7F98;");
 			butceKartlariKutusu.getChildren().add(bos);
 		}
 
@@ -205,9 +205,7 @@ public class ButceController {
 		toplamLimitEtiketi.setText(String.format(tr, "%,.2f ₺", toplamLimit));
 		toplamHarcananEtiketi.setText(String.format(tr, "%,.2f ₺", toplamHarcanan));
 		kalanButceEtiketi.setText(String.format(tr, "%,.2f ₺", kalan));
-		kalanButceEtiketi.setStyle(kalan < 0
-				? "-fx-text-fill: #D92D20; -fx-font-size: 22px; -fx-font-weight: bold;"
-				: "-fx-text-fill: #067647; -fx-font-size: 22px; -fx-font-weight: bold;");
+		kalanButceEtiketi.setStyle(kalan < 0 ? "-fx-text-fill: #D92D20;" : "-fx-text-fill: #1C7048;"); // boyut tema.css'teki ozet-tutar'dan gelir
 	}
 
 	// silinenler disindaki kategorilerle combobox'i guncel tutuyorum
@@ -234,13 +232,13 @@ public class ButceController {
 	// kategori karti + sil butonu + yesil/turuncu/kirmizi ilerleme cubugu
 	private VBox kategoriKartiOlustur(ButceYoneticisi.KategoriDurum durum, Locale tr) {
 		VBox kart = new VBox(8.0);
-		kart.setStyle("-fx-background-color: #F4F7FE; -fx-background-radius: 14; -fx-padding: 14 18 14 18;");
+		kart.getStyleClass().add("ic-satir"); // krem cerceveli beyaz satir (tema.css)
 
 		HBox ust = new HBox(10.0);
 		ust.setAlignment(Pos.CENTER_LEFT);
 
 		Label ad = new Label(durum.kategori);
-		ad.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold; -fx-font-size: 14px;");
+		ad.setStyle("-fx-text-fill: #1E1B2E; -fx-font-weight: bold; -fx-font-size: 14px;");
 
 		Region bosluk = new Region();
 		HBox.setHgrow(bosluk, Priority.ALWAYS);
@@ -250,10 +248,11 @@ public class ButceController {
 				: String.format(tr, "%,.2f ₺ / Limit yok", durum.harcanan);
 
 		Label tutarlar = new Label(tutarMetni);
-		tutarlar.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold;");
+		tutarlar.setStyle("-fx-text-fill: #1E1B2E; -fx-font-weight: bold;");
 
 		Button silButonu = new Button("Sil");
-		silButonu.setStyle("-fx-background-color: #FEE4E2; -fx-text-fill: #D92D20; -fx-font-weight: bold; -fx-background-radius: 8;");
+		silButonu.getStyleClass().add("tehlike-buton");
+		silButonu.setStyle("-fx-padding: 4 14 4 14;");
 		silButonu.setOnAction(e -> kategoriSilTiklandi(durum.kategori));
 
 		ust.getChildren().addAll(Kategoriler.ikonKutusu(durum.kategori, 24), ad, bosluk, tutarlar, silButonu);
@@ -261,15 +260,16 @@ public class ButceController {
 		ProgressBar cubuk = new ProgressBar();
 		cubuk.setMaxWidth(Double.MAX_VALUE);
 		cubuk.setPrefHeight(10.0);
+		cubuk.getStyleClass().add("ilerleme-cubugu"); // genel bakistaki cubukla ayni gorunum
 
 		if (durum.limit > 0) {
 			double oran = durum.dolulukYuzdesi / 100.0;
 			cubuk.setProgress(Math.min(1.0, oran));
-			String renk = oran > 1.0 ? "#D92D20" : (oran >= 0.8 ? "#F79009" : "#067647");
-			cubuk.setStyle("-fx-accent: " + renk + ";");
+			String renk = oran > 1.0 ? "#D92D20" : (oran >= 0.8 ? "#F79009" : "#2E9E71");
+			cubuk.setStyle("-cubuk-rengi: " + renk + ";");
 		} else {
 			cubuk.setProgress(0.0);
-			cubuk.setStyle("-fx-accent: #A3AED0;");
+			cubuk.setStyle("-cubuk-rengi: #D8CCBB;");
 		}
 
 		kart.getChildren().addAll(ust, cubuk);
@@ -284,7 +284,8 @@ public class ButceController {
 		boolean silindi = butceYoneticisi.kategoriSil(kategori, islemGecmisi);
 		if (!silindi) {
 			Alert uyari = new Alert(Alert.AlertType.WARNING, kategori + " kategorisine ait işlem bulunduğu için silinemez.");
-			uyari.setHeaderText("Kategori Silinemedi");
+			uyari.setHeaderText("Kategori silinemedi");
+			PencereStili.susle(uyari, butceKartlariKutusu, "!", "pencere-ikon-uyari");
 			uyari.showAndWait();
 			return;
 		}

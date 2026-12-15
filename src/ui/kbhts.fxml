@@ -21,7 +21,7 @@
 
 <BorderPane prefHeight="900.0" prefWidth="1440.0" styleClass="ana-zemin" stylesheets="@tema.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.ArayuzController">
    <left>
-      <VBox prefHeight="200.0" prefWidth="200.0" spacing="10.0" styleClass="sidebar-mor" BorderPane.alignment="CENTER">
+      <VBox prefHeight="200.0" prefWidth="235.0" spacing="10.0" styleClass="sidebar-mor" BorderPane.alignment="CENTER">
          <children>
             <Label graphicTextGap="10.0" onMouseClicked="#genelBakisSekmesineGec" style="-fx-cursor: hand;" text="Ortaklar">
                <graphic>
@@ -38,11 +38,11 @@
             <HBox prefHeight="30.0" prefWidth="200.0" />
             <Button fx:id="genelBakisMenu" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#genelBakisSekmesineGec" prefHeight="40.0" prefWidth="210.0" styleClass="menu-butonu" text="Genel Bakış">
                <graphic>
-                  <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@images/menu/goz.png" />
-                     </image>
-                  </ImageView>
+                  <StackPane maxHeight="24.0" maxWidth="24.0" minHeight="24.0" minWidth="24.0">
+                     <children>
+                        <SVGPath content="M4 4h6v6H4z M14 4h6v6h-6z M14 14h6v6h-6z M4 14h6v6H4z" styleClass="menu-ikon" />
+                     </children>
+                  </StackPane>
                </graphic>
                <font>
                   <Font size="16.0" />
@@ -50,11 +50,11 @@
             </Button>
             <Button fx:id="butceMenu" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#butceSekmesineGec" prefHeight="40.0" prefWidth="210.0" styleClass="menu-butonu" text="Bütçe">
                <graphic>
-                  <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@images/menu/cuzdan.png" />
-                     </image>
-                  </ImageView>
+                  <StackPane maxHeight="24.0" maxWidth="24.0" minHeight="24.0" minWidth="24.0">
+                     <children>
+                        <SVGPath content="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z M4 7l11-3v3 M15 13.5h2" styleClass="menu-ikon" />
+                     </children>
+                  </StackPane>
                </graphic>
                <font>
                   <Font size="16.0" />
@@ -62,11 +62,11 @@
             </Button>
             <Button fx:id="raporlarMenu" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#raporlarSekmesineGec" prefHeight="40.0" prefWidth="210.0" styleClass="menu-butonu" text="Raporlar">
                <graphic>
-                  <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@images/menu/ampul.png" />
-                     </image>
-                  </ImageView>
+                  <StackPane maxHeight="24.0" maxWidth="24.0" minHeight="24.0" minWidth="24.0">
+                     <children>
+                        <SVGPath content="M4 20h16 M7 20v-6 M12 20V6 M17 20v-10" styleClass="menu-ikon" />
+                     </children>
+                  </StackPane>
                </graphic>
                <font>
                   <Font size="16.0" />
@@ -74,11 +74,11 @@
             </Button>
             <Button fx:id="islemlerMenu" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#islemlerSekmesineGec" prefHeight="40.0" prefWidth="210.0" styleClass="menu-butonu" text="İşlemler">
                <graphic>
-                  <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@images/menu/oklar.png" />
-                     </image>
-                  </ImageView>
+                  <StackPane maxHeight="24.0" maxWidth="24.0" minHeight="24.0" minWidth="24.0">
+                     <children>
+                        <SVGPath content="M5 8h13 M15 5l3 3-3 3 M19 16H6 M9 13l-3 3 3 3" styleClass="menu-ikon" />
+                     </children>
+                  </StackPane>
                </graphic>
                <font>
                   <Font size="16.0" />
@@ -267,7 +267,7 @@
                                           <ComboBox fx:id="grafikTuru" prefWidth="150.0" styleClass="secim-kutusu" BorderPane.alignment="CENTER" />
                                        </right>
                                     </BorderPane>
-                                    <AylikGrafik fx:id="harcamaGrafigi" />
+                                    <AylikGrafik fx:id="harcamaGrafigi" minHeight="300.0" />
                                  </children>
                               </VBox>
                               <VBox prefWidth="280.0" spacing="16.0" styleClass="kart, kart-krem">
@@ -335,7 +335,7 @@
                         </VBox>
                      </children>
                   </VBox>
-                  <VBox fx:id="islemlerSayfasi" managed="false" spacing="15.0" styleClass="kart" visible="false">
+                  <VBox fx:id="islemlerSayfasi" managed="false" spacing="16.0" styleClass="kart, kart-krem" visible="false">
                      <padding>
                         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                      </padding>
@@ -359,16 +359,16 @@
                               <ComboBox fx:id="kategoriKutusu" prefHeight="40.0" prefWidth="170.0" promptText="Kategori" style="-fx-background-color: #F4F7FE; -fx-background-radius: 10;" />
                               <DatePicker fx:id="tarihSecici" prefHeight="40.0" prefWidth="150.0" promptText="Tarih" style="-fx-background-color: #F4F7FE; -fx-background-radius: 10;" />
                               <TextField fx:id="aciklamaAlani" prefHeight="40.0" prefWidth="260.0" promptText="Açıklama" style="-fx-background-color: white; -fx-border-color: #C8CCD4; -fx-border-radius: 3; -fx-background-radius: 3;" />
-                              <Button fx:id="ekleButonu" minWidth="-Infinity" mnemonicParsing="false" onAction="#ekleTiklandi" prefHeight="40.0" style="-fx-background-color: #4318FF; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-weight: bold;" text="Ekle" />
-                              <Button fx:id="vazgecButonu" managed="false" minWidth="-Infinity" mnemonicParsing="false" onAction="#vazgecTiklandi" prefHeight="40.0" style="-fx-background-color: white; -fx-text-fill: #D92D20; -fx-border-color: #EFE6DA; -fx-border-radius: 10; -fx-background-radius: 10;" text="Vazgeç" visible="false" />
-                              <Button fx:id="geriAlButonu" minWidth="-Infinity" mnemonicParsing="false" onAction="#geriAlTiklandi" prefHeight="40.0" style="-fx-background-color: white; -fx-border-color: #EFE6DA; -fx-border-radius: 10; -fx-background-radius: 10;" text="Geri Al" />
-                              <Button fx:id="ileriAlButonu" minWidth="-Infinity" mnemonicParsing="false" onAction="#ileriAlTiklandi" prefHeight="40.0" style="-fx-background-color: white; -fx-border-color: #EFE6DA; -fx-border-radius: 10; -fx-background-radius: 10;" text="İleri Al" />
+                              <Button fx:id="ekleButonu" minWidth="-Infinity" mnemonicParsing="false" onAction="#ekleTiklandi" prefHeight="40.0" styleClass="mor-buton" text="Ekle" />
+                              <Button fx:id="vazgecButonu" managed="false" minWidth="-Infinity" mnemonicParsing="false" onAction="#vazgecTiklandi" prefHeight="40.0" styleClass="tehlike-buton" text="Vazgeç" visible="false" />
+                              <Button fx:id="geriAlButonu" minWidth="-Infinity" mnemonicParsing="false" onAction="#geriAlTiklandi" prefHeight="40.0" styleClass="cerceve-buton" text="Geri Al" />
+                              <Button fx:id="ileriAlButonu" minWidth="-Infinity" mnemonicParsing="false" onAction="#ileriAlTiklandi" prefHeight="40.0" styleClass="cerceve-buton" text="İleri Al" />
                               <ComboBox fx:id="siralamaKutusu" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #F4F7FE; -fx-background-radius: 10;" />
                            </children>
                         </HBox>
-                        <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #F4F7FE; -fx-background-radius: 12; -fx-padding: 10 12 10 12;">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="serit">
                            <children>
-                              <Label style="-fx-text-fill: #8A7F98; -fx-font-weight: bold;" text="Filtrele" />
+                              <Label styleClass="kart-etiket" text="FİLTRELE" />
                               <TextField fx:id="aciklamaFiltresi" prefHeight="36.0" prefWidth="150.0" promptText="Açıklamada ara" />
                               <ComboBox fx:id="turFiltresi" prefHeight="36.0" prefWidth="120.0" />
                               <ComboBox fx:id="kategoriFiltresi" prefHeight="36.0" prefWidth="160.0" />
@@ -379,33 +379,33 @@
                               <Label style="-fx-text-fill: #8A7F98;" text="-" />
                               <TextField fx:id="enCokFiltresi" prefHeight="36.0" prefWidth="80.0" promptText="En çok ₺" />
                               <Region HBox.hgrow="ALWAYS" />
-                              <Button mnemonicParsing="false" onAction="#filtreleriTemizle" prefHeight="36.0" style="-fx-background-color: white; -fx-text-fill: #4318FF; -fx-border-color: #EFE6DA; -fx-border-radius: 8; -fx-background-radius: 8;" text="Temizle" />
+                              <Button mnemonicParsing="false" onAction="#filtreleriTemizle" prefHeight="36.0" styleClass="cerceve-buton" text="Temizle" />
                            </children>
                         </HBox>
                         <HBox spacing="15.0">
                            <children>
-                              <VBox prefWidth="200.0" spacing="6.0" style="-fx-background-color: #F4F7FE; -fx-background-radius: 14; -fx-padding: 16;" HBox.hgrow="ALWAYS">
+                              <VBox prefWidth="200.0" spacing="6.0" styleClass="ic-satir" style="-fx-padding: 16;" HBox.hgrow="ALWAYS">
                                  <children>
-                                    <Label style="-fx-text-fill: #8A7F98;" text="Listelenen işlem" />
-                                    <Label fx:id="ozetIslemSayisi" style="-fx-text-fill: #1E1B2E; -fx-font-size: 22px; -fx-font-weight: bold;" text="0" />
+                                    <Label styleClass="kart-etiket" text="LİSTELENEN İŞLEM" />
+                                    <Label fx:id="ozetIslemSayisi" styleClass="ozet-tutar" text="0" />
                                  </children>
                               </VBox>
-                              <VBox prefWidth="200.0" spacing="6.0" style="-fx-background-color: #F4F7FE; -fx-background-radius: 14; -fx-padding: 16;" HBox.hgrow="ALWAYS">
+                              <VBox prefWidth="200.0" spacing="6.0" styleClass="ic-satir" style="-fx-padding: 16;" HBox.hgrow="ALWAYS">
                                  <children>
-                                    <Label style="-fx-text-fill: #8A7F98;" text="Toplam gelir" />
-                                    <Label fx:id="ozetToplamGelir" style="-fx-text-fill: #067647; -fx-font-size: 22px; -fx-font-weight: bold;" text="0,00 ₺" />
+                                    <Label styleClass="kart-etiket" text="TOPLAM GELİR" />
+                                    <Label fx:id="ozetToplamGelir" styleClass="ozet-tutar, yazi-yesil" text="0,00 ₺" />
                                  </children>
                               </VBox>
-                              <VBox prefWidth="200.0" spacing="6.0" style="-fx-background-color: #F4F7FE; -fx-background-radius: 14; -fx-padding: 16" HBox.hgrow="ALWAYS">
+                              <VBox prefWidth="200.0" spacing="6.0" styleClass="ic-satir" style="-fx-padding: 16;" HBox.hgrow="ALWAYS">
                                  <children>
-                                    <Label style="-fx-text-fill: #8A7F98;" text="Toplam gider" />
-                                    <Label fx:id="ozetToplamGider" style="-fx-text-fill: #D92D20; -fx-font-size: 22px; -fx-font-weight: bold;" text="0,00 ₺" />
+                                    <Label styleClass="kart-etiket" text="TOPLAM GİDER" />
+                                    <Label fx:id="ozetToplamGider" styleClass="ozet-tutar, yazi-kirmizi" text="0,00 ₺" />
                                  </children>
                               </VBox>
-                              <VBox prefWidth="200.0" spacing="6.0" style="-fx-background-color: #F4F7FE; -fx-background-radius: 14; -fx-padding: 16;" HBox.hgrow="ALWAYS">
+                              <VBox prefWidth="200.0" spacing="6.0" styleClass="ic-satir" style="-fx-padding: 16;" HBox.hgrow="ALWAYS">
                                  <children>
-                                    <Label style="-fx-text-fill: #8A7F98;" text="Net (gelir − gider)" />
-                                    <Label fx:id="ozetNet" style="-fx-text-fill: #1E1B2E; -fx-font-size: 22px; -fx-font-weight: bold;" text="0,00 ₺" />
+                                    <Label styleClass="kart-etiket" text="NET (GELİR − GİDER)" />
+                                    <Label fx:id="ozetNet" styleClass="ozet-tutar" text="0,00 ₺" />
                                  </children>
                               </VBox>
                            </children>

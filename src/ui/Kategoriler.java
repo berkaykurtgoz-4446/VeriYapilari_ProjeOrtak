@@ -25,6 +25,26 @@ public class Kategoriler {
             {"Diğer", "diger", "#667085", "#EDEEF0"}
     };
 
+
+    // her kategorinin resmi sadece bir kere diskten okunur, sonraki satirlar ayni resmi kullanir (liste her yenilendiginde 200+ resim okunmasin)
+    private static final Image[] RESIMLER = new Image[BILGILER.length];
+
+    // kategorinin BILGILER dizisindeki sirasini bulur, listede yoksa "Diğer"in sirasini dondurur
+    private static int siraBul(String kategori) {
+        for(int i = 0; i < BILGILER.length; i++) {
+            if(BILGILER[i][0].equals(kategori)) return i;
+        }
+        return BILGILER.length - 1;
+    }
+
+    // resmi ilk istendiginde 64x64 olarak okur ve diziye koyar, sonraki isteklerde diziden verir
+    private static Image resimGetir(int sira) {
+        if(RESIMLER[sira] == null) {
+            RESIMLER[sira] = new Image(Kategoriler.class.getResource("images/kategori/" + BILGILER[sira][1] + ".png").toExternalForm(), 64, 64, true, true);
+        }
+        return RESIMLER[sira];
+    }
+
     // kategorinin bilgi satirini bulur, listede olmayan bir kategori gelirse "Diğer" satirini dondurur
     private static String[] bilgiBul(String kategori) {
         for(String[] satir : BILGILER) {
@@ -40,8 +60,9 @@ public class Kategoriler {
 
     // acik renkli yuvarlak koseli kutunun ortasina kategori ikonunu koyar
     public static StackPane ikonKutusu(String kategori, double boyut) {
-        String[] bilgi = bilgiBul(kategori);
-        Image resim = new Image(Kategoriler.class.getResource("images/kategori/" + bilgi[1] + ".png").toExternalForm());
+        int sira = siraBul(kategori);
+        String[] bilgi = BILGILER[sira];
+        Image resim = resimGetir(sira); // diskten degil, bir kere okunmus resimden
         ImageView ikon = new ImageView(resim);
         ikon.setFitWidth(boyut * 0.7);
         ikon.setFitHeight(boyut * 0.7);
