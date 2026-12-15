@@ -110,9 +110,9 @@ public class AylikGrafik extends Pane {
         for(int i=0; i<=5; i++) {
             double deger = ust * i / 5;
             double y = yKonum(deger, ust);
-            g.setStroke(Color.web("#EEF0F5"));
+            g.setStroke(Color.web("#F1E9DE"));
             g.strokeLine(SOL, y, w - SAG, y);
-            g.setFill(Color.web("#8F9BBA"));
+            g.setFill(Color.web("#8A7F98"));
             g.fillText(String.format(tr, "%,.0f ₺", deger), SOL-10, y);
         }
 
@@ -131,7 +131,7 @@ public class AylikGrafik extends Pane {
         for(int i=0; i<12; i++) {
             boolean secili = i == secilenAy;
             g.setFont(Font.font("System", secili ? FontWeight.BOLD : FontWeight.NORMAL, 13));
-            g.setFill(secili ? Color.web("#1B2559") : Color.web("#8F9BBA"));
+            g.setFill(secili ? Color.web("#1E1B2E") : Color.web("#8A7F98"));
             g.fillText(AYLAR[i], xKonum(i), altY+12);
         }
 
@@ -159,7 +159,7 @@ public class AylikGrafik extends Pane {
         g.setFont(Font.font(12));
         g.setTextAlign(TextAlignment.LEFT);
         g.setTextBaseline(VPos.CENTER);
-        g.setFill(Color.web("#1B2559"));
+        g.setFill(Color.web("#1E1B2E"));
         g.fillText(seriAdi, SOL+16, 13);
 
         // 7- fare bir ayin ustundeyse nokta ve bilgi kutusu
@@ -200,7 +200,7 @@ public class AylikGrafik extends Pane {
         double kx = Math.max(SOL, Math.min(x-kutuG / 2, tuval.getWidth() - SAG - kutuG));
         double ky = y - kutuY - 15;
         if(ky < 0) ky = y + 15;
-        g.setFill(Color.web("#1B2559", 0.08)); // hafif golge
+        g.setFill(Color.web("#1E1B2E", 0.08)); // hafif golge
         g.fillRoundRect(kx+1, ky+3, kutuG, kutuY, 12, 12);
         g.setFill(Color.WHITE);
         g.fillRoundRect(kx, ky, kutuG, kutuY, 12, 12);
@@ -208,12 +208,12 @@ public class AylikGrafik extends Pane {
         g.setTextAlign(TextAlignment.LEFT);
         g.setTextBaseline(VPos.TOP);
         g.setFont(Font.font(12));
-        g.setFill(Color.web("#A3AED0"));
+        g.setFill(Color.web("#8A7F98"));
         g.fillText(AY_ADLARI[secilenAy], kx+12, ky+8);
         g.setFill(renk);
         g.fillOval(kx+12, ky+36, 8, 8);
         g.setFont(Font.font("System", FontWeight.BOLD, 14));
-        g.setFill(Color.web("#1B2559"));
+        g.setFill(Color.web("#1E1B2E"));
         g.fillText(seriAdi + "  " + String.format(tr, "%,.2f ₺", degerler[secilenAy]), kx + 25, ky + 30);
     }
 }
