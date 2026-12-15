@@ -14,6 +14,7 @@ import javafx.scene.control.ListCell;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.Tooltip;
 import javafx.geometry.Pos;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -83,7 +84,12 @@ public class ArayuzController {
     @FXML private Button islemlerMenu;
     @FXML private Button butceMenu;
     @FXML private Button raporlarMenu;
-    @FXML private Button ayarlarMenu;
+    @FXML private Label hosGeldinEtiketi;
+    @FXML private VBox baslikKutusu; // ust satirdaki "Genel Bakis" basligi, sadece genel bakista gorunur
+    @FXML private HBox profilHapi; // sag ustteki profil kutusu, menu bunun altinda acilir
+    @FXML private Label profilBasHarf;
+    @FXML private Label profilAdi;
+    @FXML private Region zilNoktasi; // zilin ustundeki kirmizi nokta
     @FXML private VBox butceSayfasi;   // fx:include ile gelen sayfalarin kok kutusu
     @FXML private VBox raporlarSayfasi;
     @FXML private VBox ayarlarSayfasi;
@@ -130,6 +136,20 @@ public class ArayuzController {
     public void initialize() throws IOException {
     	yonetici = new IslemGecmisiYoneticisi(OturumYonetimi.getDosyaYolu("islemler.btc"));
     	kumbaraYonetici = new KumbaraYoneticisi(OturumYonetimi.getDosyaYolu("kumbaralar.btc"));
+
+
+        // sag ustteki profil kutusu ve hos geldin yazisi aktif hesaba gore doldurulur
+        String ad = OturumYonetimi.getAktifKullanici();
+        if(ad == null) ad = "Misafir";
+        String[] parcalar = ad.split("[_ ]+"); // "Ortak_Hesap" -> "Ortak", "Hesap"
+        String basHarf = "";
+        for(int i=0; i<parcalar.length && basHarf.length()<2; i++) {
+            if(!parcalar[i].isEmpty()) basHarf += parcalar[i].charAt(0);
+        }
+        Locale trDil = Locale.forLanguageTag("tr-TR");
+        profilBasHarf.setText(basHarf.toUpperCase(trDil));
+        profilAdi.setText(ad);
+        hosGeldinEtiketi.setText("Hoş geldin, " + ad + " • " + LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM yyyy, EEEE", trDil)));
         
     	if (ayarlarSayfasiController != null) {
     	    ayarlarSayfasiController.hesapDegistirKancasiBagla(() -> {
@@ -172,11 +192,12 @@ public class ArayuzController {
         bildirimPaneli.kuyruguBagla(bildirimler);
         bildirimPenceresi.getContent().add(bildirimPaneli);
         bildirimPenceresi.setAutoHide(true); // disariya tiklaninca kapanir
+        bildirimPenceresi.setOnHidden(olay -> zilNoktasiniGuncelle()); // panel kapaninca: okundu denmisse nokta kaybolur
 
         // aciklama kutusuna her harf yazildiginda oneriler yenilenir
         aciklamaAlani.textProperty().addListener((ozellik, eskiMetin, yeniMetin) -> onerileriGoster(yeniMetin));
         // oneri listesi: beyaz zemin, secili satir acik mor
-        oneriMenusu.setStyle("-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #E5E7EB; -fx-border-radius: 8; -fx-accent: #EEF2FF; -fx-selection-bar: #EEF2FF; -fx-selection-bar-text: #4318FF;");
+        oneriMenusu.setStyle("-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #EFE6DA; -fx-border-radius: 8; -fx-accent: #EEF2FF; -fx-selection-bar: #EEF2FF; -fx-selection-bar-text: #4318FF;");
 
         turKutusu.getItems().addAll("GELIR", "GIDER");
         turKutusu.setValue("GIDER");
@@ -251,6 +272,12 @@ public class ArayuzController {
 
         kumbaralariGoster();
         listeyiGuncelle();
+
+        // sol menudeki ikonlar koyu renkli oldugu icin mor zeminde siliniyordu: rengi alinip acik griye cevrilir
+        ColorAdjust acikIkon = new ColorAdjust(0, -1, 0.7, 0); // ton, doygunluk (-1 = renksiz), parlaklik, kontrast
+        Button[] menuButonlari = {genelBakisMenu, butceMenu, raporlarMenu, islemlerMenu};
+        for(Button m : menuButonlari) m.getGraphic().setEffect(acikIkon);
+
         genelBakisSekmesineGec(); // acilista genel bakis secili gorunsun
     }
 
@@ -475,6 +502,7 @@ public class ArayuzController {
         kategoriKartiniGuncelle(gecmis);
         grafigiGuncelle();
         butceyiYenile(gecmis); // islem eklenince, silinince, guncellenince veya geri alininca butce de guncellenir
+        zilNoktasiniGuncelle(); // butce uyarisi kuyruga dustuyse zilde kirmizi nokta cikar
     }
 
     // odaklanan kutuya tiklaninca boyanan kutuya oda k stilini verir, kutudan cikinca normal stile dondurur
@@ -489,7 +517,7 @@ public class ArayuzController {
     // liste bos oldugunda veya arama sonucu yoksa gosterilen gri bilgi yazisini olusturur
     private Label bilgiYazisi(String metin) {
         Label yazi=new Label(metin);
-        yazi.setStyle("-fx-text-fill: #A3AED0; -fx-padding: 16 12 16 12;");
+        yazi.setStyle("-fx-text-fill: #8A7F98; -fx-padding: 16 12 16 12;");
         return yazi;
     }
 
@@ -498,7 +526,7 @@ public class ArayuzController {
     private HBox satirOlustur(Islem islem, boolean butonlu) {
         boolean gelir = islem.turGetir().equals("GELIR");
         String renk = gelir ? "#067647" : "#D92D20"; // gelir yesil, gider kirmizi
-        String yaziStili = "-fx-text-fill: #1B2559; -fx-font-weight: bold;"; // koyu lacivert ve kalin
+        String yaziStili = "-fx-text-fill: #1E1B2E; -fx-font-weight: bold;"; // koyu lacivert ve kalin
 
         Region kare = new Region(); // satirin basindaki renkli kare
         kare.setMinSize(12, 12);
@@ -538,7 +566,7 @@ public class ArayuzController {
         SVGPath cop = new SVGPath();
         cop.setContent("M4 7h16 M10 11v6 M14 11v6 M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12 M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3");
         cop.setFill(Color.TRANSPARENT);
-        cop.setStroke(Color.web("#A3AED0"));
+        cop.setStroke(Color.web("#8A7F98"));
         cop.setStrokeWidth(1.8);
         Button sil = new Button();
         sil.setGraphic(cop);
@@ -546,14 +574,14 @@ public class ArayuzController {
         sil.setPrefWidth(30);
         sil.setStyle("-fx-background-color: transparent; -fx-padding: 4; -fx-cursor: hand;");
         sil.setOnMouseEntered(olay -> cop.setStroke(Color.web("#D92D20")));
-        sil.setOnMouseExited(olay -> cop.setStroke(Color.web("#A3AED0")));
+        sil.setOnMouseExited(olay -> cop.setStroke(Color.web("#8A7F98")));
         sil.setOnAction(olay -> islemSilTiklandi(islem));
 
         // cop kutusunun yanindaki kalem: ustune gelince mor olur, basinca islemin bilgilerini duzenlemek icin forma dolar
         SVGPath kalem=new SVGPath();
         kalem.setContent("M4 20h4L19 9l-4-4L4 16v4z M13 7l4 4");
         kalem.setFill(Color.TRANSPARENT);
-        kalem.setStroke(Color.web("#A3AED0"));
+        kalem.setStroke(Color.web("#8A7F98"));
         kalem.setStrokeWidth(1.8);
         Button duzenle = new Button();
         duzenle.setGraphic(kalem);
@@ -561,13 +589,13 @@ public class ArayuzController {
         duzenle.setPrefWidth(30);
         duzenle.setStyle("-fx-background-color: transparent; -fx-padding: 4; -fx-cursor: hand;");
         duzenle.setOnMouseEntered(olay -> kalem.setStroke(Color.web("#4318FF")));
-        duzenle.setOnMouseExited(olay -> kalem.setStroke(Color.web("#A3AED0")));
+        duzenle.setOnMouseExited(olay -> kalem.setStroke(Color.web("#8A7F98")));
         duzenle.setOnAction(olay -> duzenleTiklandi(islem));
 
         HBox satir = new HBox(10, noKutusu, tarih, tur, kategori, aciklama, tutar);
         if(butonlu) satir.getChildren().addAll(duzenle, sil);
         satir.setAlignment(Pos.CENTER_LEFT);
-        satir.setStyle("-fx-padding: 12; -fx-background-color: white; -fx-border-color: transparent transparent #F1F3F7 transparent;");
+        satir.setStyle("-fx-padding: 12; -fx-background-color: transparent; -fx-border-color: transparent transparent #EADBC4 transparent;"); // zemin seffaf: kartin rengi gorunur
         return satir;
     }
 
@@ -611,7 +639,7 @@ public class ArayuzController {
     // menudeki Ayarlar butonuna basinca calisir, sayfa berkayin ayarlar.fxml dosyasindan gelir
     @FXML
     public void ayarlarSekmesineGec() {
-        sayfaGoster(ayarlarSayfasi, ayarlarMenu);
+        sayfaGoster(ayarlarSayfasi, null); // ayarlar artik profil menusunden acilir, sol menude secili bir sey olmaz
     }
 
     // menudeki Cikis butonuna basinca uygulamayi kapatir
@@ -625,8 +653,34 @@ public class ArayuzController {
     @FXML
     public void zilTiklandi() {
         bildirimPaneli.kuyruktakiBildirimleriCek(); // kuyrukta bekleyen yeni bildirimler panele alinir
+        zilNoktasiniGuncelle(); // kuyruk bosaldi, nokta kaybolur
         Bounds zil = zilIkonu.localToScreen(zilIkonu.getBoundsInLocal());
         bildirimPenceresi.show(zilIkonu, zil.getMaxX() - 360, zil.getMaxY() + 8);
+    }
+
+
+    // gorulmemis bildirim varsa (kuyrukta veya panelde okunmamis) zilin ustundeki kirmizi noktayi gosterir
+    private void zilNoktasiniGuncelle() {
+        // kuyrukta bekleyen ya da panelde okunmamis bildirim varsa nokta gorunur
+        zilNoktasi.setVisible(bildirimler.BildirimVarMi() || bildirimPaneli.okunmamisSayisi() > 0);
+    }
+
+
+    // sag ustteki profil kutusuna tiklaninca altinda ayarlar ve cikis menusu acilir
+    @FXML
+    public void profilTiklandi() {
+        ContextMenu menu = new ContextMenu();
+        menu.getStyleClass().add("profil-menu"); // gorunum tema.css'teki .profil-menu sinifindan gelir
+
+        MenuItem ayarlar = new MenuItem("Ayarlar");
+        ayarlar.setOnAction(olay -> ayarlarSekmesineGec());
+        MenuItem cikis = new MenuItem("Çıkış");
+        cikis.getStyleClass().add("cikis-secenegi"); // kirmizi gorunsun
+        cikis.setOnAction(olay -> ayarlarSayfasiController.cikisTiklandi()); // onay penceresi ayarlar sayfasindaki metottan gelir
+
+        menu.getItems().addAll(ayarlar, cikis);
+        menu.setMinWidth(profilHapi.getWidth()); // menu profil kutusuyla ayni genislikte olsun
+        menu.show(profilHapi, Side.BOTTOM, 0, 8); // kutunun 8 piksel altinda acilir
     }
 
     // tum sayfalari gizler, sadece verilen sayfayi gosterir ve menude onu secili yapar
@@ -640,12 +694,12 @@ public class ArayuzController {
         sayfa.setVisible(true);
         sayfa.setManaged(true);
 
-        // normal: seffaf zemin, gri yazi | secili: acik mavi zemin, solda mor cizgi, kalin mor yazi
-        String normal = "-fx-background-color: transparent; -fx-text-fill: #A3AED0; -fx-font-size: 16px; -fx-font-weight: normal; -fx-border-width: 0 0 0 4; -fx-background-radius: 0 10 10 0;";
-        String secili = "-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-font-size: 16px; -fx-font-weight: bold; -fx-border-color: transparent transparent transparent #4318FF; -fx-border-width: 0 0 0 4; -fx-background-radius: 0 10 10 0;";
-        Button[] menuler = {genelBakisMenu, butceMenu, raporlarMenu, islemlerMenu, ayarlarMenu};
-        for(Button m : menuler) m.setStyle(normal);
-        menu.setStyle(secili);
+        baslikKutusu.setVisible(sayfa == genelBakisSayfasi); // diger sayfalarin kendi basliklari var
+
+        // renkler tema.css'te: once butun menulerden "menu-secili" sinifi kaldirilir, sonra sadece tiklanana eklenir
+        Button[] menuler = {genelBakisMenu, butceMenu, raporlarMenu, islemlerMenu};
+        for(Button m : menuler) m.getStyleClass().remove("menu-secili");
+        if(menu != null) menu.getStyleClass().add("menu-secili");
     }
 
     // ustteki 3 karti bu ayin islemlerine gore doldurur
@@ -699,22 +753,31 @@ public class ArayuzController {
         else harcamaOraniEtiketi.setText(String.format(tr, "%%%.0f", oran * 100));
         harcamaCubugu.setProgress(Math.min(oran,1)); //cubuk en fazla tam dolar
 
+        // orana gore: yazi rengi, kapsulun acik zemini ve cubugun gecisli rengi
         String renk;
+        String zemin;
+        String cubuk;
         String baslik;
         if(oran>1) {
             renk="#D92D20";
+            zemin="#FEE4E2";
+            cubuk="linear-gradient(to right, #F04438, #FDB022)"; // kirmizidan sariya
             baslik="Gelirini aştın";
         }else if(oran>=0.8) {
-            renk="#F79009";
+            renk="#B54708";
+            zemin="#FEF0C7";
+            cubuk="linear-gradient(to right, #F79009, #FDB022)";
             baslik="Dikkat";
         }else {
             renk="#067647";
+            zemin="#DCFAE6";
+            cubuk="linear-gradient(to right, #43C690, #067647)";
             baslik="Yolundasın";
         }
 
         durumBaslikEtiketi.setText(baslik);
-        durumBaslikEtiketi.setStyle("-fx-text-fill: "+renk+"; -fx-font-size: 16px; -fx-font-weight: bold;");
-        harcamaCubugu.setStyle("-fx-accent: "+renk+";");
+        durumBaslikEtiketi.setStyle("-fx-background-color: "+zemin+"; -fx-text-fill: "+renk+"; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 14; -fx-padding: 4 14 4 14;");
+        harcamaCubugu.setStyle("-cubuk-rengi: "+cubuk+";"); // tema.css'teki .bar bu rengi kullanir
     }
 
     // genel bakistaki kategoriler kartini bu ayin giderlerine gore doldurur, en cok harcanan 5 kategori gosterilir
@@ -756,9 +819,9 @@ public class ArayuzController {
 
             String kategori = kategoriler[enBuyuk];
             Label ad = new Label(kategori);
-            ad.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold;");
+            ad.setStyle("-fx-text-fill: #1E1B2E; -fx-font-weight: bold;");
             Label tutar = new Label(String.format(tr, "%,.2f ₺", toplamlar[enBuyuk]));
-            tutar.setStyle("-fx-text-fill: #A3AED0;");
+            tutar.setStyle("-fx-text-fill: #8A7F98;");
             VBox yazilar=new VBox(2, ad, tutar);
 
             Region bosluk = new Region();
@@ -939,10 +1002,10 @@ public class ArayuzController {
 
 
             Button kir = new Button("Kır");
-            kir.setStyle("-fx-background-color: #FEE4E2; -fx-text-fill: #D92D20; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;");
+            kir.getStyleClass().add("kir-butonu"); // gorunum tema.css'ten
             kir.setOnAction(olay -> kumbarayiKir(kumbara));
-            VBox kutu = new VBox(8, kavanoz, kir);
 
+            VBox kutu = new VBox(10, kavanoz, kir); // altlik artik kavanozun icinde ciziliyor
             kutu.setAlignment(Pos.CENTER);
             kumbaraSatiri.getChildren().add(kutu);
         }
@@ -956,7 +1019,7 @@ public class ArayuzController {
         pencere.getDialogPane().getButtonTypes().add(new ButtonType("Bitti", ButtonBar.ButtonData.OK_DONE));
 
         Label atilan = new Label("Bu seferde atılan: 0 ₺");
-        atilan.setStyle("-fx-text-fill: #A3AED0;");
+        atilan.setStyle("-fx-text-fill: #8A7F98;");
         int[] buSefer = {0}; // lambda icinden degistirebilmek icin tek elemanli dizi
 
         FlowPane paralar = new FlowPane(10, 10);
@@ -966,7 +1029,7 @@ public class ArayuzController {
             Button para = new Button(Kumbara.DEGERLER[s] + " TL");
             // madeni paralar yuvarlak ve koyu yazili, kagit paralar dikdortgen ve beyaz yazili
             String sekil;
-            if(Kumbara.madeniMi(s)) sekil = "-fx-background-radius: 30; -fx-min-width: 56; -fx-min-height: 56; -fx-text-fill: #1B2559;";
+            if(Kumbara.madeniMi(s)) sekil = "-fx-background-radius: 30; -fx-min-width: 56; -fx-min-height: 56; -fx-text-fill: #1E1B2E;";
             else sekil = "-fx-background-radius: 6; -fx-min-width: 90; -fx-min-height: 44; -fx-text-fill: white;";
             para.setStyle("-fx-background-color: " + Kavanoz.RENKLER[s] + "; -fx-font-weight: bold; -fx-cursor: hand; " + sekil);
 
@@ -1027,9 +1090,9 @@ public class ArayuzController {
         Locale tr = Locale.forLanguageTag("tr-TR");
         Label siradaki = new Label(" ");
         Label toplamYazi = new Label("0 ₺");
-        toplamYazi.setStyle("-fx-text-fill: #1B2559; -fx-font-size: 32px; -fx-font-weight: bold;");
+        toplamYazi.setStyle("-fx-text-fill: #1E1B2E; -fx-font-size: 32px; -fx-font-weight: bold;");
         Label sonuc = new Label("Sayılıyor...");
-        sonuc.setStyle("-fx-text-fill: #A3AED0; -fx-font-size: 14px;");
+        sonuc.setStyle("-fx-text-fill: #8A7F98; -fx-font-size: 14px;");
         VBox icerik = new VBox(14, siradaki, toplamYazi, sonuc);
         icerik.setAlignment(Pos.CENTER);
         icerik.setPrefWidth(340);
@@ -1049,7 +1112,7 @@ public class ArayuzController {
         Timeline sayim = new Timeline(new KeyFrame(Duration.millis(aralik), olay -> {
             int s = paralar[i[0]];
             toplam[0] += Kumbara.DEGERLER[s];
-            String yaziRengi = Kumbara.madeniMi(s) ? "#1B2559" : "white";
+            String yaziRengi = Kumbara.madeniMi(s) ? "#1E1B2E" : "white";
             String kose = Kumbara.madeniMi(s) ? "20" : "6";
             siradaki.setText("+" + Kumbara.DEGERLER[s] + " TL");
             siradaki.setStyle("-fx-background-color: " + Kavanoz.RENKLER[s] + "; -fx-text-fill: " + yaziRengi + "; -fx-font-weight: bold; -fx-font-size: 16px; -fx-padding: 6 16 6 16; -fx-background-radius: " + kose + ";");
@@ -1116,7 +1179,7 @@ public class ArayuzController {
                     setStyle(temel + "-fx-background-color: white; -fx-text-fill: #B0B7C3;");
                 }else {
                     // diger gunler: beyaz zemin, koyu yazi
-                    setStyle(temel + "-fx-background-color: white; -fx-text-fill: #1B2559;");
+                    setStyle(temel + "-fx-background-color: white; -fx-text-fill: #1E1B2E;");
                 }
             }
         });
@@ -1128,13 +1191,13 @@ public class ArayuzController {
             for(Node n : takvim.lookupAll(".month-year-pane"))
                 n.setStyle("-fx-background-color: white;");
             for(Node n : takvim.lookupAll(".spinner-label"))
-                n.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold; -fx-font-size: 13px;");
+                n.setStyle("-fx-text-fill: #1E1B2E; -fx-font-weight: bold; -fx-font-size: 13px;");
             for(Node n : takvim.lookupAll(".left-arrow"))
-                n.setStyle("-fx-background-color: #1B2559;");
+                n.setStyle("-fx-background-color: #1E1B2E;");
             for(Node n : takvim.lookupAll(".right-arrow"))
-                n.setStyle("-fx-background-color: #1B2559;");
+                n.setStyle("-fx-background-color: #1E1B2E;");
             for(Node n : takvim.lookupAll(".day-name-cell"))
-                n.setStyle("-fx-background-color: white; -fx-text-fill: #A3AED0");
+                n.setStyle("-fx-background-color: white; -fx-text-fill: #8A7F98");
         });
     }
 

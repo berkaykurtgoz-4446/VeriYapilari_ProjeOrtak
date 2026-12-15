@@ -35,3 +35,308 @@
     -fx-padding: 6 12 6 12;
     -fx-font-weight: bold;
 }
+
+/* sol menudeki butonlar: normalde seffaf, krem-lila yazi; her durumda ayni boyut kalsin diye seffaf 1px cerceve var */
+.menu-butonu {
+    -fx-background-color: transparent;
+    -fx-text-fill: #CFC4E0;
+    -fx-font-size: 16px;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-padding: 10 16 10 18;
+    -fx-cursor: hand;
+}
+
+/* farenin ustune geldigi menu: hafif aydinlanir */
+.menu-butonu:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.07);
+    -fx-text-fill: #FFFFFF;
+}
+
+/* secili menu: iki katman zemin - altta altin renk, ustte 4 piksel saga kaymis mor;
+   boylece solda 4 piksellik altin serit gorunur. ince lila cerceve ve hafif altin parilti */
+.menu-secili, .menu-secili:hover {
+    -fx-background-color: #E8B931, linear-gradient(to right, #563483, #3A2260); /* ust katman opak: altin sadece soldaki seritte gorunur */
+    -fx-background-insets: 0, 0 0 0 4;
+    -fx-background-radius: 10, 0 10 10 0;
+        -fx-border-color: rgba(190, 160, 240, 0.70);
+    -fx-border-radius: 10;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(232, 185, 49, 0.25), 12, 0, 0, 0);
+}
+
+/* ana buton: koyu mor gecisli hap */
+.birincil-buton {
+    -fx-background-color: linear-gradient(to bottom right, #4B2A7A, #2B1746);
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 22;
+    -fx-padding: 0 20 0 20;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(43, 23, 70, 0.30), 12, 0, 0, 4);
+}
+.birincil-buton:hover {
+    -fx-background-color: linear-gradient(to bottom right, #5A3590, #34205A);
+}
+
+/* zil gibi yuvarlak beyaz ikon butonu */
+.ikon-buton {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 22;
+    -fx-min-width: 46; -fx-min-height: 46;
+    -fx-max-width: 46; -fx-max-height: 46;
+    -fx-background-radius: 23;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(60, 40, 90, 0.12), 12, 0, 0, 4);
+}
+.ikon-buton:hover {
+    -fx-background-color: #F6EFE4;
+}
+
+/* sag ustteki profil kutusu: solda yuvarlak bas harfler, yaninda kullanici adi */
+.profil-hap {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 24;
+    -fx-padding: 5 14 5 5;
+    -fx-spacing: 10;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+    -fx-min-height: 46; -fx-max-height: 46;
+    -fx-background-radius: 23;
+    -fx-effect: dropshadow(gaussian, rgba(60, 40, 90, 0.12), 12, 0, 0, 4);
+}
+.profil-hap:hover {
+    -fx-background-color: #F6EFE4;
+}
+.profil-avatar {
+    -fx-background-color: linear-gradient(to bottom right, #3B2160, #1E1030);
+    -fx-text-fill: #F6D27A;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-min-width: 34; -fx-min-height: 34;
+    -fx-max-width: 34; -fx-max-height: 34;
+    -fx-background-radius: 17;
+    -fx-alignment: center;
+}
+.profil-adi {
+    -fx-text-fill: #1E1B2E;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+.profil-ok {
+    -fx-text-fill: #8A7F98;
+    -fx-font-size: 11px;
+}
+
+
+/* profil kutusunun altinda acilan menu */
+.profil-menu {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(60, 40, 90, 0.18), 18, 0, 0, 6);
+}
+.profil-menu .menu-item {
+    -fx-background-radius: 10;
+    -fx-padding: 9 14 9 14;
+}
+.profil-menu .menu-item .label {
+    -fx-text-fill: #1E1B2E;
+    -fx-font-size: 13px;
+}
+/* ustune gelinen secenek: mavi yerine acik mor zemin */
+.profil-menu .menu-item:focused {
+    -fx-background-color: #F3ECFA;
+}
+.profil-menu .menu-item:focused .label {
+    -fx-text-fill: #3B2160;
+    -fx-font-weight: bold;
+}
+/* cikis secenegi kirmizi */
+.profil-menu .cikis-secenegi .label,
+.profil-menu .cikis-secenegi:focused .label {
+    -fx-text-fill: #D92D20;
+}
+.profil-menu .cikis-secenegi:focused {
+    -fx-background-color: #FEF1F0;
+}
+
+
+/* kartlar: golge efekt yerine arkada iki ince saydam katman (efekt yazilari bulaniklastiriyordu)
+   insets eksi degerler katmani kartin disina tasirir, boylece altta yumusak golge gibi gorunur */
+.kart {
+    -fx-background-color: rgba(60, 40, 90, 0.035), rgba(60, 40, 90, 0.05), #FFFFFF;
+    -fx-background-insets: -1 -1 -7 -1, 0 0 -3 0, 0;
+    -fx-background-radius: 23, 22, 22;
+    -fx-border-color: #EADBC4;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 22;
+}
+
+/* bakiye karti: beyaz yerine sicak krem tonu */
+.kart-krem {
+    -fx-background-color: rgba(60, 40, 90, 0.035), rgba(60, 40, 90, 0.05), linear-gradient(to bottom right, #FFFDF8, #F7EEE1);
+}
+
+/* kirmizi ve yesil vurgu kartlari: kendi renginde golge katmani */
+.kart-kirmizi {
+    -fx-background-color: rgba(217, 45, 32, 0.10), rgba(217, 45, 32, 0.14), linear-gradient(to bottom right, #DE4530, #F2805E);
+    -fx-background-insets: -1 -1 -8 -1, 0 0 -4 0, 0;
+    -fx-background-radius: 23, 22, 22;
+    -fx-background-image: url("images/sus/yaprak_beyaz.png");
+    -fx-background-position: right bottom;
+    -fx-background-repeat: no-repeat;
+}
+.kart-yesil {
+    -fx-background-color: rgba(20, 110, 70, 0.10), rgba(20, 110, 70, 0.14), linear-gradient(to bottom right, #1C7048, #2E9E6A);
+    -fx-background-insets: -1 -1 -8 -1, 0 0 -4 0, 0;
+    -fx-background-radius: 23, 22, 22;
+    -fx-background-image: url("images/sus/yaprak_beyaz.png");
+    -fx-background-position: right bottom;
+    -fx-background-repeat: no-repeat;
+}
+
+/* kart yazi olcusu: baslik 13 kalin, buyuk tutar 30 kalin, alt yazilar 13 - butun kartlarda ayni */
+.kart-etiket {
+    -fx-text-fill: #5E5670;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.kart-tutar {
+    -fx-text-fill: #1E1B2E;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+/* kirmizi ve yesil kartlarin beyaz yazilari, ayni olculerle */
+.kart-etiket-beyaz {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.kart-tutar-beyaz {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+.kart-alt-beyaz {
+    -fx-text-fill: rgba(255, 255, 255, 0.88);
+    -fx-font-size: 13px;
+}
+
+.kart-etiket-kucuk {
+    -fx-text-fill: #6E667C;
+    -fx-font-size: 13px;
+}
+
+/* kartlarin ust basliklari */
+.kart-baslik {
+    -fx-text-fill: #1E1B2E;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+/* renkli kartlardaki ORTAKSA yazisi: yari saydam beyaz kapsul */
+.etiket-ortaksa {
+    -fx-background-color: rgba(255, 255, 255, 0.22);
+    -fx-border-color: rgba(255, 255, 255, 0.45);
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 12 3 12;
+}
+
+/* ilerleme cubugu: krem yol, ici yuvarlak; dolu kismin rengi controller'daki -fx-accent'ten gelir */
+.ilerleme-cubugu > .track {
+    -fx-background-color: #F1E8DC;
+    -fx-background-radius: 10;
+    -fx-background-insets: 0;
+}
+.ilerleme-cubugu > .bar {
+    -fx-background-color: -cubuk-rengi; /* rengi controller veriyor, gecisli (gradient) olabilir */
+    -fx-background-radius: 10;
+    -fx-background-insets: 0;
+}
+.cubuk-yazi {
+    -fx-text-fill: #8A7F98;
+    -fx-font-size: 12px;
+}
+
+
+/* ikincil buton: beyaz zemin, ince lila cerceve, koyu mor yazi (+ Kumbara, Tumunu gor) */
+.ikincil-buton {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #3B2160;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-border-color: #CDBBEA;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 12;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+.ikincil-buton:hover {
+    -fx-background-color: #F6F0FC;
+}
+
+/* kumbaranin altindaki kir butonu: beyaz zemin, ince kirmizi cerceve */
+.kir-butonu {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #D92D20;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-border-color: #F4B4AE;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 12;
+    -fx-padding: 5 20 5 20;
+    -fx-cursor: hand;
+}
+.kir-butonu:hover {
+    -fx-background-color: #FEF1F0;
+}
+
+
+/* zilin sag ustundeki kirmizi nokta: yeni bildirim varsa gorunur */
+.zil-noktasi {
+    -fx-background-color: #F04438;
+    -fx-background-radius: 6;
+    -fx-border-color: #FFFFFF;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+    -fx-min-width: 11; -fx-min-height: 11;
+    -fx-max-width: 11; -fx-max-height: 11;
+}
+
+
+/* kumbara kartinin sag alt kosesindeki altin susleme */
+.kart-kose {
+    -fx-background-image: url("images/sus/kose_sus.png");
+    -fx-background-position: right 18 bottom 14; /* sagdan 18, alttan 14 piksel iceride */
+    -fx-background-repeat: no-repeat;
+}
+
+
+/* secim kutusu (combobox): beyaz zemin, krem cerceve, yuvarlak kose */
+.secim-kutusu {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-border-color: #E4D6C3;
+    -fx-border-radius: 12;
+    -fx-cursor: hand;
+}
+.secim-kutusu .list-cell {
+    -fx-text-fill: #3B2160;
+    -fx-font-weight: bold;
+}
+
+
+/* dolu kartlar icin kucuk kose susu (grafik, kategoriler, son islemler) */
+.kart-kose-kucuk {
+    -fx-background-image: url("images/sus/kose_sus_kucuk.png");
+    -fx-background-position: right 14 bottom 10;
+    -fx-background-repeat: no-repeat;
+}

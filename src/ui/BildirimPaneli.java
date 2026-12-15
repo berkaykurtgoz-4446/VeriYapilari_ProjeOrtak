@@ -24,12 +24,12 @@ public class BildirimPaneli extends VBox {
         setSpacing(12.0);
         setPadding(new Insets(16.0));
         setPrefWidth(360.0);
-        setStyle("-fx-background-color: #FFFFFF; -fx-background-radius: 16; -fx-border-color: #E5E7EB; -fx-border-radius: 16;");
+        setStyle("-fx-background-color: #FFFFFF; -fx-background-radius: 18; -fx-border-color: #EFE6DA; -fx-border-radius: 18; -fx-effect: dropshadow(gaussian, rgba(60,40,90,0.18), 18, 0, 0, 6);");
 
         HBox ust = new HBox(8.0);
         ust.setAlignment(Pos.CENTER_LEFT);
         baslikEtiketi.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold; -fx-font-size: 15px;");
-        okunmamisEtiketi.setStyle("-fx-text-fill: #4318FF; -fx-font-weight: bold; -fx-font-size: 12px;");
+        okunmamisEtiketi.setStyle("-fx-background-color: #FBF1D9; -fx-text-fill: #9A6B00; -fx-font-weight: bold; -fx-font-size: 11px; -fx-background-radius: 10; -fx-padding: 2 8 2 8;");
 
         Region bosluk = new Region();
         HBox.setHgrow(bosluk, Priority.ALWAYS);
@@ -40,7 +40,7 @@ public class BildirimPaneli extends VBox {
             okunmamisEtiketi.setText("0 okunmamış");
         });
 
-        temizle.setStyle("-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-background-radius: 8;");
+        temizle.setStyle("-fx-background-color: #F3ECFA; -fx-text-fill: #3B2160; -fx-font-weight: bold; -fx-background-radius: 14; -fx-padding: 5 12 5 12; -fx-cursor: hand;");
 
         ust.getChildren().addAll(baslikEtiketi, okunmamisEtiketi, bosluk, temizle);
         getChildren().addAll(ust, listeKutusu);
@@ -50,6 +50,12 @@ public class BildirimPaneli extends VBox {
     public void kuyruguBagla(BildirimKuyrugu kuyruk) {
         this.kuyruk = kuyruk;
         kuyruktakiBildirimleriCek();
+    }
+
+
+    // okunmamis bildirim sayisi, zildeki kirmizi nokta icin
+    public int okunmamisSayisi() {
+        return okunmamis;
     }
 
     // kuyruktaki bildirimleri bosaltip kart olarak gosterir
@@ -65,7 +71,7 @@ public class BildirimPaneli extends VBox {
             }
             Label satir = new Label(mesaj);
             satir.setWrapText(true);
-            satir.setStyle("-fx-background-color: #F4F7FE; -fx-text-fill: #1B2559; -fx-background-radius: 10; -fx-padding: 10;");
+            satir.setStyle("-fx-background-color: #FAF6F0; -fx-text-fill: #1E1B2E; -fx-background-radius: 12; -fx-padding: 10 12 10 12; -fx-border-color: transparent transparent transparent #E8B931; -fx-border-width: 0 0 0 3; -fx-border-radius: 12;");
             listeKutusu.getChildren().add(0, satir);
             okunmamis++;
         }
