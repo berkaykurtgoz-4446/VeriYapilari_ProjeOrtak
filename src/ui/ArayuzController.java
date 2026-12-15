@@ -666,6 +666,17 @@ public class ArayuzController {
     }
 
 
+    // kumbaralara atilan para dusulmus guncel bakiye: butun gelirler - butun giderler - kumbaralardaki para
+    private double bakiyeHesapla() {
+        double bakiye = 0;
+        for(Islem islem : yonetici.gecmisiGetir().diziyeCevir()) {
+            if(islem.turGetir().equals("GELIR")) bakiye += islem.tutarGetir();
+            else bakiye -= islem.tutarGetir();
+        }
+        return bakiye - kumbaraYonetici.toplamPara();
+    }
+
+
     // sag ustteki profil kutusuna tiklaninca altinda ayarlar ve cikis menusu acilir
     @FXML
     public void profilTiklandi() {
@@ -1034,6 +1045,13 @@ public class ArayuzController {
             para.setStyle("-fx-background-color: " + Kavanoz.RENKLER[s] + "; -fx-font-weight: bold; -fx-cursor: hand; " + sekil);
 
             para.setOnAction(olay -> {
+                // bakiyede bu kadar para yoksa kumbaraya atilmaz, kirmizi uyari yazilir
+                if(bakiyeHesapla() < Kumbara.DEGERLER[sira]) {
+                    atilan.setText("Bakiye yetersiz! Kalan bakiye: " + String.format(Locale.forLanguageTag("tr-TR"), "%,.2f ₺", bakiyeHesapla()));
+                    atilan.setStyle("-fx-text-fill: #D92D20; -fx-font-weight: bold;");
+                    return;
+                }
+                atilan.setStyle("-fx-text-fill: #8A7F98;"); // onceki uyari kirmizisi silinir
                 try {
                     kumbaraYonetici.paraAt(kumbara, sira);
                 }catch(IOException e) {
@@ -1139,10 +1157,29 @@ public class ArayuzController {
         ((Button) pencere.getDialogPane().lookupButton(ButtonType.CANCEL)).setText("İptal");
 
         Optional<String> sonuc = pencere.showAndWait(); // kullanici tamam veya iptal diyene kadar bekler
-        if(sonuc.isPresent() && !sonuc.get().isBlank()) {
-            kumbaraYonetici.kumbaraEkle(sonuc.get().trim());
-            kumbaralariGoster();
+        if(sonuc.isEmpty() || sonuc.get().isBlank()) return; // iptal edildi veya bos birakildi
+        String ad = sonuc.get().trim();
+
+        // ; dosyada ayirici oldugu icin adda olursa kumbaralar.btc okunurken satir bozulur
+        if(ad.contains(";")) {
+            uyariGoster("Kumbara adında ; karakteri kullanılamaz.");
+            return;
         }
+        // uzun ad kavanozun etiketine sigmiyor
+        if(ad.length() > 20) {
+            uyariGoster("Kumbara adı en fazla 20 karakter olabilir.");
+            return;
+        }
+        // ayni adla ikinci kumbara acilmaz, kavanozlar karisir
+        for(int i = 0; i < kumbaraYonetici.sayi(); i++) {
+            if(kumbaraYonetici.getir(i).adGetir().equalsIgnoreCase(ad)) {
+                uyariGoster(ad + " adında bir kumbara zaten var.");
+                return;
+            }
+        }
+
+        kumbaraYonetici.kumbaraEkle(ad);
+        kumbaralariGoster();
     }
 
     // filtre seridindeki temizle butonuna basinca butun filtreleri baslangic haline getirir
