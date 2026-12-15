@@ -13,7 +13,8 @@
 <!-- ayarlar sayfasi icin ayri fxml ana ekrana dokunmadan kart duzeni kuruyorum -->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="ui.AyarlarController" spacing="22.0"
-      style="-fx-background-color: #F4F7FE;">
+      styleClass="ana-zemin"
+      stylesheets="@tema.css">
     <padding>
         <Insets top="24.0" right="32.0" bottom="32.0" left="32.0"/>
     </padding>
@@ -58,7 +59,30 @@
                            style="-fx-background-color: #F4F7FE; -fx-background-radius: 10; -fx-padding: 10 12 10 12;"/>
             </VBox>
         </HBox>
-
+		
+<!-- hesap ayarlari -->
+<VBox spacing="14.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 24;">
+   <children>
+      <Label text="Hesap Bilgileri" style="-fx-text-fill: #14161A; -fx-font-size: 16px; -fx-font-weight: bold;" />
+      <HBox alignment="CENTER_LEFT" spacing="12.0">
+         <children>
+            <Label fx:id="aktifKullaniciEtiketi" text="Aktif Hesap: -" style="-fx-text-fill: #1B2559; -fx-font-weight: bold;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Hesap Değiştir" onAction="#hesapDegistirTiklandi"
+                    style="-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-background-radius: 10; -fx-font-weight: bold; -fx-padding: 8 16 8 16; -fx-cursor: hand;" />
+         </children>
+      </HBox>
+      <HBox spacing="12.0">
+         <children>
+            <TextField fx:id="kullaniciAdiAlani" promptText="Kullanıcı adı" prefWidth="240.0"
+                       style="-fx-background-color: #F4F7FE; -fx-background-radius: 10; -fx-padding: 10 12 10 12;" />
+            <Button text="Profili Güncelle" onAction="#profilGuncelleTiklandi"
+                    style="-fx-background-color: #4318FF; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-weight: bold; -fx-padding: 10 16 10 16; -fx-cursor: hand;" />
+         </children>
+      </HBox>
+      <Label fx:id="hesapDurumEtiketi" text="" style="-fx-text-fill: #067647; -fx-font-size: 12px;" />
+   </children>
+</VBox>
         <!-- cikista otomatik kaydetme secenegi -->
         <CheckBox fx:id="cikistaKaydetKutusu" selected="true" text="Çıkarken verileri otomatik kaydet"
                   style="-fx-text-fill: #1B2559;"/>

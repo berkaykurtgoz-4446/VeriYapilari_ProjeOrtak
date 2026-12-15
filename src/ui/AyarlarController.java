@@ -20,14 +20,18 @@ import javafx.stage.Stage;
 public class AyarlarController {
 
     private static final String AYAR_DOSYASI = "ayarlar.cfg";
-
+    
     @FXML private TextField limitDosyasiAlani;
     @FXML private TextField limitEsigiAlani;
     @FXML private TextField tasarrufHedefiAlani;
     @FXML private CheckBox cikistaKaydetKutusu;
     @FXML private Label durumEtiketi;
-
+    @FXML private Label aktifKullaniciEtiketi;
+    @FXML private TextField kullaniciAdiAlani;
+    @FXML private Label hesapDurumEtiketi;
+    
     private Runnable cikisOncesiKaydet;
+    private Runnable onHesapDegistir;
 
     // ekran acilinca varsayilanlari koyup varsa dosyadan okuyorum
     @FXML
@@ -36,6 +40,11 @@ public class AyarlarController {
         limitEsigiAlani.setText("80");
         tasarrufHedefiAlani.setText("10");
         ayarlariYukle();
+    }
+    
+    //giriş ekranına dönüş ve hesap değiştirme akışı 
+    public void hesapDegistirKancasiBagla(Runnable kanca) {
+        this.onHesapDegistir = kanca;
     }
 
     // ana pencere isterse cikista kendi kaydetme metodunu baglayabilir
@@ -61,6 +70,31 @@ public class AyarlarController {
         } catch (IOException e) {
             durumEtiketi.setStyle("-fx-text-fill: #D92D20;");
             durumEtiketi.setText("Kaydedilemedi: " + e.getMessage());
+        }
+    }
+    // kodda 80 sabit kalmasin diye ayarlar ekranindan oran cekiyorum
+    public double limitEsigiOraniGetir() {
+        try {
+            double deger = Double.parseDouble(limitEsigiAlani.getText().trim().replace(',', '.'));
+            return Math.max(0.0, Math.min(1.0, deger / 100.0));
+        } catch (Exception e) {
+            return 0.80; // gecersiz giriste varsayilan esik
+        }
+    }
+
+    // tasarruf hedefini de sabit 10 yerine buradan aliyorum
+    public double tasarrufHedefiGetir() {
+        try {
+            return Double.parseDouble(tasarrufHedefiAlani.getText().trim().replace(',', '.'));
+        } catch (Exception e) {
+            return 10.0; // gecersiz giriste varsayilan hedef
+        }
+    }
+
+    // ayarlar kaydedilince butce yoneticisinin esigini aninda guncelliyorum
+    public void esigiButceyeUygula(managers.ButceYoneticisi butceYoneticisi) {
+        if (butceYoneticisi != null) {
+            butceYoneticisi.uyariEsigiAyarla(limitEsigiOraniGetir());
         }
     }
 
@@ -116,6 +150,28 @@ public class AyarlarController {
             }
         } catch (IOException ignored) {
             // dosya okunamazsa varsayilan degerler kalir
+        }
+    }
+    
+    @FXML
+    private void profilGuncelleTiklandi() {
+        String ad = kullaniciAdiAlani == null ? "" : kullaniciAdiAlani.getText().trim();
+        if (ad.isEmpty()) {
+            hesapDurumEtiketi.setStyle("-fx-text-fill: #D92D20;");
+            hesapDurumEtiketi.setText("Kullanıcı adı boş olamaz.");
+            return;
+        }
+        if (aktifKullaniciEtiketi != null) {
+            aktifKullaniciEtiketi.setText("Aktif Hesap: " + ad);
+        }
+        hesapDurumEtiketi.setStyle("-fx-text-fill: #067647;");
+        hesapDurumEtiketi.setText("Profil güncellendi.");
+    }
+
+    @FXML
+    private void hesapDegistirTiklandi() {
+        if (onHesapDegistir != null) {
+            onHesapDegistir.run();
         }
     }
 }

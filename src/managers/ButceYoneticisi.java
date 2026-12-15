@@ -49,6 +49,10 @@ public class ButceYoneticisi {
 			this.uyariEsigiOrani = oran;
 		}
 	}
+	
+	public double uyariEsigiGetir() {
+	    return uyariEsigiOrani;
+	}
 
 	// 10 varsayilan kategori + eklenenler, silinenler haric
 	public String[] kategorileriGetir() {
@@ -233,6 +237,10 @@ public class ButceYoneticisi {
 	// aktif kategorilerin limitlerini dosyaya yaziyorum
 	public void limitleriKaydet(String dosyaYolu) throws IOException {
 		File dosya = new File(dosyaYolu);
+		File ustKlasor = dosya.getParentFile();
+		if (ustKlasor != null && !ustKlasor.exists()) {
+			ustKlasor.mkdirs();
+		}
 		try (BufferedWriter yazici = new BufferedWriter(new FileWriter(dosya, false))) {
 			String[] kategoriler = kategorileriGetir();
 			for (int i = 0; i < kategoriler.length; i++) {

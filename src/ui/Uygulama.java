@@ -6,13 +6,13 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-// javafx penceresini acan sinif, kbhts.fxml tasarimini yukler
+// Uygulama acilisinda once giris (login) ekranini yukler
 public class Uygulama extends Application {
     @Override
     public void start(Stage pencere) throws Exception {
-        Parent ekran = FXMLLoader.load(getClass().getResource("kbhts.fxml"));
-        pencere.setTitle("Ortaklar - Butce Takip");
-        pencere.setScene(new Scene(ekran, 1200, 700));
+        Parent ekran = FXMLLoader.load(getClass().getResource("LoginView.fxml"));
+        pencere.setTitle("Ortaklar - Giriş");
+        pencere.setScene(new Scene(ekran, 1000, 650));
         pencere.setMaximized(true);
         pencere.show();
     }
@@ -20,5 +20,4 @@ public class Uygulama extends Application {
     public static void main(String[] args) {
         launch(args);
     }
-
 }

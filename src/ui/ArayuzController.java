@@ -50,6 +50,11 @@ import javafx.geometry.Bounds;
 import javafx.scene.image.ImageView;
 import managers.ButceYoneticisi;
 import reports.BildirimKuyrugu;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import managers.OturumYonetimi;
 
 // kbhts.fxml ekranini islem gecmisi yoneticisine baglayan sinif
 public class ArayuzController {
@@ -106,6 +111,7 @@ public class ArayuzController {
     @FXML private Label ozetNet;
     @FXML private HBox aramaKutusu;
     @FXML private HBox kumbaraSatiri;
+    @FXML private AyarlarController ayarlarSayfasiController;
 
 
     private IslemGecmisiYoneticisi yonetici;
@@ -122,8 +128,24 @@ public class ArayuzController {
     // ekran acilinca bir kere calisir
     @FXML
     public void initialize() throws IOException {
-        yonetici = new IslemGecmisiYoneticisi("islemler.btc");
-        kumbaraYonetici = new KumbaraYoneticisi("kumbaralar.btc");
+    	yonetici = new IslemGecmisiYoneticisi(OturumYonetimi.getDosyaYolu("islemler.btc"));
+    	kumbaraYonetici = new KumbaraYoneticisi(OturumYonetimi.getDosyaYolu("kumbaralar.btc"));
+        
+    	if (ayarlarSayfasiController != null) {
+    	    ayarlarSayfasiController.hesapDegistirKancasiBagla(() -> {
+    	        OturumYonetimi.cikisYap();
+    	        try {
+    	            FXMLLoader loader = new FXMLLoader(getClass().getResource("/ui/LoginView.fxml"));
+    	            Parent root = loader.load();
+    	            Stage stage = (Stage) genelBakisSayfasi.getScene().getWindow();
+    	            stage.setScene(new Scene(root));
+    	            stage.setTitle("Ortaklar Bütçe - Giriş");
+    	            stage.centerOnScreen();
+    	        } catch (IOException | NullPointerException e) {
+    	            e.printStackTrace();
+    	        }
+    	    });
+    	}
 
         // program acilirken mevcut butun aciklamalar onek agacina eklenir, ayni aciklama tekrar gectikce kullanim sayisi artar
         for(Islem islem : yonetici.gecmisiGetir().diziyeCevir()) {
