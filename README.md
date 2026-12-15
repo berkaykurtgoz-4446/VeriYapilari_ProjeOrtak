@@ -45,11 +45,13 @@ java -cp out managers.TestYapilari
 
 ## Depo ve Paket Yapısı
 
+~~~text
 src/
 ├── managers/ (AgacDugumu, ButceYoneticisi, GeriAlmaYigini, HarcamaAgaci, Islem, IslemDosyasi, IslemGecmisi, IslemGecmisiYoneticisi, KategoriTablosu, Kumbara, KumbaraYoneticisi, ListeDugumu, OnekAgaci, OnekDugumu, OturumYonetimi, Siralayici, TestYapilari, YiginDugumu)
 ├── models/ (OzelDinamikDizi)
 ├── reports/ (BildirimKuyrugu, OncelikKuyrugu, Rapor)
 └── ui/ (Uygulama, LoginController, ArayuzController, ButceController, RaporController, AyarlarController, AylikGrafik, BildirimPaneli, Kategoriler, Kavanoz, LoginView.fxml, kbhts.fxml, butce.fxml, raporlar.fxml, ayarlar.fxml, tema.css, images/)
+~~~
 ---
 
 ## Veri Yapıları ve Algoritmalar
