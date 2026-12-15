@@ -46,50 +46,10 @@ java -cp out managers.TestYapilari
 ## Depo ve Paket Yapısı
 
 src/
-├── managers/
-│   ├── AgacDugumu.java
-│   ├── ButceYoneticisi.java
-│   ├── GeriAlmaYigini.java
-│   ├── HarcamaAgaci.java
-│   ├── Islem.java
-│   ├── IslemDosyasi.java
-│   ├── IslemGecmisi.java
-│   ├── IslemGecmisiYoneticisi.java
-│   ├── KategoriTablosu.java
-│   ├── Kumbara.java
-│   ├── KumbaraYoneticisi.java
-│   ├── ListeDugumu.java
-│   ├── OnekAgaci.java
-│   ├── OnekDugumu.java
-│   ├── OturumYonetimi.java
-│   ├── Siralayici.java
-│   ├── TestYapilari.java
-│   └── YiginDugumu.java
-├── models/
-│   └── OzelDinamikDizi.java
-├── reports/
-│   ├── BildirimKuyrugu.java
-│   ├── OncelikKuyrugu.java
-│   └── Rapor.java
-└── ui/
-    ├── Uygulama.java
-    ├── LoginController.java
-    ├── ArayuzController.java
-    ├── ButceController.java
-    ├── RaporController.java
-    ├── AyarlarController.java
-    ├── AylikGrafik.java
-    ├── BildirimPaneli.java
-    ├── Kategoriler.java
-    ├── Kavanoz.java
-    ├── LoginView.fxml
-    ├── kbhts.fxml
-    ├── butce.fxml
-    ├── raporlar.fxml
-    ├── ayarlar.fxml
-    ├── tema.css
-    └── images/
-
+├── managers/ (AgacDugumu, ButceYoneticisi, GeriAlmaYigini, HarcamaAgaci, Islem, IslemDosyasi, IslemGecmisi, IslemGecmisiYoneticisi, KategoriTablosu, Kumbara, KumbaraYoneticisi, ListeDugumu, OnekAgaci, OnekDugumu, OturumYonetimi, Siralayici, TestYapilari, YiginDugumu)
+├── models/ (OzelDinamikDizi)
+├── reports/ (BildirimKuyrugu, OncelikKuyrugu, Rapor)
+└── ui/ (Uygulama, LoginController, ArayuzController, ButceController, RaporController, AyarlarController, AylikGrafik, BildirimPaneli, Kategoriler, Kavanoz, LoginView.fxml, kbhts.fxml, butce.fxml, raporlar.fxml, ayarlar.fxml, tema.css, images/)
 ---
 
 ## Veri Yapıları ve Algoritmalar
