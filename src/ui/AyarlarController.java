@@ -15,6 +15,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import managers.OturumYonetimi;
 
 // ayarlar ekranini ve cikis onayini yoneten sinif
 public class AyarlarController {
@@ -36,10 +37,14 @@ public class AyarlarController {
     // ekran acilinca varsayilanlari koyup varsa dosyadan okuyorum
     @FXML
     public void initialize() {
-        limitDosyasiAlani.setText("butce_limitleri.txt");
+        limitDosyasiAlani.setText("butce_limitleri.btc");
         limitEsigiAlani.setText("80");
         tasarrufHedefiAlani.setText("10");
         ayarlariYukle();
+
+        // giris yapilan hesabin adi hesap bilgileri kartinda gorunsun
+        String aktif = OturumYonetimi.getAktifKullanici();
+        if (aktif != null) aktifKullaniciEtiketi.setText("Aktif Hesap: " + aktif);
     }
     
     //giriş ekranına dönüş ve hesap değiştirme akışı 
@@ -107,6 +112,8 @@ public class AyarlarController {
         onay.setContentText(cikistaKaydetKutusu.isSelected()
                 ? "Çıkmadan önce kayıt işlemi çalıştırılacak."
                 : "Kaydedilmemiş değişiklikler kalabilir.");
+        PencereStili.susle(onay, durumEtiketi, "?", "pencere-ikon-soru"); // genel bakistaki pencerelerle ayni gorunum
+        ((javafx.scene.control.Button) onay.getDialogPane().lookupButton(ButtonType.CANCEL)).setText("Vazgeç");
 
         Optional<ButtonType> secim = onay.showAndWait();
         if (secim.isPresent() && secim.get() == ButtonType.OK) {

@@ -93,7 +93,7 @@ public class RaporController {
 
         if (enYuksekler.length == 0) {
             Label bos = new Label("Henüz gider kaydı yok.");
-            bos.setStyle("-fx-text-fill: #A3AED0;");
+            bos.setStyle("-fx-text-fill: #8A7F98;");
             enYuksekHarcamalarKutusu.getChildren().add(bos);
             return;
         }
@@ -104,13 +104,13 @@ public class RaporController {
 
             HBox satir = new HBox(10.0);
             satir.setAlignment(Pos.CENTER_LEFT);
-            satir.setStyle("-fx-background-color: #F4F7FE; -fx-background-radius: 12; -fx-padding: 10 14 10 14;");
+            satir.getStyleClass().add("ic-satir"); // krem cerceveli beyaz satir (tema.css)
 
             Label sira = new Label((i + 1) + ".");
-            sira.setStyle("-fx-text-fill: #4318FF; -fx-font-weight: bold;");
+            sira.setStyle("-fx-text-fill: #4B2A7A; -fx-font-weight: bold;");
 
             Label ad = new Label(kategori);
-            ad.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold;");
+            ad.setStyle("-fx-text-fill: #1E1B2E; -fx-font-weight: bold;");
 
             Region bosluk = new Region();
             HBox.setHgrow(bosluk, Priority.ALWAYS);
@@ -137,7 +137,7 @@ public class RaporController {
         OzelDinamikDizi.KategoriKarsilastirma[] liste = dizi.aylikKategoriKarsilastir(seciliYil, seciliAy);
         if (liste.length == 0) {
             Label bos = new Label("Bu ay için karşılaştırma verisi yok.");
-            bos.setStyle("-fx-text-fill: #A3AED0;");
+            bos.setStyle("-fx-text-fill: #8A7F98;");
             kategoriKarsilastirmaKutusu.getChildren().add(bos);
             return;
         }
@@ -145,10 +145,10 @@ public class RaporController {
         for (OzelDinamikDizi.KategoriKarsilastirma item : liste) {
             HBox satir = new HBox(10.0);
             satir.setAlignment(Pos.CENTER_LEFT);
-            satir.setStyle("-fx-background-color: #F4F7FE; -fx-background-radius: 12; -fx-padding: 10 14 10 14;");
+            satir.getStyleClass().add("ic-satir"); // krem cerceveli beyaz satir (tema.css)
 
             Label kategori = new Label(item.kategori);
-            kategori.setStyle("-fx-text-fill: #1B2559; -fx-font-weight: bold;");
+            kategori.setStyle("-fx-text-fill: #1E1B2E; -fx-font-weight: bold;");
 
             Region bosluk = new Region();
             HBox.setHgrow(bosluk, Priority.ALWAYS);
@@ -164,11 +164,11 @@ public class RaporController {
                 renk = "#067647";
             } else {
                 farkMetni = "0,00 ₺";
-                renk = "#A3AED0";
+                renk = "#8A7F98";
             }
 
             Label buAy = new Label(String.format(tr, "Bu ay: %,.2f ₺", item.buAyToplam));
-            buAy.setStyle("-fx-text-fill: #1B2559; -fx-font-size: 12px;");
+            buAy.setStyle("-fx-text-fill: #1E1B2E; -fx-font-size: 12px;");
 
             Label fark = new Label(farkMetni);
             fark.setStyle("-fx-text-fill: " + renk + "; -fx-font-weight: bold;");

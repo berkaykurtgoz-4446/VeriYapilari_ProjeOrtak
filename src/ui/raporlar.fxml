@@ -11,78 +11,55 @@
 
 <!-- raporlar sayfasinin dis duzeni dikey kutu icinde kartlari alt alta diziyorum -->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="ui.RaporController" spacing="24.0"
-      styleClass="ana-zemin"
+      fx:controller="ui.RaporController" spacing="20.0"
       stylesheets="@tema.css">
-    <padding>
-        <Insets top="24.0" right="32.0" bottom="32.0" left="32.0"/>
-    </padding>
 
     <!-- baslik satiri sagda ay secimi ve yenile butonu var -->
     <HBox alignment="CENTER_LEFT" spacing="12.0">
         <VBox spacing="4.0">
-            <Label text="Finansal Raporlar" style="-fx-text-fill: #1B2559;">
-                <font>
-                    <Font name="System Bold" size="24.0"/>
-                </font>
-            </Label>
-            <Label text="Gelir gider özeti ve kategori karşılaştırması"
-                   style="-fx-text-fill: #A3AED0; -fx-font-size: 13px;"/>
+            <Label text="Finansal Raporlar" styleClass="sayfa-baslik"/>
+            <Label text="Gelir gider özeti ve kategori karşılaştırması" styleClass="alt-bilgi"/>
         </VBox>
         <Region HBox.hgrow="ALWAYS"/>
         <!-- hangi ayin karsilastirmasina bakacagimi secmek icin -->
-        <ComboBox fx:id="aySecici" prefWidth="150.0"
-                  style="-fx-background-color: #FFFFFF; -fx-background-radius: 10; -fx-border-color: #E5E7EB; -fx-border-radius: 10;"/>
+        <ComboBox fx:id="aySecici" prefHeight="40.0" prefWidth="150.0" styleClass="giris-kutusu"/>
         <!-- verileri yeniden cekmek icin -->
-        <Button fx:id="yenileButonu" text="Yenile" onAction="#yenileTiklandi"
-                style="-fx-background-color: #4318FF; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-weight: bold; -fx-padding: 8 16 8 16;"/>
+        <Button fx:id="yenileButonu" text="Yenile" onAction="#yenileTiklandi" prefHeight="40.0" styleClass="mor-buton"/>
     </HBox>
 
     <!-- ustteki 4 ozet karti -->
     <HBox spacing="18.0">
-        <VBox spacing="8.0" HBox.hgrow="ALWAYS"
-              style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 20;">
-            <Label text="Toplam Gelir" style="-fx-text-fill: #A3AED0; -fx-font-size: 12px;"/>
-            <Label fx:id="toplamGelirEtiketi" text="0,00 ₺"
-                   style="-fx-text-fill: #067647; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <VBox spacing="8.0" HBox.hgrow="ALWAYS" prefWidth="250.0" styleClass="kart, kart-krem" style="-fx-padding: 22;">
+            <Label text="TOPLAM GELİR" styleClass="kart-etiket"/>
+            <Label fx:id="toplamGelirEtiketi" text="0,00 ₺" styleClass="ozet-tutar, yazi-yesil"/>
         </VBox>
 
-        <VBox spacing="8.0" HBox.hgrow="ALWAYS"
-              style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 20;">
-            <Label text="Toplam Gider" style="-fx-text-fill: #A3AED0; -fx-font-size: 12px;"/>
-            <Label fx:id="toplamGiderEtiketi" text="0,00 ₺"
-                   style="-fx-text-fill: #D92D20; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <VBox spacing="8.0" HBox.hgrow="ALWAYS" prefWidth="250.0" styleClass="kart, kart-krem" style="-fx-padding: 22;">
+            <Label text="TOPLAM GİDER" styleClass="kart-etiket"/>
+            <Label fx:id="toplamGiderEtiketi" text="0,00 ₺" styleClass="ozet-tutar, yazi-kirmizi"/>
         </VBox>
 
-        <VBox spacing="8.0" HBox.hgrow="ALWAYS"
-              style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 20;">
-            <Label text="Net Bakiye" style="-fx-text-fill: #A3AED0; -fx-font-size: 12px;"/>
-            <Label fx:id="bakiyeEtiketi" text="0,00 ₺"
-                   style="-fx-text-fill: #1B2559; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <VBox spacing="8.0" HBox.hgrow="ALWAYS" prefWidth="250.0" styleClass="kart, kart-krem" style="-fx-padding: 22;">
+            <Label text="NET BAKİYE" styleClass="kart-etiket"/>
+            <Label fx:id="bakiyeEtiketi" text="0,00 ₺" styleClass="ozet-tutar"/>
         </VBox>
 
-        <VBox spacing="8.0" HBox.hgrow="ALWAYS"
-              style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 20;">
-            <Label text="Tasarruf Oranı" style="-fx-text-fill: #A3AED0; -fx-font-size: 12px;"/>
-            <Label fx:id="tasarrufOraniEtiketi" text="\%0,0"
-                   style="-fx-text-fill: #4318FF; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <VBox spacing="8.0" HBox.hgrow="ALWAYS" prefWidth="250.0" styleClass="kart, kart-krem" style="-fx-padding: 22;">
+            <Label text="TASARRUF ORANI" styleClass="kart-etiket"/>
+            <Label fx:id="tasarrufOraniEtiketi" text="\%0,0" styleClass="ozet-tutar, yazi-mor"/>
         </VBox>
     </HBox>
 
     <!-- altta iki liste karti satirlar controller icinden eklenecek -->
     <HBox spacing="20.0" VBox.vgrow="ALWAYS">
-        <VBox spacing="14.0" HBox.hgrow="ALWAYS" prefWidth="520.0"
-              style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 22;">
-            <Label text="En Yüksek 5 Harcama"
-                   style="-fx-text-fill: #1B2559; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <VBox spacing="14.0" HBox.hgrow="ALWAYS" prefWidth="520.0" styleClass="kart, kart-krem, kart-kose-kucuk" style="-fx-padding: 22;">
+            <Label text="En Yüksek 5 Harcama" styleClass="kart-baslik"/>
             <!-- oncelik kuyrugundan gelen satirlar buraya gelecek -->
             <VBox fx:id="enYuksekHarcamalarKutusu" spacing="10.0"/>
         </VBox>
 
-        <VBox spacing="14.0" HBox.hgrow="ALWAYS" prefWidth="520.0"
-              style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 22;">
-            <Label text="Geçen Aya Göre Kategori Karşılaştırması"
-                   style="-fx-text-fill: #1B2559; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <VBox spacing="14.0" HBox.hgrow="ALWAYS" prefWidth="520.0" styleClass="kart, kart-krem, kart-kose-kucuk" style="-fx-padding: 22;">
+            <Label text="Geçen Aya Göre Kategori Karşılaştırması" styleClass="kart-baslik"/>
             <!-- ozel dinamik diziden gelen karsilastirma satirlari buraya gelecek -->
             <VBox fx:id="kategoriKarsilastirmaKutusu" spacing="10.0"/>
         </VBox>

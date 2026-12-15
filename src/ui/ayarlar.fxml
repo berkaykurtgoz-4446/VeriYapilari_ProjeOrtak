@@ -12,94 +12,71 @@
 
 <!-- ayarlar sayfasi icin ayri fxml ana ekrana dokunmadan kart duzeni kuruyorum -->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="ui.AyarlarController" spacing="22.0"
-      styleClass="ana-zemin"
+      fx:controller="ui.AyarlarController" spacing="20.0"
       stylesheets="@tema.css">
-    <padding>
-        <Insets top="24.0" right="32.0" bottom="32.0" left="32.0"/>
-    </padding>
 
     <HBox alignment="CENTER_LEFT">
         <VBox spacing="4.0">
-            <Label text="Ayarlar" style="-fx-text-fill: #1B2559;">
-                <font>
-                    <Font name="System Bold" size="24.0"/>
-                </font>
-            </Label>
-            <Label text="Dosya yolları, uyarı eşikleri ve çıkış seçenekleri"
-                   style="-fx-text-fill: #A3AED0; -fx-font-size: 13px;"/>
+            <Label text="Ayarlar" styleClass="sayfa-baslik"/>
+            <Label text="Dosya yolları, uyarı eşikleri ve çıkış seçenekleri" styleClass="alt-bilgi"/>
         </VBox>
         <Region HBox.hgrow="ALWAYS"/>
         <!-- ayarları kaydetmek icin -->
-        <Button text="Kaydet" onAction="#kaydetTiklandi"
-                style="-fx-background-color: #4318FF; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-weight: bold; -fx-padding: 8 18 8 18;"/>
+        <Button text="Kaydet" onAction="#kaydetTiklandi" prefHeight="40.0" styleClass="mor-buton"/>
     </HBox>
 
     <!-- dosya ve esik ayarlari karti -->
-    <VBox spacing="14.0"
-          style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 22;">
-        <Label text="Veri ve Bildirim Ayarları"
-               style="-fx-text-fill: #1B2559; -fx-font-size: 16px; -fx-font-weight: bold;"/> 
+    <VBox spacing="14.0" styleClass="kart, kart-krem" style="-fx-padding: 24;">
+        <Label text="Veri ve Bildirim Ayarları" styleClass="kart-baslik"/>
 
         <VBox spacing="6.0">
-            <Label text="Bütçe Limit Dosyası" style="-fx-text-fill: #A3AED0; -fx-font-size: 12px;"/>
-            <TextField fx:id="limitDosyasiAlani" promptText="butce_limitleri.txt"
-                       style="-fx-background-color: #F4F7FE; -fx-background-radius: 10; -fx-padding: 10 12 10 12;"/>
+            <Label text="BÜTÇE LİMİT DOSYASI" styleClass="kart-etiket"/>
+            <TextField fx:id="limitDosyasiAlani" prefHeight="40.0" promptText="butce_limitleri.btc" styleClass="giris-kutusu"/>
         </VBox>
 
         <HBox spacing="24.0" alignment="CENTER_LEFT">
             <VBox spacing="6.0" HBox.hgrow="ALWAYS">
-                <Label text="Limit Uyarı Eşiği (%)" style="-fx-text-fill: #A3AED0; -fx-font-size: 12px;"/>
-                <TextField fx:id="limitEsigiAlani" promptText="80"
-                           style="-fx-background-color: #F4F7FE; -fx-background-radius: 10; -fx-padding: 10 12 10 12;"/>
+                <Label text="LİMİT UYARI EŞİĞİ (%)" styleClass="kart-etiket"/>
+                <TextField fx:id="limitEsigiAlani" prefHeight="40.0" promptText="80" styleClass="giris-kutusu"/>
             </VBox>
             <VBox spacing="6.0" HBox.hgrow="ALWAYS">
-                <Label text="Hedef Tasarruf Oranı (%)" style="-fx-text-fill: #A3AED0; -fx-font-size: 12px;"/>
-                <TextField fx:id="tasarrufHedefiAlani" promptText="10"
-                           style="-fx-background-color: #F4F7FE; -fx-background-radius: 10; -fx-padding: 10 12 10 12;"/>
+                <Label text="HEDEF TASARRUF ORANI (%)" styleClass="kart-etiket"/>
+                <TextField fx:id="tasarrufHedefiAlani" prefHeight="40.0" promptText="10" styleClass="giris-kutusu"/>
             </VBox>
         </HBox>
 		
 <!-- hesap ayarlari -->
-<VBox spacing="14.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 24;">
-   <children>
-      <Label text="Hesap Bilgileri" style="-fx-text-fill: #14161A; -fx-font-size: 16px; -fx-font-weight: bold;" />
-      <HBox alignment="CENTER_LEFT" spacing="12.0">
-         <children>
-            <Label fx:id="aktifKullaniciEtiketi" text="Aktif Hesap: -" style="-fx-text-fill: #1B2559; -fx-font-weight: bold;" />
-            <Region HBox.hgrow="ALWAYS" />
-            <Button text="Hesap Değiştir" onAction="#hesapDegistirTiklandi"
-                    style="-fx-background-color: #EEF2FF; -fx-text-fill: #4318FF; -fx-background-radius: 10; -fx-font-weight: bold; -fx-padding: 8 16 8 16; -fx-cursor: hand;" />
-         </children>
-      </HBox>
-      <HBox spacing="12.0">
-         <children>
-            <TextField fx:id="kullaniciAdiAlani" promptText="Kullanıcı adı" prefWidth="240.0"
-                       style="-fx-background-color: #F4F7FE; -fx-background-radius: 10; -fx-padding: 10 12 10 12;" />
-            <Button text="Profili Güncelle" onAction="#profilGuncelleTiklandi"
-                    style="-fx-background-color: #4318FF; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-weight: bold; -fx-padding: 10 16 10 16; -fx-cursor: hand;" />
-         </children>
-      </HBox>
-      <Label fx:id="hesapDurumEtiketi" text="" style="-fx-text-fill: #067647; -fx-font-size: 12px;" />
+        <VBox spacing="14.0" styleClass="ic-satir" style="-fx-padding: 20;">
+            <children>
+                <Label text="Hesap Bilgileri" styleClass="kart-baslik" />
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <Label fx:id="aktifKullaniciEtiketi" text="Aktif Hesap: -" style="-fx-text-fill: #1E1B2E; -fx-font-weight: bold; -fx-font-size: 14px;" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button text="Hesap Değiştir" onAction="#hesapDegistirTiklandi" prefHeight="40.0" styleClass="cerceve-buton" />
+                    </children>
+                </HBox>
+                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                    <children>
+                        <TextField fx:id="kullaniciAdiAlani" promptText="Kullanıcı adı" prefHeight="40.0" prefWidth="260.0" styleClass="giris-kutusu" />
+                        <Button text="Profili Güncelle" onAction="#profilGuncelleTiklandi" prefHeight="40.0" styleClass="mor-buton" />
+                    </children>
+                </HBox>
+                <Label fx:id="hesapDurumEtiketi" text="" style="-fx-text-fill: #067647; -fx-font-size: 12px;" />
    </children>
 </VBox>
         <!-- cikista otomatik kaydetme secenegi -->
-        <CheckBox fx:id="cikistaKaydetKutusu" selected="true" text="Çıkarken verileri otomatik kaydet"
-                  style="-fx-text-fill: #1B2559;"/>
+        <CheckBox fx:id="cikistaKaydetKutusu" selected="true" text="Çıkarken verileri otomatik kaydet" styleClass="onay-kutusu"/>
         <Label fx:id="durumEtiketi" text="" style="-fx-text-fill: #067647; -fx-font-size: 12px;"/>
     </VBox>
 
     <!-- cikis karti onay penceresini buradan aciyorum -->
-    <HBox alignment="CENTER_LEFT" spacing="12.0"
-          style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 20;">
+    <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="kart, kart-krem" style="-fx-padding: 22;">
         <VBox spacing="4.0">
-            <Label text="Uygulamadan Çıkış"
-                   style="-fx-text-fill: #1B2559; -fx-font-size: 15px; -fx-font-weight: bold;"/>
-            <Label text="Açık pencereyi kapatmadan önce onay istenir"
-                   style="-fx-text-fill: #A3AED0; -fx-font-size: 12px;"/>
+            <Label text="Uygulamadan Çıkış" styleClass="kart-baslik"/>
+            <Label text="Açık pencereyi kapatmadan önce onay istenir" styleClass="alt-bilgi"/>
         </VBox>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button text="Çıkış Yap" onAction="#cikisTiklandi"
-                style="-fx-background-color: #FEE4E2; -fx-text-fill: #D92D20; -fx-background-radius: 10; -fx-font-weight: bold; -fx-padding: 10 18 10 18;"/>
+        <Button text="Çıkış Yap" onAction="#cikisTiklandi" prefHeight="40.0" styleClass="tehlike-buton"/>
     </HBox>
 </VBox>

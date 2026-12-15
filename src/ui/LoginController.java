@@ -36,7 +36,7 @@ public class LoginController {
     private void handleGirisYap() {
         String secilen = hesapComboBox.getValue();
         if (secilen == null || secilen.isEmpty()) {
-            durumLabel.setStyle("-fx-text-fill: #EE5D50;");
+            durumLabel.setStyle("-fx-text-fill: #D92D20;");
             durumLabel.setText("Lütfen bir hesap seçin veya yeni hesap oluşturun.");
             return;
         }
@@ -48,7 +48,7 @@ public class LoginController {
     private void handleHesapOlustur() {
         String ad = yeniHesapField.getText();
         if (ad == null || ad.trim().isEmpty()) {
-            durumLabel.setStyle("-fx-text-fill: #EE5D50;");
+            durumLabel.setStyle("-fx-text-fill: #D92D20;");
             durumLabel.setText("Kullanıcı adı boş bırakılamaz.");
             return;
         }
@@ -60,10 +60,10 @@ public class LoginController {
             yeniHesapField.clear();
             hesaplariYenile();
             hesapComboBox.getSelectionModel().select(temizAd);
-            durumLabel.setStyle("-fx-text-fill: #05CD99;");
+            durumLabel.setStyle("-fx-text-fill: #067647;");
             durumLabel.setText("Hesap oluşturuldu! Giriş yapabilirsiniz.");
         } else {
-            durumLabel.setStyle("-fx-text-fill: #EE5D50;");
+            durumLabel.setStyle("-fx-text-fill: #D92D20;");
             durumLabel.setText("Bu isimde bir hesap zaten mevcut veya geçersiz.");
         }
     }
@@ -72,7 +72,7 @@ public class LoginController {
         try {
             var url = getClass().getResource("/ui/kbhts.fxml");
             if (url == null) {
-                durumLabel.setStyle("-fx-text-fill: #EE5D50;");
+                durumLabel.setStyle("-fx-text-fill: #D92D20;");
                 durumLabel.setText("kbhts.fxml bulunamadı.");
                 return;
             }
@@ -87,7 +87,7 @@ public class LoginController {
             stage.setMaximized(tamEkran);
         } catch (Exception e) {
             e.printStackTrace();
-            durumLabel.setStyle("-fx-text-fill: #EE5D50;");
+            durumLabel.setStyle("-fx-text-fill: #D92D20;");
             durumLabel.setText("Hata: " + e.getMessage());
         }
     }

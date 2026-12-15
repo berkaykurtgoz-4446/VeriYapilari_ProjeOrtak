@@ -14,7 +14,6 @@ import javafx.scene.control.ListCell;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.Tooltip;
 import javafx.geometry.Pos;
-import javafx.scene.effect.ColorAdjust;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -36,6 +35,8 @@ import javafx.scene.control.MenuItem;
 import javafx.geometry.Side;
 import javafx.scene.control.TextInputDialog;
 import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
+import javafx.stage.StageStyle;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.layout.FlowPane;
@@ -197,7 +198,7 @@ public class ArayuzController {
         // aciklama kutusuna her harf yazildiginda oneriler yenilenir
         aciklamaAlani.textProperty().addListener((ozellik, eskiMetin, yeniMetin) -> onerileriGoster(yeniMetin));
         // oneri listesi: beyaz zemin, secili satir acik mor
-        oneriMenusu.setStyle("-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #EFE6DA; -fx-border-radius: 8; -fx-accent: #EEF2FF; -fx-selection-bar: #EEF2FF; -fx-selection-bar-text: #4318FF;");
+        oneriMenusu.setStyle("-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #EFE6DA; -fx-border-radius: 8; -fx-accent: #F3ECFA; -fx-selection-bar: #F3ECFA; -fx-selection-bar-text: #4B2A7A;");
 
         turKutusu.getItems().addAll("GELIR", "GIDER");
         turKutusu.setValue("GIDER");
@@ -218,35 +219,35 @@ public class ArayuzController {
         // kutulara tiklaninca cerceve mor, cikinca gri olsun
         // -fx-focus-color ve -fx-faint-focus-color: javafx'in kendi mavi odak cizgisini kapatir, sadece bizim mor cerceve gorunur
         String yaziStili="-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-border-color: ";
-        odakRengiEkle(tutarAlani, tutarAlani, yaziStili+"#C8CCD4;", yaziStili+"#4318FF;");
-        odakRengiEkle(aciklamaAlani, aciklamaAlani, yaziStili+"#C8CCD4;", yaziStili+"#4318FF;");
-        odakRengiEkle(tarihSecici, tarihSecici, yaziStili+"#C8CCD4;", yaziStili+"#4318FF;");
+        odakRengiEkle(tutarAlani, tutarAlani, yaziStili+"#E4D6C3;", yaziStili+"#4B2A7A;");
+        odakRengiEkle(aciklamaAlani, aciklamaAlani, yaziStili+"#E4D6C3;", yaziStili+"#4B2A7A;");
+        odakRengiEkle(tarihSecici, tarihSecici, yaziStili+"#E4D6C3;", yaziStili+"#4B2A7A;");
 
         // -fx-accent ve -fx-selection-bar: acilan listede secili ve uzerine gelinen satirin zemini, -fx-selection-bar-text: o satirin yazi rengi
-        String turStili="-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-accent: #EEF2FF; -fx-selection-bar: #EEF2FF; -fx-selection-bar-non-focused: #EEF2FF; -fx-selection-bar-text: #4318FF; -fx-border-color: ";
+        String turStili="-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-accent: #F3ECFA; -fx-selection-bar: #F3ECFA; -fx-selection-bar-non-focused: #F3ECFA; -fx-selection-bar-text: #4B2A7A; -fx-border-color: ";
 
-        odakRengiEkle(turKutusu, turKutusu, turStili+"#C8CCD4;", turStili+"#4318FF;");
-        odakRengiEkle(kategoriKutusu, kategoriKutusu, turStili+"#C8CCD4;", turStili+"#4318FF;");
+        odakRengiEkle(turKutusu, turKutusu, turStili+"#E4D6C3;", turStili+"#4B2A7A;");
+        odakRengiEkle(kategoriKutusu, kategoriKutusu, turStili+"#E4D6C3;", turStili+"#4B2A7A;");
 
         String aramaStili="-fx-background-color: white; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 0 12 0 12; -fx-border-color: ";
-        odakRengiEkle(aramaAlani, aramaKutusu, aramaStili+"#C8CCD4;", aramaStili+"#4318FF;");
+        odakRengiEkle(aramaAlani, aramaKutusu, aramaStili+"#E4D6C3;", aramaStili+"#4B2A7A;");
 
         // filtre seridindeki kutular: beyaz zemin, tiklaninca mor cerceve
         String filtreStili = "-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-border-color: ";
-        odakRengiEkle(aciklamaFiltresi, aciklamaFiltresi, filtreStili + "#C8CCD4;", filtreStili + "#4318FF;");
+        odakRengiEkle(aciklamaFiltresi, aciklamaFiltresi, filtreStili + "#E4D6C3;", filtreStili + "#4B2A7A;");
         aciklamaFiltresi.textProperty().addListener((ozellik, eskiMetin, yeniMetin) -> listeyiGuncelle()); // her harf yazildiginda liste yeniden suzulur
 
         // filtre seridindeki secim kutulari: beyaz zemin, acilan listede acik mor secim rengi
-        String filtreSecimStili="-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-accent: #EEF2FF; -fx-selection-bar: #EEF2FF; -fx-selection-bar-non-focused: #EEF2FF; -fx-selection-bar-text: #4318FF; -fx-border-color: ";
-        odakRengiEkle(turFiltresi, turFiltresi, filtreSecimStili+"#C8CCD4;", filtreSecimStili+"#4318FF;");
-        odakRengiEkle(kategoriFiltresi, kategoriFiltresi, filtreSecimStili+"#C8CCD4;", filtreSecimStili+"#4318FF;");
-        odakRengiEkle(baslangicFiltresi, baslangicFiltresi, filtreSecimStili+"#C8CCD4;", filtreSecimStili+"#4318FF;");
-        odakRengiEkle(bitisFiltresi, bitisFiltresi, filtreSecimStili+"#C8CCD4;", filtreSecimStili+"#4318FF;");
+        String filtreSecimStili="-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-accent: #F3ECFA; -fx-selection-bar: #F3ECFA; -fx-selection-bar-non-focused: #F3ECFA; -fx-selection-bar-text: #4B2A7A; -fx-border-color: ";
+        odakRengiEkle(turFiltresi, turFiltresi, filtreSecimStili+"#E4D6C3;", filtreSecimStili+"#4B2A7A;");
+        odakRengiEkle(kategoriFiltresi, kategoriFiltresi, filtreSecimStili+"#E4D6C3;", filtreSecimStili+"#4B2A7A;");
+        odakRengiEkle(baslangicFiltresi, baslangicFiltresi, filtreSecimStili+"#E4D6C3;", filtreSecimStili+"#4B2A7A;");
+        odakRengiEkle(bitisFiltresi, bitisFiltresi, filtreSecimStili+"#E4D6C3;", filtreSecimStili+"#4B2A7A;");
 
 
         // tutar araligi kutulari: aciklama filtresiyle ayni gorunum, her yazildiginda liste yeniden suzulur
-        odakRengiEkle(enAzFiltresi, enAzFiltresi, filtreStili + "#C8CCD4;", filtreStili + "#4318FF;");
-        odakRengiEkle(enCokFiltresi, enCokFiltresi, filtreStili + "#C8CCD4;", filtreStili + "#4318FF;");
+        odakRengiEkle(enAzFiltresi, enAzFiltresi, filtreStili + "#E4D6C3;", filtreStili + "#4B2A7A;");
+        odakRengiEkle(enCokFiltresi, enCokFiltresi, filtreStili + "#E4D6C3;", filtreStili + "#4B2A7A;");
         enAzFiltresi.textProperty().addListener((ozellik, eskiMetin, yeniMetin) -> listeyiGuncelle());
         enCokFiltresi.textProperty().addListener((ozellik, eskiMetin, yeniMetin) -> listeyiGuncelle());
 
@@ -267,16 +268,11 @@ public class ArayuzController {
         // siralama secenekleri, tarih secenekleri listeyi bastan/sondan gezer, digerleri merge sort ile siralanir
         siralamaKutusu.getItems().addAll("Tarih: yeniden eskiye", "Tarih: eskiden yeniye", "Tutar: çoktan aza", "Tutar: azdan çoğa", "Açıklama: A → Z");
         siralamaKutusu.setValue("Tarih: yeniden eskiye");
-        odakRengiEkle(siralamaKutusu, siralamaKutusu, turStili+"#C8CCD4;", turStili+"#4318FF;"); // tur kutusuyla ayni gorunum
+        odakRengiEkle(siralamaKutusu, siralamaKutusu, turStili+"#E4D6C3;", turStili+"#4B2A7A;"); // tur kutusuyla ayni gorunum
         siralamaKutusu.setOnAction(olay -> listeyiGuncelle());
 
         kumbaralariGoster();
         listeyiGuncelle();
-
-        // sol menudeki ikonlar koyu renkli oldugu icin mor zeminde siliniyordu: rengi alinip acik griye cevrilir
-        ColorAdjust acikIkon = new ColorAdjust(0, -1, 0.7, 0); // ton, doygunluk (-1 = renksiz), parlaklik, kontrast
-        Button[] menuButonlari = {genelBakisMenu, butceMenu, raporlarMenu, islemlerMenu};
-        for(Button m : menuButonlari) m.getGraphic().setEffect(acikIkon);
 
         genelBakisSekmesineGec(); // acilista genel bakis secili gorunsun
     }
@@ -359,14 +355,32 @@ public class ArayuzController {
         vazgecButonu.setManaged(false);
     }
 
-
     // hatali giriste kullaniciya uyari penceresi gosterir
     private void uyariGoster(String mesaj) {
         Alert uyari = new Alert(Alert.AlertType.WARNING);
-        uyari.setTitle("Hatalı giriş");
-        uyari.setHeaderText(null);
+        uyari.setHeaderText("Hatalı giriş"); // baslik cubugu kalktigi icin baslik pencerenin icinde yazilir
         uyari.setContentText(mesaj);
+        uyari.setGraphic(pencereIkonu("!", "pencere-ikon-uyari"));
+        ((Button) uyari.getDialogPane().lookupButton(ButtonType.OK)).setText("Tamam");
+        pencereyiSusle(uyari);
         uyari.showAndWait();
+    }
+
+    // pencereyi temaya uydurur: windows baslik cubugu kalkar, krem yuvarlak koseli kart olur, ana pencerenin ortasinda acilir
+    private void pencereyiSusle(Dialog<?> pencere) {
+        DialogPane panel = pencere.getDialogPane();
+        panel.getStylesheets().add(getClass().getResource("tema.css").toExternalForm()); // pencere ayri sahne oldugu icin tema ayrica eklenir
+        panel.getStyleClass().add("ozel-pencere");
+        pencere.initOwner(genelBakisSayfasi.getScene().getWindow()); // uygulamanin ortasinda acilsin
+        pencere.initStyle(StageStyle.TRANSPARENT); // baslik cubugu ve kenarlik olmaz
+        if(panel.getScene() != null) panel.getScene().setFill(Color.TRANSPARENT); // yuvarlak koselerin disi saydam kalsin
+    }
+
+    // pencerelerin basindaki yuvarlak ikon: "!" uyari icin kirmizi, "?" soru icin mor
+    private Label pencereIkonu(String isaret, String renkSinifi) {
+        Label ikon = new Label(isaret);
+        ikon.getStyleClass().addAll("pencere-ikon", renkSinifi);
+        return ikon;
     }
 
     // ileri al butonuna basinca calisir
@@ -588,7 +602,7 @@ public class ArayuzController {
         duzenle.setMinWidth(30);
         duzenle.setPrefWidth(30);
         duzenle.setStyle("-fx-background-color: transparent; -fx-padding: 4; -fx-cursor: hand;");
-        duzenle.setOnMouseEntered(olay -> kalem.setStroke(Color.web("#4318FF")));
+        duzenle.setOnMouseEntered(olay -> kalem.setStroke(Color.web("#4B2A7A")));
         duzenle.setOnMouseExited(olay -> kalem.setStroke(Color.web("#8A7F98")));
         duzenle.setOnAction(olay -> duzenleTiklandi(islem));
 
@@ -663,6 +677,17 @@ public class ArayuzController {
     private void zilNoktasiniGuncelle() {
         // kuyrukta bekleyen ya da panelde okunmamis bildirim varsa nokta gorunur
         zilNoktasi.setVisible(bildirimler.BildirimVarMi() || bildirimPaneli.okunmamisSayisi() > 0);
+    }
+
+
+    // kumbaralara atilan para dusulmus guncel bakiye: butun gelirler - butun giderler - kumbaralardaki para
+    private double bakiyeHesapla() {
+        double bakiye = 0;
+        for(Islem islem : yonetici.gecmisiGetir().diziyeCevir()) {
+            if(islem.turGetir().equals("GELIR")) bakiye += islem.tutarGetir();
+            else bakiye -= islem.tutarGetir();
+        }
+        return bakiye - kumbaraYonetici.toplamPara();
     }
 
 
@@ -974,11 +999,14 @@ public class ArayuzController {
     // filtre seridindeki kategori kutusunu doldurur, secili filtre listede hala varsa korunur
     private void kategoriFiltresiniDoldur() {
         String secili = kategoriFiltresi.getValue();
+        kategoriFiltresi.setOnAction(null); // doldururken her setAll/setValue'da liste bastan cizilmesin (sekme gecisinde donma buydu)
         kategoriFiltresi.getItems().setAll("Tüm kategoriler", "Maaş");
         kategoriFiltresi.getItems().addAll(butceYoneticisi.kategorileriGetir());
         if(secili != null && kategoriFiltresi.getItems().contains(secili)) kategoriFiltresi.setValue(secili);
         else kategoriFiltresi.setValue("Tüm kategoriler");
         kategoriFiltresi.setButtonCell(new KategoriHucresi()); // liste yenilenince secili kategori kutuda tekrar gorunsun
+        kategoriFiltresi.setOnAction(olay -> listeyiGuncelle()); // dinleyici geri takilir
+        if(secili != null && !secili.equals(kategoriFiltresi.getValue())) listeyiGuncelle(); // secili kategori silinmisse liste bir kere yenilenir
     }
 
     // genel bakistaki kumbaralar kartini bastan doldurur: her kumbara icin kavanoz ve altinda adi
@@ -1034,6 +1062,13 @@ public class ArayuzController {
             para.setStyle("-fx-background-color: " + Kavanoz.RENKLER[s] + "; -fx-font-weight: bold; -fx-cursor: hand; " + sekil);
 
             para.setOnAction(olay -> {
+                // bakiyede bu kadar para yoksa kumbaraya atilmaz, kirmizi uyari yazilir
+                if(bakiyeHesapla() < Kumbara.DEGERLER[sira]) {
+                    atilan.setText("Bakiye yetersiz! Kalan bakiye: " + String.format(Locale.forLanguageTag("tr-TR"), "%,.2f ₺", bakiyeHesapla()));
+                    atilan.setStyle("-fx-text-fill: #D92D20; -fx-font-weight: bold;");
+                    return;
+                }
+                atilan.setStyle("-fx-text-fill: #8A7F98;"); // onceki uyari kirmizisi silinir
                 try {
                     kumbaraYonetici.paraAt(kumbara, sira);
                 }catch(IOException e) {
@@ -1051,13 +1086,17 @@ public class ArayuzController {
 
         pencere.getDialogPane().setMinHeight(Region.USE_PREF_SIZE); // pencere icerigine gore uzasin, butonlar kesilmesin
 
+        pencereyiSusle(pencere);
+
         pencere.showAndWait();
     }
 
     // kir butonuna basinca onay ister, kumbarayi kirar ve paralari kucukten buyuge sayarak toplami gosterir
     private void kumbarayiKir(Kumbara kumbara) {
         Alert onay=new Alert(Alert.AlertType.CONFIRMATION, kumbara.adGetir() + " kumbarasını kırmak istediğine emin misin?");
-        onay.setHeaderText(null);
+        onay.setHeaderText("Kumbarayı kır");
+        onay.setGraphic(pencereIkonu("?", "pencere-ikon-soru"));
+        pencereyiSusle(onay);
 
         onay.setTitle("Kumbarayı kır");
         ((Button) onay.getDialogPane().lookupButton(ButtonType.OK)).setText("Kır");
@@ -1104,6 +1143,7 @@ public class ArayuzController {
         pencere.getDialogPane().setContent(icerik);
 
         pencere.getDialogPane().setPrefSize(380, 320); // pencerenin boyutunu sabitliyoruz, tamam butonu kesilmesin
+        pencereyiSusle(pencere);
 
         // her adimda bir para cikar, toplam artar; butun sayim en fazla yaklasik 3 saniye surer
         int[] toplam = {0};
@@ -1134,15 +1174,36 @@ public class ArayuzController {
         pencere.setTitle("Yeni kumbara");
         pencere.setHeaderText("Kumbaranın adı ne olsun?");
         pencere.setContentText("Ad:");
+        pencere.setGraphic(pencereIkonu("+", "pencere-ikon-soru"));
+        pencereyiSusle(pencere);
 
         ((Button) pencere.getDialogPane().lookupButton(ButtonType.OK)).setText("Tamam");
         ((Button) pencere.getDialogPane().lookupButton(ButtonType.CANCEL)).setText("İptal");
 
         Optional<String> sonuc = pencere.showAndWait(); // kullanici tamam veya iptal diyene kadar bekler
-        if(sonuc.isPresent() && !sonuc.get().isBlank()) {
-            kumbaraYonetici.kumbaraEkle(sonuc.get().trim());
-            kumbaralariGoster();
+        if(sonuc.isEmpty() || sonuc.get().isBlank()) return; // iptal edildi veya bos birakildi
+        String ad = sonuc.get().trim();
+
+        // ; dosyada ayirici oldugu icin adda olursa kumbaralar.btc okunurken satir bozulur
+        if(ad.contains(";")) {
+            uyariGoster("Kumbara adında ; karakteri kullanılamaz.");
+            return;
         }
+        // uzun ad kavanozun etiketine sigmiyor
+        if(ad.length() > 20) {
+            uyariGoster("Kumbara adı en fazla 20 karakter olabilir.");
+            return;
+        }
+        // ayni adla ikinci kumbara acilmaz, kavanozlar karisir
+        for(int i = 0; i < kumbaraYonetici.sayi(); i++) {
+            if(kumbaraYonetici.getir(i).adGetir().equalsIgnoreCase(ad)) {
+                uyariGoster(ad + " adında bir kumbara zaten var.");
+                return;
+            }
+        }
+
+        kumbaraYonetici.kumbaraEkle(ad);
+        kumbaralariGoster();
     }
 
     // filtre seridindeki temizle butonuna basinca butun filtreleri baslangic haline getirir
@@ -1170,10 +1231,10 @@ public class ArayuzController {
                 String temel = "-fx-background-radius: 8; -fx-alignment: center; -fx-padding: 4; -fx-pref-width: 36; -fx-min-weight: 36; -fx-pref-height: 32;";
                 if(gun.equals(secici.getValue())) {
                     // secili gun: mor zemin, beyaz yazi
-                    setStyle(temel + "-fx-background-color: #4318FF; -fx-text-fill: white; -fx-font-weight: bold;");
+                    setStyle(temel + "-fx-background-color: #4B2A7A; -fx-text-fill: white; -fx-font-weight: bold;");
                 }else if(gun.equals(LocalDate.now())) {
                     // bugun: mor cerceve
-                    setStyle(temel + "-fx-background-color: white; -fx-text-fill: #4318FF; -fx-border-color: #4318FF; -fx-border-radius: 8;");
+                    setStyle(temel + "-fx-background-color: white; -fx-background-insets: 2; -fx-text-fill: #4B2A7A; -fx-border-color: #4B2A7A; -fx-border-width: 1.5; -fx-border-insets: 2; -fx-border-radius: 8;"); // cerceve 2 piksel iceride: komsu gunler ustune binmesin
                 }else if(getStyleClass().contains("previous-month") || getStyleClass().contains("next-month")) {
                     // onceki veya sonraki aya ait gun: soluk gri yapiyoruz
                     setStyle(temel + "-fx-background-color: white; -fx-text-fill: #B0B7C3;");

@@ -340,3 +340,201 @@
     -fx-background-position: right 14 bottom 10;
     -fx-background-repeat: no-repeat;
 }
+
+
+/* sol menu ikonlari (SVG): normalde krem-lila, uzerine gelince beyaz, seciliyken altin */
+.menu-ikon {
+    -fx-fill: transparent;
+    -fx-stroke: #CFC4E0;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+.menu-butonu:hover .menu-ikon {
+    -fx-stroke: #FFFFFF;
+}
+.menu-secili .menu-ikon, .menu-secili:hover .menu-ikon {
+    -fx-stroke: #F6D27A;
+}
+.menu-butonu {
+    -fx-graphic-text-gap: 14;
+}
+
+
+/* uyari, onay ve kumbara pencereleri: krem, yuvarlak koseli kart */
+.ozel-pencere {
+    -fx-background-color: linear-gradient(to bottom right, #FFFDF8, #F7EEE1);
+    -fx-background-radius: 20;
+    -fx-border-color: #DCC9AE;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 20;
+    -fx-padding: 6 8 10 8;
+}
+.ozel-pencere > .header-panel {
+    -fx-background-color: transparent;
+    -fx-padding: 18 20 4 20;
+}
+.ozel-pencere > .header-panel .label {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E1B2E;
+}
+.ozel-pencere > .content {
+    -fx-padding: 10 22 8 22;
+}
+.ozel-pencere .content.label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #3F3650;
+}
+.ozel-pencere > .button-bar > .container {
+    -fx-padding: 8 16 6 16;
+}
+/* pencere butonlari: cerceveli beyaz, ana buton mor */
+.ozel-pencere .button {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #3B2160;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-border-color: #CDBBEA;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 12;
+    -fx-padding: 8 22 8 22;
+    -fx-cursor: hand;
+}
+.ozel-pencere .button:default {
+    -fx-background-color: linear-gradient(to bottom right, #4B2A7A, #2B1746);
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: transparent;
+}
+.ozel-pencere .text-field {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E4D6C3;
+    -fx-border-radius: 10;
+    -fx-padding: 8 12 8 12;
+}
+
+/* pencerelerin basindaki yuvarlak ikon */
+.pencere-ikon {
+    -fx-min-width: 42; -fx-min-height: 42;
+    -fx-max-width: 42; -fx-max-height: 42;
+    -fx-background-radius: 21;
+    -fx-alignment: center;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.pencere-ikon-uyari {
+    -fx-background-color: #FEE4E2;
+    -fx-text-fill: #D92D20;
+}
+.pencere-ikon-soru {
+    -fx-background-color: #F3ECFA;
+    -fx-text-fill: #3B2160;
+}
+
+
+/* ===== diger sekmeler: butonlar, kutular, satirlar ===== */
+.mor-buton {
+    -fx-background-color: linear-gradient(to bottom right, #4B2A7A, #2B1746);
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+.mor-buton:hover { -fx-background-color: linear-gradient(to bottom right, #5A3590, #3A2260); }
+
+.cerceve-buton {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #3B2160;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-border-color: #CDBBEA;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 12;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+.cerceve-buton:hover { -fx-background-color: #F6F0FC; }
+
+.tehlike-buton {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #D92D20;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-border-color: #F4B4AE;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 12;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+.tehlike-buton:hover { -fx-background-color: #FEF3F2; }
+
+/* yazi ve secim kutulari: beyaz, krem cerceve, tiklaninca mor */
+.giris-kutusu {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-border-color: #E4D6C3;
+    -fx-border-radius: 12;
+    -fx-padding: 8 12 8 12;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-accent: #F3ECFA;
+    -fx-selection-bar: #F3ECFA;
+    -fx-selection-bar-non-focused: #F3ECFA;
+    -fx-selection-bar-text: #3B2160;
+}
+.giris-kutusu:focused { -fx-border-color: #4B2A7A; }
+.combo-box.giris-kutusu { -fx-padding: 2 4 2 4; }
+
+/* onay kutusu: secilince mor */
+.onay-kutusu { -fx-text-fill: #1E1B2E; -fx-font-weight: bold; -fx-cursor: hand; }
+.onay-kutusu > .box {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 6;
+    -fx-border-color: #CDBBEA;
+    -fx-border-radius: 6;
+}
+.onay-kutusu:selected > .box { -fx-background-color: #4B2A7A; -fx-border-color: #4B2A7A; }
+.onay-kutusu:selected > .box > .mark { -fx-background-color: #FFFFFF; }
+
+/* filtre seridi: kartin icinde hafif krem bant */
+.serit {
+    -fx-background-color: #FBF6EE;
+    -fx-background-radius: 14;
+    -fx-border-color: #EFE6DA;
+    -fx-border-radius: 14;
+    -fx-padding: 10 12 10 12;
+}
+
+/* kart icindeki satirlar */
+.ic-satir {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+    -fx-border-color: #EFE6DA;
+    -fx-border-radius: 14;
+    -fx-padding: 12 16 12 16;
+}
+
+/* ozet kartlarindaki rakam ve yazi renkleri */
+.ozet-tutar { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1E1B2E; }
+.yazi-yesil   { -fx-text-fill: #1C7048; }
+.yazi-kirmizi { -fx-text-fill: #D92D20; }
+.yazi-mor     { -fx-text-fill: #4B2A7A; }
+
+
+/* tarih kutulari: sagdaki takvim dugmesi ve icteki yazi kutusu saydam olsun ki cerceve tam gorunsun */
+.date-picker > .text-field {
+    -fx-background-color: transparent;
+}
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 10 0 6;
+    -fx-cursor: hand;
+}
+.date-picker > .arrow-button > .arrow {
+    -fx-background-color: #8A7F98; /* takvim ikonu gri-mor */
+}
+.date-picker > .arrow-button:hover > .arrow {
+    -fx-background-color: #4B2A7A;
+}
