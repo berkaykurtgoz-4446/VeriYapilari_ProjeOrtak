@@ -16,11 +16,22 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import managers.ButceYoneticisi;
 import managers.IslemGecmisi;
+import javafx.scene.control.ListCell;
+import managers.OturumYonetimi;
 
 // butce sekmesindeki form, filtre, siralama ve silme islerini topluyorum
 public class ButceController {
 
-	private static final String LIMIT_DOSYASI = "butce_limitleri.txt";
+	private String limitDosyasiYolu() {
+	    if (OturumYonetimi.getAktifKullanici() == null) {
+	        OturumYonetimi.baslat();
+	        String[] hesaplar = OturumYonetimi.kayitliHesaplariGetir();
+	        if (hesaplar.length > 0) {
+	            OturumYonetimi.girisYap(hesaplar[0]);
+	        }
+	    }
+	    return OturumYonetimi.getDosyaYolu("butce_limitleri.txt");
+	}
 
 	@FXML private ComboBox<String> kategoriKutusu;
 	@FXML private TextField limitAlani;
@@ -39,13 +50,14 @@ public class ButceController {
 	@FXML
 	public void initialize() {
 		kategoriKutusu.getItems().addAll(Kategoriler.GIDER);
+		kategoriKutusuIkonlariniBagla();
 	}
 
 	// yoneticisi baglayip kayitli limitleri cekiyorum
 	public void yoneticideBagla(ButceYoneticisi yoneticisi) {
 		this.butceYoneticisi = yoneticisi;
 		try {
-			this.butceYoneticisi.limitleriYukle(LIMIT_DOSYASI);
+			this.butceYoneticisi.limitleriYukle(limitDosyasiYolu());
 		} catch (IOException ignored) {
 		}
 		kutudakiKategorileriSenkronizeEt();
@@ -64,9 +76,7 @@ public class ButceController {
 			return;
 		}
 
-		String kategori = kategoriKutusu.getEditor() != null
-				? kategoriKutusu.getEditor().getText().trim()
-				: (kategoriKutusu.getValue() == null ? "" : kategoriKutusu.getValue().trim());
+		String kategori = kategoriKutusu.getValue() == null ? "" : kategoriKutusu.getValue().trim();
 		String limitMetni = limitAlani.getText().trim().replace(',', '.');
 
 		if (kategori.isEmpty() || limitMetni.isEmpty()) {
@@ -84,7 +94,7 @@ public class ButceController {
 			}
 
 			butceYoneticisi.limitBelirle(kategori, limit);
-			butceYoneticisi.limitleriKaydet(LIMIT_DOSYASI); // yeni kategoriyi de dosyaya isliyorum
+			butceYoneticisi.limitleriKaydet(limitDosyasiYolu()); // yeni kategoriyi de dosyaya isliyorum
 			kutudakiKategorileriSenkronizeEt();
 			kategoriKutusu.setValue(kategori);
 			limitAlani.clear();
@@ -108,7 +118,7 @@ public class ButceController {
 			return;
 		}
 		try {
-			butceYoneticisi.limitleriKaydet(LIMIT_DOSYASI);
+			butceYoneticisi.limitleriKaydet(limitDosyasiYolu());
 			durumMesajiEtiketi.setStyle("-fx-text-fill: #067647;");
 			durumMesajiEtiketi.setText("Limitler kaydedildi.");
 		} catch (IOException ex) {
@@ -279,11 +289,34 @@ public class ButceController {
 			return;
 		}
 		try {
-			butceYoneticisi.limitleriKaydet(LIMIT_DOSYASI);
+			butceYoneticisi.limitleriKaydet(limitDosyasiYolu());
 		} catch (IOException ignored) {
 		}
 		durumMesajiEtiketi.setStyle("-fx-text-fill: #067647;");
 		durumMesajiEtiketi.setText(kategori + " silindi.");
 		kartlariYenile();
+	}
+	
+	private void kategoriKutusuIkonlariniBagla() {
+	    kategoriKutusu.setCellFactory(lv -> kategoriHucreOlustur());
+	    kategoriKutusu.setButtonCell(kategoriHucreOlustur());
+	}
+
+	private ListCell<String> kategoriHucreOlustur() {
+	    return new ListCell<>() {
+	        @Override
+	        protected void updateItem(String kategori, boolean bos) {
+	            super.updateItem(kategori, bos);
+	            if (bos || kategori == null || kategori.isBlank()) {
+	                setGraphic(null);
+	                setText(kategoriKutusu != null ? kategoriKutusu.getPromptText() : null);
+	                return;
+	            }
+
+	            setText(kategori);
+	            setGraphic(Kategoriler.ikonKutusu(kategori, 18));
+	            setStyle("-fx-padding: 3 6 3 6; -fx-font-size: 13px;");
+	        }
+	    };
 	}
 }

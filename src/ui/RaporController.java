@@ -38,10 +38,10 @@ public class RaporController {
     @FXML
     public void initialize() {
         if (aySecici != null) {
-            aySecici.getItems().addAll(
-                    "Ocak", "Subat", "Mart", "Nisan", "Mayis", "Haziran",
-                    "Temmuz", "Agustos", "Eylul", "Ekim", "Kasim", "Aralik"
-            );
+        	aySecici.getItems().addAll(
+        	        "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+        	        "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+        	);
             aySecici.getSelectionModel().select(seciliAy - 1);
             aySecici.setOnAction(e -> {
                 seciliAy = aySecici.getSelectionModel().getSelectedIndex() + 1;
@@ -80,7 +80,7 @@ public class RaporController {
         toplamGelirEtiketi.setText(String.format(tr, "%,.2f ₺", rapor.toplamGelirGetir()));
         toplamGiderEtiketi.setText(String.format(tr, "%,.2f ₺", rapor.toplamGiderGetir()));
         bakiyeEtiketi.setText(String.format(tr, "%,.2f ₺", rapor.bakiyeGetir()));
-        tasarrufOraniEtiketi.setText(String.format(tr, "%%% .1f", rapor.tasarrufOraniGetir()).replace(" ", ""));
+        tasarrufOraniEtiketi.setText(String.format(tr, "%%%.1f", rapor.tasarrufOraniGetir()));
 
         enYuksekHarcamalariDoldur(tr);
         kategoriKarsilastirmasiniDoldur(tr);
@@ -92,7 +92,7 @@ public class RaporController {
         Islem[] enYuksekler = rapor.enYuksek5HarcamayiGetir();
 
         if (enYuksekler.length == 0) {
-            Label bos = new Label("Henuz gider kaydi yok.");
+            Label bos = new Label("Henüz gider kaydı yok.");
             bos.setStyle("-fx-text-fill: #A3AED0;");
             enYuksekHarcamalarKutusu.getChildren().add(bos);
             return;
@@ -136,7 +136,7 @@ public class RaporController {
 
         OzelDinamikDizi.KategoriKarsilastirma[] liste = dizi.aylikKategoriKarsilastir(seciliYil, seciliAy);
         if (liste.length == 0) {
-            Label bos = new Label("Bu ay icin karsilastirma verisi yok.");
+            Label bos = new Label("Bu ay için karşılaştırma verisi yok.");
             bos.setStyle("-fx-text-fill: #A3AED0;");
             kategoriKarsilastirmaKutusu.getChildren().add(bos);
             return;
