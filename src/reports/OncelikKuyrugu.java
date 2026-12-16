@@ -110,7 +110,7 @@ public class OncelikKuyrugu {
 			System.out.println("Oncelik Kuyrugu bos.");
 			return;
 		}
-		//yazdirirken asil kurugu bozmamak için 
+		//yazdirirken asil kuyrugu bozmamak için 
 		OncelikKuyrugu kopya = kopyala();
 		int sira = 1;
 		while (!kopya.bosMu()) {

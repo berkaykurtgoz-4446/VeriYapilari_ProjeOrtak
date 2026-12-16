@@ -154,4 +154,45 @@ public class OturumYonetimi {
         // Örn: veriler/kullaniciAdi/islemler.btc
         return ANA_KLASOR + File.separator + aktifKullanici + File.separator + dosyaAdi;
     }
+    
+    public static boolean profilAdiGuncelle(String yeniKullaniciAdi) {
+        if (aktifKullanici == null || yeniKullaniciAdi == null) {
+            return false;
+        }
+
+        String temizAd = yeniKullaniciAdi.trim().replaceAll("[^a-zA-Z0-9_çğıöşüÇĞİÖŞÜ]", "_");
+        if (temizAd.isEmpty()) {
+            return false;
+        }
+
+        // Aynı isim girildiyse değişiklik gerekmez
+        if (temizAd.equals(aktifKullanici)) {
+            return true;
+        }
+
+        File eskiKlasor = new File(ANA_KLASOR, aktifKullanici);
+        File yeniKlasor = new File(ANA_KLASOR, temizAd);
+
+        // Hedef hesap klasörü zaten varsa çakışmayı önle
+        if (yeniKlasor.exists()) {
+            return false;
+        }
+
+        if (eskiKlasor.exists()) {
+            try {
+                Files.move(eskiKlasor.toPath(), yeniKlasor.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            } catch (IOException e) {
+                e.printStackTrace();
+                return false;
+            }
+        } else {
+            // Eski klasör yoksa yeni hesap klasörü ve dosyalarını oluştur
+            if (!hesapOlustur(temizAd)) {
+                return false;
+            }
+        }
+
+        aktifKullanici = temizAd;
+        return true;
+    }
 }

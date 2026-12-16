@@ -41,15 +41,26 @@ public class AyarlarController {
         limitEsigiAlani.setText("80");
         tasarrufHedefiAlani.setText("10");
         ayarlariYukle();
-
-        // giris yapilan hesabin adi hesap bilgileri kartinda gorunsun
+    
+        // giris yapilan hesabin adi hesap bilgileri kartinda gorunsun ve kutuya gelsin
         String aktif = OturumYonetimi.getAktifKullanici();
-        if (aktif != null) aktifKullaniciEtiketi.setText("Aktif Hesap: " + aktif);
+        if (aktif != null) {
+            aktifKullaniciEtiketi.setText("Aktif Hesap: " + aktif);
+            if (kullaniciAdiAlani != null && kullaniciAdiAlani.getText().isEmpty()) {
+                kullaniciAdiAlani.setText(aktif);
+            }
+        } 
     }
     
     //giriş ekranına dönüş ve hesap değiştirme akışı 
     public void hesapDegistirKancasiBagla(Runnable kanca) {
         this.onHesapDegistir = kanca;
+    }
+    
+    private java.util.function.Consumer<String> onProfilGuncellendi;
+
+    public void profilGuncellendiKancasiBagla(java.util.function.Consumer<String> kanca) {
+        this.onProfilGuncellendi = kanca;
     }
 
     // ana pencere isterse cikista kendi kaydetme metodunu baglayabilir
@@ -168,9 +179,22 @@ public class AyarlarController {
             hesapDurumEtiketi.setText("Kullanıcı adı boş olamaz.");
             return;
         }
-        if (aktifKullaniciEtiketi != null) {
-            aktifKullaniciEtiketi.setText("Aktif Hesap: " + ad);
+
+        boolean guncellendi = OturumYonetimi.profilAdiGuncelle(ad);
+        if (!guncellendi) {
+            hesapDurumEtiketi.setStyle("-fx-text-fill: #D92D20;");
+            hesapDurumEtiketi.setText("Profil güncellenemedi (isim geçersiz veya zaten kullanımda).");
+            return;
         }
+
+        String guncelAd = OturumYonetimi.getAktifKullanici();
+        if (aktifKullaniciEtiketi != null) {
+            aktifKullaniciEtiketi.setText("Aktif Hesap: " + guncelAd);
+        }
+        if (onProfilGuncellendi != null) {
+            onProfilGuncellendi.accept(guncelAd);
+        }
+
         hesapDurumEtiketi.setStyle("-fx-text-fill: #067647;");
         hesapDurumEtiketi.setText("Profil güncellendi.");
     }

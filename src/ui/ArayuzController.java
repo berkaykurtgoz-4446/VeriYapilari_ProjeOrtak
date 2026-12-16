@@ -166,6 +166,36 @@ public class ArayuzController {
     	            e.printStackTrace();
     	        }
     	    });
+    	    
+    	    ayarlarSayfasiController.profilGuncellendiKancasiBagla(yeniAd -> {
+    	        if (yeniAd == null || yeniAd.isBlank()) {
+    	            return;
+    	        }
+
+    	        String[] yeniParcalar = yeniAd.split("[_ ]+");
+    	        String yeniBasHarf = "";
+    	        for (int i = 0; i < yeniParcalar.length && yeniBasHarf.length() < 2; i++) {
+    	            if (!yeniParcalar[i].isEmpty()) {
+    	                yeniBasHarf += yeniParcalar[i].charAt(0);
+    	            }
+    	        }
+
+    	        if (profilBasHarf != null) {
+    	            profilBasHarf.setText(yeniBasHarf.toUpperCase(trDil));
+    	        }
+    	        if (profilAdi != null) {
+    	            profilAdi.setText(yeniAd);
+    	        }
+    	        if (hosGeldinEtiketi != null) {
+    	            hosGeldinEtiketi.setText("Hoş geldin, " + yeniAd + " • "
+    	                    + LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM yyyy, EEEE", trDil)));
+    	        }
+    	        if (genelBakisSayfasi != null && genelBakisSayfasi.getScene() != null
+    	                && genelBakisSayfasi.getScene().getWindow() instanceof Stage) {
+    	            Stage stage = (Stage) genelBakisSayfasi.getScene().getWindow();
+    	            stage.setTitle("Ortaklar Bütçe - " + yeniAd);
+    	        }
+    	    });
     	}
 
         // program acilirken mevcut butun aciklamalar onek agacina eklenir, ayni aciklama tekrar gectikce kullanim sayisi artar
