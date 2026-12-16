@@ -6,9 +6,19 @@
     -fx-background-color: linear-gradient(to bottom right, #FAF6F0, #F1E8DC);
 }
 
+/* sol menu: mor gecisli zemin, sag kenari dalgali, sol altta altin dalga susu */
 .sidebar-mor {
     -fx-background-color: linear-gradient(to bottom, #2B1746, #190D2B);
     -fx-effect: dropshadow(three-pass-box, rgba(25, 13, 43, 0.35), 20, 0, 4, 0);
+    /* sag kenar dalga: 224. pikselde, 90 pikselde bir saga-sola 10 piksel kivrilir */
+    -fx-shape: "M0 0 H224 Q244 45 224 90 Q204 135 224 180 Q244 225 224 270 Q204 315 224 360 Q244 405 224 450 Q204 495 224 540 Q244 585 224 630 Q204 675 224 720 Q244 765 224 810 Q204 855 224 900 Q244 945 224 990 Q204 1035 224 1080 Q244 1125 224 1170 Q204 1215 224 1260 Q244 1305 224 1350 Q204 1395 224 1440 Q244 1485 224 1530 Q204 1575 224 1620 Q244 1665 224 1710 Q204 1755 224 1800 Q244 1845 224 1890 Q204 1935 224 1980 Q244 2025 224 2070 Q204 2115 224 2160 Q244 2205 224 2250 Q204 2295 224 2340 Q244 2385 224 2430 H0 Z";
+    -fx-scale-shape: false;  /* sekil esnemesin, dalgalar hep ayni boyda kalsin */
+    -fx-center-shape: false; /* sekil sol ustten baslasin */
+    /* sol alttaki altin dalga gorseli (resim 2 kat buyuk cizildi, net gorunsun diye yarim boyda gosteriliyor) */
+    -fx-background-image: url("images/sus/kenar_dalga.png");
+    -fx-background-position: left bottom;
+    -fx-background-repeat: no-repeat;
+    -fx-background-size: 235 240;
 }
 
 .sidebar-mor .label {
