@@ -39,7 +39,7 @@ public class OturumYonetimi {
     // Eski tekil veri dosyalarını "Ortak_Hesap" klasörüne taşır
     private static void eskiVerileriTasi() {
         // Taşınacak veri dosyalarının sabit dizisi
-        String[] dosyalar = {"islemler.btc", "kumbaralar.btc", "butce_limitleri.txt"};
+        String[] dosyalar = {"islemler.btc", "kumbaralar.btc", "butce_limitleri.btc"};
         boolean eskiVeriVar = false;
 
         // Kök dizinde en az bir eski dosyanın olup olmadığını kontrol et
@@ -118,7 +118,7 @@ public class OturumYonetimi {
                 // Kullanıcıya ait boş veri dosyalarını aç
                 new File(hesapKlasoru, "islemler.btc").createNewFile();
                 new File(hesapKlasoru, "kumbaralar.btc").createNewFile();
-                new File(hesapKlasoru, "butce_limitleri.txt").createNewFile();
+                new File(hesapKlasoru, "butce_limitleri.btc").createNewFile();
                 return true;
             } catch (IOException e) {
                 // Dosya oluşturma hatasını yazdır
