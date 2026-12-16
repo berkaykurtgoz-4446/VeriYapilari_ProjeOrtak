@@ -157,7 +157,7 @@ public class RaporController {
             String farkMetni;
             String renk;
             if (item.fark > 0) {
-                farkMetni = String.format(tr, "+%,.2f ₺", item.fark);
+                farkMetni = String.format(tr, "-%,.2f ₺", item.fark);
                 renk = "#D92D20";
             } else if (item.fark < 0) {
                 farkMetni = String.format(tr, "-%,.2f ₺", Math.abs(item.fark));
@@ -167,13 +167,25 @@ public class RaporController {
                 renk = "#8A7F98";
             }
 
-            Label buAy = new Label(String.format(tr, "Bu ay: %,.2f ₺", item.buAyToplam));
-            buAy.setStyle("-fx-text-fill: #1E1B2E; -fx-font-size: 12px;");
+            Label buAyBaslik = new Label("Bu ay");
+            buAyBaslik.setStyle("-fx-text-fill: #8A7F98; -fx-font-size: 12px;");
+
+            Label buAyTutar = new Label(String.format(tr, "%,.2f ₺", item.buAyToplam));
+            buAyTutar.setStyle("-fx-text-fill: #1E1B2E; -fx-font-weight: bold; -fx-font-size: 13px;");
+
+            HBox buAyKutusu = new HBox(5.0, buAyBaslik, buAyTutar);
+            buAyKutusu.setAlignment(Pos.CENTER_LEFT);
 
             Label fark = new Label(farkMetni);
-            fark.setStyle("-fx-text-fill: " + renk + "; -fx-font-weight: bold;");
+            fark.setStyle("-fx-text-fill: " + renk + "; -fx-font-weight: bold; -fx-font-size: 13px;");
 
-            satir.getChildren().addAll(Kategoriler.ikonKutusu(item.kategori, 22), kategori, bosluk, buAy, fark);
+            satir.getChildren().addAll(
+                    Kategoriler.ikonKutusu(item.kategori, 22),
+                    kategori,
+                    bosluk,
+                    buAyKutusu,
+                    fark
+            );
             kategoriKarsilastirmaKutusu.getChildren().add(satir);
         }
     }

@@ -157,7 +157,12 @@ public class AyarlarController {
                 String deger = satir.substring(esit + 1).trim();
 
                 if ("limitDosyasi".equals(anahtar)) {
-                    limitDosyasiAlani.setText(deger);
+                	if ("limitDosyasi".equals(anahtar)) {
+                	    if (deger.endsWith(".txt")) {
+                	        deger = deger.substring(0, deger.length() - 4) + ".btc";
+                	    }
+                	    limitDosyasiAlani.setText(deger);
+                	}
                 } else if ("limitEsigi".equals(anahtar)) {
                     limitEsigiAlani.setText(deger);
                 } else if ("tasarrufHedefi".equals(anahtar)) {
