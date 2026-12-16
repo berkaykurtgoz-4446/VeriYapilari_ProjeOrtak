@@ -9,7 +9,7 @@
 | Ekip Üyesi | GitHub | Sorumluluk Alanları ve Geliştirilen Dosyalar |
 | :--- | :--- | :--- |
 | **Hakan Yılmaz** | `@hakany225` | **Veri Yapıları ve İşlem/Kumbara Yönetimi:** `Islem`, `IslemDosyasi`, `ListeDugumu`, `IslemGecmisi`, `YiginDugumu`, `GeriAlmaYigini`, `IslemGecmisiYoneticisi`, `Siralayici`, `OnekDugumu`, `OnekAgaci`, `Kumbara`, `KumbaraYoneticisi`, `TestYapilari`<br>**Arayüz ve Stil:** `Uygulama`, `ArayuzController`, `kbhts.fxml`, `AylikGrafik`, `Kavanoz`, `Kategoriler`, `PencereStili`, `tema.css` |
-| **Mahmut Berkay Kurtgöz** | `@berkaykurtgoz-4446` | **Ağaç/Tablo/Kuyruk Yapıları, Bütçe ve Raporlama Mantığı:** `AgacDugumu`, `HarcamaAgaci`, `KategoriTablosu`, `ButceYoneticisi`, `OturumYonetimi`, `OzelDinamikDizi`, `BildirimKuyrugu`, `OncelikKuyrugu`, `Rapor`, `BildirimPaneli`<br>**Controller, FXML ve Dokümantasyon:** `ButceController`, `RaporController`, `AyarlarController`, `LoginController`, `butce.fxml`, `raporlar.fxml`, `ayarlar.fxml`, `LoginView.fxml`, `README.md` |[cite: 1, 2]
+| **Mahmut Berkay Kurtgöz** | `@berkaykurtgoz-4446` | **Ağaç/Tablo/Kuyruk Yapıları, Bütçe ve Raporlama Mantığı:** `AgacDugumu`, `HarcamaAgaci`, `KategoriTablosu`, `ButceYoneticisi`, `OturumYonetimi`, `OzelDinamikDizi`, `BildirimKuyrugu`, `OncelikKuyrugu`, `Rapor`, `BildirimPaneli`<br>**Controller, FXML ve Dokümantasyon:** `ButceController`, `RaporController`, `AyarlarController`, `LoginController`, `butce.fxml`, `raporlar.fxml`, `ayarlar.fxml`, `LoginView.fxml`, `README.md` |
 
 ---
 
@@ -24,7 +24,7 @@
   - `src/ui`: JavaFX başlangıç ve kontrol sınıfları (`Uygulama`, `ArayuzController`, `ButceController`, `RaporController`, `AyarlarController`, `LoginController`), görsel bileşenler (`AylikGrafik`, `Kavanoz`, `Kategoriler`, `BildirimPaneli`, `PencereStili`), `.fxml` ekranları, `tema.css` ve `images/` klasörü
   - `veriler/Ortak_Hesap/`: Hesap verilerinin tutulduğu dosyalar (`islemler.btc`, `kumbaralar.btc`, `butce_limitleri.btc`)
   - Kök dizin: `ayarlar.cfg`, `.gitignore`, `README.md`
-- **Kod Düzeni Yaklaşımı:** Arayüz (`ui`), iş mantığı/yöneticiler (`managers`), rapor/kuyruk yapısı (`reports`) ve veri yapıları ayrı paketlerde toplanarak sorumluluk ayrımı sağlanmıştır[cite: 1, 2, 3, 4, 5, 6].
+- **Kod Düzeni Yaklaşımı:** Arayüz (`ui`), iş mantığı/yöneticiler (`managers`), rapor/kuyruk yapısı (`reports`) ve veri yapıları ayrı paketlerde toplanarak sorumluluk ayrımı sağlanmıştır.
 
 ---
 
@@ -43,7 +43,7 @@
      --module-path "C:\Java\javafx-sdk-21.0.2\lib" --add-modules javafx.controls,javafx.fxml,javafx.graphics
      ```
 4. **Çalıştırma:**
-   - Ayrı bir başlatıcı sınıf bulunmamaktadır; uygulama doğrudan **`ui.Uygulama`** sınıfı üzerinden başlatılır (`main` metodu `Uygulama` içerisindedir)[cite: 1, 3, 4, 5, 6].
+   - Ayrı bir başlatıcı sınıf bulunmamaktadır; uygulama doğrudan **`ui.Uygulama`** sınıfı üzerinden başlatılır (`main` metodu `Uygulama` içerisindedir).
 
 ---
 
@@ -55,7 +55,7 @@
 - **Kumbara Takibi:** Birikim kumbaralarının oluşturulması, hedef/bakiye takibi ve para yatırma/çekme işlemleri (`Kumbara`, `KumbaraYoneticisi`, `Kavanoz`).
 - **Aylık Grafik ve Raporlama:** Aylık harcama/finansal grafikler ile özet raporların oluşturulması ve görüntülenmesi (`AylikGrafik`, `Rapor`, `RaporController`, `raporlar.fxml`).
 - **Bildirimler:** Önemli uyarı ve bilgilendirmelerin kuyruk mantığıyla yönetilmesi ve arayüzde gösterilmesi (`BildirimKuyrugu`, `OncelikKuyrugu`, `BildirimPaneli`).
-- **Oturum ve Ayarlar:** Kullanıcı oturumu ve uygulama tercihlerinin yönetilmesi (`OturumYonetimi`, `AyarlarController`, `ayarlar.fxml`, `LoginController`, `LoginView.fxml`, `ayarlar.cfg`)[cite: 2, 3, 4, 5, 6].
+- **Oturum ve Ayarlar:** Kullanıcı oturumu ve uygulama tercihlerinin yönetilmesi (`OturumYonetimi`, `AyarlarController`, `ayarlar.fxml`, `LoginController`, `LoginView.fxml`, `ayarlar.cfg`).
 
 ### CRUD İşlemleri
 - **İşlem Kayıtları:** Yeni işlem ekleme (Create), işlem geçmişini/kayıtları okuma ve listeleme (Read), mevcut işlemi güncelleme (Update) ve işlem silme / geri alma (Delete).
@@ -82,7 +82,7 @@
 | **Özel Tablo / Eşleme Yapısı** | `KategoriTablosu` | Kategori bazlı veri ve limit eşleştirmeleri | Kategori anahtarları üzerinden ilgili limit ve harcama değerlerine düzenli ve hızlı erişim sağlaması |
 | **Doğrudan Adresli Sayıcı Dizisi** | `Kumbara` | Kumbaradaki madeni ve kâğıt para adetlerinin tutulması | `DEGERLER` dizisindeki sıralara karşılık gelen `adetler` kutularına doğrudan indis üzerinden `O(1)` erişimle para ekleme/sayma sağlaması |
 | **Özel Dinamik Dizi** | `OzelDinamikDizi` | Boyutu çalışma zamanında değişen kayıt listeleri | Sabit boyutlu dizilerin kapasite sınırını aşmak ve gerektiğinde belleği otomatik genişleterek verileri saklamak |
-| **Sıralama Yapısı / Algoritmaları** | `Siralayici` | İşlem kayıtlarının tarih, tutar veya kategoriye göre sıralanması | Kullanıcıya geçmiş kayıtları farklı ölçütlere göre düzenli ve okunabilir biçimde sunmak |[cite: 1, 2, 3, 4]
+| **Sıralama Yapısı / Algoritmaları** | `Siralayici` | İşlem kayıtlarının tarih, tutar veya kategoriye göre sıralanması | Kullanıcıya geçmiş kayıtları farklı ölçütlere göre düzenli ve okunabilir biçimde sunmak |
 
 ---
 
