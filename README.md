@@ -270,3 +270,16 @@ Geliştirme ve dokümantasyon sürecinde **Gemini** ve **Claude** araçlarından
 - **Kullanılan Araçlar:** Gemini ve Claude
 - **Kullanım Amaçları:** Hata ayıklama, mimari/tasarım fikir alışverişi ve dokümantasyon düzenleme
 - **Kullanıldığı Bölümler:** Kod geliştirme sırasındaki hata analizleri, özellik/veri yapısı kurgularına dair fikir alışverişi ve bu `README.md` dokümanının yapılandırılması
+
+## Ortaklar Bütçe - Arayüz Görselleri
+
+<img width="1917" height="1013" alt="Ekran görüntüsü 2026-12-24 185713" src="https://github.com/user-attachments/assets/8084a6ff-04d8-4e68-9cda-1d0afccc8ba6" />
+<img width="1917" height="1017" alt="Ekran görüntüsü 2026-12-24 185735" src="https://github.com/user-attachments/assets/f61c110c-f687-4946-9b04-ab40bf4a8eab" />
+<img width="1917" height="1016" alt="Ekran görüntüsü 2026-12-24 185745" src="https://github.com/user-attachments/assets/f226c059-306b-4350-832f-7de49d83c274" />
+<img width="1917" height="1020" alt="Ekran görüntüsü 2026-12-24 185753" src="https://github.com/user-attachments/assets/5d627b82-5f3f-45c4-b117-719e982fe503" />
+<img width="1917" height="1018" alt="Ekran görüntüsü 2026-12-24 185802" src="https://github.com/user-attachments/assets/a2be3d9e-f54f-47bb-b1a4-33d50c1689bd" />
+
+
+
+
+
